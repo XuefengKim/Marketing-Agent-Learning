@@ -430,5 +430,21 @@
     "cat": "AI 营销 / 平台与渠道",
     "src": "猎豹AI实战派",
     "why": "Replit Agent 11 月新增代购物资和直接投 Google 广告两个能力，标志通用 Agent 从「干活的」变成「花钱的」。最有价值的是把花钱权限拆成三档放行：查和比不用批、下单扣款每笔先批金额、周期性支出暂不放开——每档写清谁批、超限额双人批。机制上值得注意：Agent 在结账前停下等批准、付款期间关闭壳访问和通用浏览、审批检查写在代码里而非靠模型自觉。这套「按风险分档 + 代码级 guardrail」的框架可直接迁移到投放 Agent 的预算权限设计。"
+  },
+  {
+    "date": "2026-11-29",
+    "title": "Welcome to the B2A Economy: How Agents Buy（a16z 11,307 次 Agent 购物实测）",
+    "url": "https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy",
+    "cat": "AI 营销 / 平台与渠道",
+    "src": "a16z × The Prompting Company",
+    "why": "迄今最大规模的消费 Agent 购物行为实测（1,270 prompts / 11,307 runs，Grok Bot、Muse、Instinct、Dots），把「Agent 作为买家」的机制量化了：候选集极窄（Muse 从自家 Meta 目录拉 50 条、浏览平均只看 3 个产品页）、价格是第一决策因素（43%，品牌几乎不计入）、同价时 86% 选退货政策更好的零售商、275 组对比中 72% 选更贵但更可信的卖家。对增长的直接含义：转化漏斗的新瓶颈在 guest checkout（支持访客结账的店 Agent 走完表单 81%，要求登录的店全军覆没）。这意味着 GEO 之后，商品页结构化、全成本透明、免登录购买链路会成为新的投放基建，值得放进 AI 渠道探索清单。"
+  },
+  {
+    "date": "2026-11-29",
+    "title": "AI Marketing Automation: Workflows, Agents & 8 Templates（CXL）",
+    "url": "https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work",
+    "cat": "AI 营销 / 框架与评估",
+    "src": "CXL / Peep Laja",
+    "why": "CXL 创始人写的「先 workflow 还是先 agent」决策框架，观点反直觉但扎实：多数营销任务用「固定流程 + 一两个 AI 步骤」的 workflow 就够，agent 只该留给「步骤取决于发现什么」的开放任务（如深度账户调研）。给出的三层判定表（谁来决定下一步、能否处理脏输入、失败模式）可以直接当架构评审 checklist，八个 B2B workflow 模板（报告、监控、研究简报、内容复用）改改渠道就能落地。还引了 Gartner 的 agent washing 数据（数千家 agentic 厂商中只有约 130 家是真的，40%+ 项目 2027 年前会取消）——对正在从 0 到 1 搭体系的团队，这是很好的「别过度工程化」提醒。"
   }
 ]
