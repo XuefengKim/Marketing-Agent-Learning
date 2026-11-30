@@ -17,3 +17,4 @@
 | 2026-11-27 | 2 篇（见 `2026-11-27.md`）：arXiv《AdProducer: Towards Agentic Advertising Video Generation》、Neeti Khatri《Triangulated measurement, and the leg nobody funds》 |
 | 2026-11-28 | 2 篇（见 `2026-11-28.md`）：AdSovereign《AI Agents for Media Buying: What Is Live in 2026》、Marketing Triangulation《Marketing Measurement Stack: What to Build at Each Budget》 |
 | 2026-11-29 | 2 篇（见 `2026-11-29.md`）：Digital Applied《Meta, Google, TikTok Ship Official Ads MCP Servers》、Affect Group《MoEngage: Merlin AI Agents and Aampe AI Decisioning》 |
+| 2026-11-30 | 2 篇（见 `2026-11-30.md`）：LiftLab《Meta Prospecting Incrementality Case Study》、Tim Mourey《AI Max on by default in Google Ads Editor: what to check?》 |
