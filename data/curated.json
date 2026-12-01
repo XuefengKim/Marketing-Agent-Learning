@@ -48,7 +48,8 @@
             "2026-10-31 Synter MCP Server — 开源的跨平台广告 MCP",
             "2026-11-12 Automate Meta Ads with a Claude Agent, the Meta CLI and Doop",
             "2026-11-25 LINE Yahoo「Agent i」开始对广告主计费：AI 对话内投放广告正式商业化",
-            "2026-11-27 How we built LangChain's Paid Media Agent（官方复盘+开源）"
+            "2026-11-27 How we built LangChain's Paid Media Agent（官方复盘+开源）",
+            "2026-12-01 ChatGPT Ads 广告机制详解：query 由 OpenAI 自己的 Agent 写，且不开放 prompt 级报表"
           ],
           "digest": "动手起点。两个可抄的样板：Synter 的安全设计（destructive action 二次确认、billing 拒绝转为 tool result、dry_run）；Doop 的最简路径（把 Marketing API 包成 CLI、全 JSON 输出——LLM 擅长读 JSON 决策，不擅长点界面）。日韩 Yahoo/Naver 渠道 API 粗糙，参考它们的封装模式自建。"
         },
@@ -121,7 +122,8 @@
             "2026-11-03 当 AI 开始「替你花钱」（36氪 × 快手江鹏对谈）",
             "2026-11-12 Ranking Engineer Agent (REA): Meta 官方工程博客",
             "2026-11-09 当 AI 开始「替你花钱」（36氪 × 快手江鹏对谈）",
-            "2026-11-20 Korean Platforms Race to Launch AI Advertising Agents"
+            "2026-11-20 Korean Platforms Race to Launch AI Advertising Agents",
+            "2026-12-01 Inside AgenticOS: PubMatic 买侧 Agent 全栈拆解"
           ],
           "digest": "平台投放自动化已到 90%（快手），Meta 内部用 REA 让 Agent 自己调排序模型。判断：平台内自动化吃掉的环节不要自建重复做，力气花在跨平台编排、素材切角和第一方信号上——这是自建体系的差异化空间。"
         },

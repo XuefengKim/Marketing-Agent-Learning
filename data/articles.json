@@ -462,5 +462,21 @@
     "cat": "开源项目 / 广告工具层",
     "src": "GitHub / adsorgcn",
     "why": "目前少见的一条完整开源无人值守 SEM 投放链路：39 个 MCP 工具 + Python 标准库脚本，覆盖 Google Ads 建系列/调价/暂停词、CJ/Impact 联盟归因、Data Manager 转化回灌、Cloudflare 落地页部署，日循环 daily.py 自动跑并产出 report.json。最有参考价值的是三个设计决策：插件/主干判据（凡对外部 API 说话的就是插件，加平台不动主干）；判断与执行分离（SOUL 规则层只给建议，M1/M2 才执行，其余提议）；写操作双开关门控（--apply + config 布尔同时为真才允许外部写，默认 --dry-run）。几乎就是「低人介入 agentic 投放」的一个可抄的工程模板。"
+  },
+  {
+    "date": "2026-12-01",
+    "title": "ChatGPT Ads 广告机制详解：query 由 OpenAI 自己的 Agent 写，且不开放 prompt 级报表",
+    "url": "https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/",
+    "cat": "AI 营销 / 平台与渠道",
+    "src": "Search Engine Journal × Adweek / OpenAI 工程博客",
+    "why": "把 ChatGPT Ads 的匹配机制讲到了工程层：一个叫 orchestrator 的模型从对话推断购买意图并自己写搜索 query（甚至跨话题串联——问完 Yosemite 行程再问鞋，会合成『适合徒步的鞋』），再用这个隐藏 query 走检索-打分-竞价的经典漏斗；OpenAI CTO 明确表示不会开放 prompt 级报表。另一条同期动态：Business Agents 开放美外市场并支持 Sponsored Business Agent 广告位。对新渠道的意义：这是「平台黑盒化」的极致形态——关键词投放范式在 ChatGPT 里直接不存在，你能控制的只有 context hints、素材和商品 feed，归因口径必须按聚合指标重新设计。"
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Inside AgenticOS: PubMatic 买侧 Agent 全栈拆解（Audience/Insights/Activation/Buyer 四件套）",
+    "url": "https://pubmatic.com/blog/inside-agenticos-a-look-at-pubmatics-full-buy-side-agent-stack",
+    "cat": "AI 营销 / 平台与渠道",
+    "src": "PubMatic 工程博客",
+    "why": "少见的把「买侧 agentic 投放」拆成完整角色分工的平台官方文档：Audience Discovery（自然语言查 250+ 数据伙伴的人群包）→ Campaign Insights（主动诊断 pacing 异常而非事后看报表）→ Media Activation（agent 能做 trader 能做的一切：预算策略/排期/goal/品牌安全/deal 定向）→ Buyer Agent（总协调，把自然语言目标翻译成子 Agent 调用并把结果带回买方的原生 LLM 环境）。协议分层讲得也清楚：AdCP 定义 agent 做什么、MCP/A2A 定义怎么连、AAMP 定义在大规模基础设施里怎么信任。对自建体系的启示：这四层角色拆分本身就是投放 Agent 的参考架构——尤其是「Insights 主动诊断」和「Activation 全权执行」分开的设计。"
   }
 ]
