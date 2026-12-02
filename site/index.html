@@ -173,6 +173,10 @@
   .caveats li{margin-bottom:8px}
   footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
   footer p{margin:0 0 6px}
+
+  .art.more-hidden{display:none}
+  .loadmore{display:block;margin:22px auto 4px;padding:11px 28px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:14.5px;cursor:pointer}
+  .loadmore:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1041,6 +1045,7 @@
             <div class="row"><a class="open" href="https://pubmatic.com/blog/inside-agenticos-a-look-at-pubmatics-full-buy-side-agent-stack" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 
         </div>
+          <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
 
       <!-- 09 PLAN -->
@@ -1081,16 +1086,43 @@
 <script>
 (function(){
   var filterBtns = document.querySelectorAll('.filters button');
-  var arts = document.querySelectorAll('#articles .art');
+  var arts = Array.prototype.slice.call(document.querySelectorAll('#articles .art'));
+  var PAGE = 12, STEP = 20;
+  var shown = PAGE, curF = 'all';
+  var moreBtn = document.getElementById('loadmore');
+  function visibleArts(){
+    return arts.filter(function(a){ return curF === 'all' || a.getAttribute('data-cat') === curF; });
+  }
+  function applyList(){
+    var vis = visibleArts();
+    arts.forEach(function(a){ a.classList.add('more-hidden'); });
+    vis.slice(0, shown).forEach(function(a){ a.classList.remove('more-hidden'); });
+    if (vis.length <= PAGE){ moreBtn.style.display = 'none'; return; }
+    moreBtn.style.display = '';
+    if (shown < vis.length){
+      moreBtn.textContent = '加载更多（已显示 ' + Math.min(shown, vis.length) + ' / ' + vis.length + '）';
+      moreBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      moreBtn.textContent = '收起，只显示前 ' + PAGE + ' 篇';
+      moreBtn.setAttribute('aria-expanded', 'true');
+    }
+  }
   filterBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
       btn.setAttribute('aria-pressed','true');
-      var f = btn.getAttribute('data-f');
-      arts.forEach(function(a){
-        a.style.display = (f === 'all' || a.getAttribute('data-cat') === f) ? '' : 'none';
-      });
+      curF = btn.getAttribute('data-f');
+      shown = PAGE;
+      applyList();
     });
+  });
+  moreBtn.addEventListener('click', function(){
+    var vis = visibleArts();
+    shown = (shown < vis.length) ? shown + STEP : PAGE;
+    applyList();
+    if (shown === PAGE){
+      document.getElementById('articles').scrollIntoView({behavior:'smooth', block:'start'});
+    }
   });
   var count = document.getElementById('readcount');
   function updateCount(){
@@ -1106,6 +1138,7 @@
       updateCount();
     });
   });
+  applyList();
 })();
 </script>
 </body>
