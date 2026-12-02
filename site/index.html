@@ -1,270 +1,1112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>野火精选 · Jin 的阅读库</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI 营销 Agent 框架与精读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#121212;--panel:#1c1c1e;--card:#232326;--line:#333;--txt:#e8e6e3;--dim:#9a968f;--acc:#ff6b35;--acc2:#ffb86b;--green:#7fd88f}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
-header{padding:14px 0 4px}
-h1{font-size:22px;letter-spacing:.5px}
-h1 .flame{color:var(--acc)}
-.sub{color:var(--dim);font-size:12.5px;margin-top:4px}
-.stats{color:var(--dim);font-size:11.5px;margin-top:2px}
-
-/* tabs */
-.tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line)}
-.tab{padding:9px 16px;border:none;background:none;color:var(--dim);font-size:14px;cursor:pointer;border-bottom:2px solid transparent;transition:.15s;font-weight:600}
-.tab:hover{color:var(--txt)}
-.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
-.view{display:none}.view.on{display:block}
-
-/* ---------- ARTICLES VIEW ---------- */
-.toolbar{position:sticky;top:0;background:rgba(18,18,18,.96);backdrop-filter:blur(6px);z-index:10;padding:10px 0 8px;border-bottom:1px solid var(--line)}
-input[type=search]{width:100%;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:13.5px;outline:none}
-input[type=search]:focus{border-color:var(--acc)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:12px;cursor:pointer;transition:.15s}
-.chip:hover{color:var(--txt);border-color:var(--acc)}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#16120e;font-weight:600}
-.subchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.subchip{padding:2.5px 9px;border-radius:999px;border:1px dashed var(--line);color:var(--dim);font-size:11.5px;cursor:pointer}
-.subchip.on{color:var(--acc2);border-color:var(--acc2)}
-
-/* dense grid on desktop */
-.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-@media(min-width:900px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .15s;display:flex;flex-direction:column}
-.card:hover{border-color:#4a4a4f}
-.card h2{font-size:14.5px;line-height:1.45;margin-bottom:5px}
-.card h2 a{color:var(--txt);text-decoration:none}
-.card h2 a:hover{color:var(--acc2)}
-.meta{font-size:11px;color:var(--dim);margin-bottom:7px;display:flex;flex-wrap:wrap;gap:8px}
-.meta .cat{color:var(--acc2)}
-.why{font-size:12.5px;color:#c0bcb6;flex:1}
-.extra{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--dim)}
-.extra b{color:var(--acc2)}
-.empty{color:var(--dim);text-align:center;padding:50px 0;font-size:13.5px}
-
-/* ---------- GUIDE VIEW ---------- */
-.gintro{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:13px;color:#c9c5bf}
-.gintro b{color:var(--acc2)}
-.path{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
-@media(min-width:900px){.path{grid-template-columns:repeat(3,1fr)}}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stage h3{font-size:15px;color:var(--acc);margin-bottom:2px}
-.stage .goal{font-size:12.5px;color:var(--txt);margin-bottom:2px}
-.stage .weeks{font-size:11px;color:var(--dim);margin-bottom:12px}
-.block{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
-.block:first-of-type{border-top:none;padding-top:0;margin-top:0}
-.block h4{font-size:13px;margin-bottom:5px;color:var(--txt)}
-.block .digest{font-size:12px;color:#b5b1ab}
-.refs{margin-top:6px;display:flex;flex-direction:column;gap:3px}
-.ref{font-size:11.5px;color:var(--acc2);text-decoration:none;cursor:pointer;background:none;border:none;text-align:left;padding:0}
-.ref:hover{text-decoration:underline}
-.ref::before{content:"→ "}
-
-/* ---------- FRAMEWORK VIEW ---------- */
-.layers{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-@media(min-width:900px){.layers{grid-template-columns:repeat(5,1fr)}}
-.layer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.layer h3{font-size:13.5px;color:var(--acc2);margin-bottom:7px}
-.layer p{font-size:12px;color:#b5b1ab}
-.layer .lref{margin-top:8px;font-size:11.5px;color:var(--green);font-size:11.5px}
-.note{font-size:12px;color:var(--dim);margin-top:12px}
-footer{margin-top:36px;color:var(--dim);font-size:11.5px;text-align:center}
+  :root{
+    --bg:#fcfcf9; --surface:#ffffff; --surface2:#f3f1ea; --ink:#191a17; --muted:#5c5e57;
+    --line:#ddd9cc; --accent:#0e6b5e;
+    --accent-soft:#e2efec; --rust:#b14e24; --rust-soft:#f7e9e0; --navy:#274b73; --navy-soft:#e6edf5;
+    --gold:#8a6d1f; --gold-soft:#f4edd6; --radius:10px;
+    --serif:"Noto Serif SC", "Songti SC", serif; --sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12130f; --surface:#1b1c18; --surface2:#23241f; --ink:#ecebe4; --muted:#a7a89e;
+      --line:#35362e; --accent:#4fc3ae; --accent-soft:#17332e; --rust:#e08a5f; --rust-soft:#3a2418;
+      --navy:#8fb4dd; --navy-soft:#1d2c40; --gold:#d3b45e; --gold-soft:#332c16; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  button{min-height:40px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 8px;border-bottom:3px double var(--line)}
+  .hero .dateline{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.4vw,46px);line-height:1.25;margin:16px 0 6px}
+  .hero .sub{font-family:var(--serif);font-size:clamp(17px,2.6vw,21px);color:var(--muted);margin:0 0 20px;line-height:1.6}
+  .thesis{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0 8px}
+  @media(min-width:760px){.thesis{grid-template-columns:repeat(3,1fr)}}
+  .thesis .t{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
+  .thesis .t.rust{border-top-color:var(--rust)} .thesis .t.navy{border-top-color:var(--navy)}
+  .thesis .t b{font-family:var(--serif);font-size:16.5px;display:block;margin-bottom:4px}
+  .thesis .t p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+  .thesis .t .big{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:1024px){.layout{grid-template-columns:208px 1fr;gap:44px}}
+  nav.toc{display:none}
+  @media(min-width:1024px){
+    nav.toc{display:block;position:sticky;top:24px;align-self:start;padding-top:36px;font-size:14px}
+    nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:7px 10px;border-left:2px solid var(--line);min-height:36px}
+    nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+    nav.toc .toc-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--muted);padding:0 10px 8px}
+  }
+  section{padding-top:44px}
+  section > h2{font-family:var(--serif);font-weight:900;font-size:clamp(23px,3.6vw,30px);line-height:1.35;margin:0 0 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  section > h2 .no{font-family:var(--mono);font-size:14px;color:var(--accent);font-weight:600}
+  section > .lede{color:var(--muted);margin:0 0 22px;max-width:46em}
+  h3{font-family:var(--serif);font-size:19px;margin:28px 0 10px}
+  p{margin:0 0 14px}
+  .small{font-size:13.5px;color:var(--muted)}
+  .src{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  /* ---------- function map ---------- */
+  .fmap{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:760px){.fmap{grid-template-columns:1fr 1fr}}
+  .fn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .fn h3{margin:0 0 8px;font-size:17px}
+  .fn dl{margin:0;font-size:14px}
+  .fn dt{font-weight:700;font-size:12.5px;letter-spacing:.04em;color:var(--accent);margin-top:10px}
+  .fn dt:first-child{margin-top:0}
+  .fn dd{margin:2px 0 0;color:var(--muted);line-height:1.65}
+  .note{border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .note b{font-family:var(--serif)}
+  /* ---------- platform cards ---------- */
+  .plats{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:900px){.plats{grid-template-columns:repeat(3,1fr)}}
+  .plat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+  .plat .pname{font-family:var(--serif);font-weight:900;font-size:20px}
+  .plat .pprod{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin:2px 0 12px}
+  .plat h4{margin:14px 0 4px;font-size:13px;letter-spacing:.05em;color:var(--muted)}
+  .plat h4:first-of-type{margin-top:0}
+  .plat p,.plat li{font-size:14px;color:var(--muted);line-height:1.65}
+  .plat ul{margin:0;padding-left:18px}
+  .plat p{margin:0}
+  .api{margin-top:22px;background:var(--surface2);border-radius:var(--radius);padding:18px 20px}
+  .api h3{margin-top:0}
+  .api-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.api-grid{grid-template-columns:repeat(3,1fr)}}
+  .api-grid .a b{font-family:var(--serif);display:block;margin-bottom:2px}
+  .api-grid .a p{font-size:13.5px;color:var(--muted);margin:0}
+  /* ---------- architecture ---------- */
+  .arch{display:flex;flex-direction:column;gap:0}
+  .layer{border:1.5px solid var(--ink);border-radius:var(--radius);padding:16px 20px;background:var(--surface)}
+  .layer .lname{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--accent)}
+  .layer h3{margin:2px 0 6px;font-size:18px}
+  .layer p{font-size:14px;color:var(--muted);margin:0}
+  .arrow{align-self:center;font-size:18px;color:var(--muted);line-height:1.4;padding:2px 0}
+  .guard{border:1.5px dashed var(--rust);border-radius:var(--radius);padding:14px 20px;background:var(--rust-soft);font-size:14.5px;margin-top:14px}
+  .guard b{color:var(--rust);font-family:var(--serif)}
+  /* ---------- ladder ---------- */
+  .ladder{display:flex;flex-direction:column;gap:10px}
+  .rung{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .rung .lv{font-family:var(--mono);font-weight:600;font-size:20px;color:var(--accent);text-align:center;padding-top:2px}
+  .rung h3{margin:0 0 4px;font-size:16.5px}
+  .rung p{font-size:14px;color:var(--muted);margin:0 0 4px}
+  .rung .exit{font-size:13.5px;color:var(--ink)}
+  .rung .exit b{color:var(--rust)}
+  .steps{counter-reset:st;display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
+  @media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14.5px}
+  .step::before{counter-increment:st;content:counter(st,decimal-leading-zero);font-family:var(--mono);font-weight:600;color:var(--accent);display:block;font-size:13px;margin-bottom:2px}
+  .step b{font-family:var(--serif)}
+  /* ---------- concepts ---------- */
+  .concepts{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:760px){.concepts{grid-template-columns:1fr 1fr}}
+  .concept{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .concept h3{margin:0 0 6px;font-size:16.5px}
+  .concept p,.concept li{font-size:14px;color:var(--muted);line-height:1.7}
+  .concept p{margin:0}.concept ul{margin:6px 0 0;padding-left:18px}
+  .concept.wide{grid-column:1/-1}
+  /* ---------- chart ---------- */
+  .chartcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .chartcard h3{margin-top:0}
+  .chart-scroll{width:100%}
+  svg.chart{width:100%;height:auto;display:block}
+  svg.chart text{font-family:var(--sans);fill:var(--ink)}
+  svg.chart .muted-t{fill:var(--muted)}
+  svg.chart .grid{stroke:var(--line);stroke-width:1}
+  svg.chart .bar{fill:var(--accent)}
+  svg.chart .bar.dim{fill:var(--rust)}
+  svg.chart .iqr{stroke:var(--gold);stroke-width:3}
+  /* ---------- ecosystem ---------- */
+  .eco{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:760px){.eco{grid-template-columns:1fr 1fr}}
+  .eco .e{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .eco .e b{font-family:var(--serif);display:block;margin-bottom:3px}
+  .eco .e p{font-size:14px;color:var(--muted);margin:0}
+  /* ---------- reading ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+  .filters button{font-family:var(--sans);font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px}
+  .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.filters button[aria-pressed="true"]{color:#0c1512}}
+  .readcount{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+  .articles{display:flex;flex-direction:column;gap:14px}
+  .art{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+  .art.read{opacity:.62}
+  .art .top{display:flex;gap:12px;align-items:flex-start}
+  .art .num{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--accent);line-height:1.2;min-width:34px}
+  .art h3{margin:0;font-size:18px;line-height:1.45}
+  .art h3 a{color:var(--ink);text-decoration:none}
+  .art h3 a:hover{color:var(--accent);text-decoration:underline}
+  .art .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:3px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:2px}
+  .tag.measure{background:var(--navy-soft);color:var(--navy)} .tag.gov{background:var(--rust-soft);color:var(--rust)} .tag.plat{background:var(--gold-soft);color:var(--gold)}
+  .art .sum{font-size:14.5px;margin:10px 0 8px}
+  .art .why{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin:0}
+  .art .why b{color:var(--ink)}
+  .art .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .art .open{font-weight:700;font-size:14.5px}
+  .art .mark{margin-left:auto;font-family:var(--sans);font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;min-height:36px}
+  .art .mark[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  /* ---------- plan ---------- */
+  .plan{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.plan{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.plan{grid-template-columns:repeat(3,1fr)}}
+  .day{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .day .d{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--accent);font-weight:600}
+  .day h3{margin:2px 0 8px;font-size:16.5px}
+  .day ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+  .day li{margin-bottom:4px}
+  /* ---------- caveats / footer ---------- */
+  .caveats{background:var(--surface2);border-radius:var(--radius);padding:20px 22px}
+  .caveats ul{margin:0;padding-left:20px;font-size:14.5px}
+  .caveats li{margin-bottom:8px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+  footer p{margin:0 0 6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1><span class="flame">🔥</span> 野火精选 <span style="font-size:13px;color:var(--dim);font-weight:400">· Jin 的阅读库</span></h1>
-  <div class="sub">每日推送沉淀 + 野火原创整理 · 精选标准：新颖性 / 机制深度 / 可落地性</div>
-</header>
 
-<div class="tabs">
-  <button class="tab on" data-v="articles">📄 文章库</button>
-  <button class="tab" data-v="guide">🧭 学习路径</button>
-  <button class="tab" data-v="fw">🏗️ 体系框架</button>
-</div>
+  <header class="hero">
+    <div class="dateline"><span>框架先行 · 全球来源（非中文）</span><span>资料核验于 2026-11-17</span><span>全库 101 篇</span></div>
+    <h1>AI 营销 Agent：先建框架，再读文章</h1>
+    <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
+    <div class="thesis">
+      <div class="t"><b>平台自动化 ≠ Agent 自动化</b><p>Meta Advantage+、Google Performance Max / AI Max、TikTok Smart+ 已经在各自的围墙花园里做竞价、扩量和创意组装。你的系统不取代它，而是<b style="display:inline;font-size:inherit">在它之上</b>感知、决策、通过 API 执行——并给它装上护栏。</p></div>
+      <div class="t rust"><b>创意就是定向</b><p>自 Meta Andromeda（2024 年 12 月）起，检索引擎直接读广告本身来决定它能触达谁。0→1 的第一笔投入应该是<b style="display:inline;font-size:inherit">创意多样性 + 干净的转化信号</b>，而不是更精细的人工定向。</p></div>
+      <div class="t navy"><span class="big">&lt; 5%</span><b>真正的全自动还很稀有</b><p>据 Gartner（经 Adweek 2026 年 10 月报道），2025 年高度自动化的营销用例不足 5%，预计 2028 年到 15%。正确路径是分级爬梯：审批门逐步收窄，而不是一步到位。</p></div>
+    </div>
+  </header>
 
-<!-- ARTICLES -->
-<div class="view on" id="v-articles">
-  <div class="toolbar">
-    <input type="search" id="q" placeholder="搜索标题 / 推荐理由 / 来源…">
-    <div class="chips" id="chips"></div>
-    <div class="subchips" id="subchips"></div>
+  <div class="layout">
+    <nav class="toc" aria-label="目录">
+      <div class="toc-h">目录</div>
+      <a href="#map">01 全景地图</a>
+      <a href="#platforms">02 平台与 API</a>
+      <a href="#arch">03 系统架构</a>
+      <a href="#ladder">04 自主阶梯与搭建顺序</a>
+      <a href="#concepts">05 核心概念</a>
+      <a href="#data">06 数据锚点：增量基准</a>
+      <a href="#eco">07 工具与生态</a>
+      <a href="#reading">08 全部文章 · 101 篇</a>
+      <a href="#plan">09 六天阅读计划</a>
+      <a href="#caveats">10 未决问题</a>
+    </nav>
+
+    <main>
+      <!-- 01 MAP -->
+      <section id="map">
+        <h2><span class="no">01</span>全景地图：营销 Agent 到底覆盖什么</h2>
+        <p class="lede">六个职能。每一格都分三层看：Agent 做什么、平台已经替你做了什么、以及你仍然必须自己建的部分——第三列才是你的工作量所在。</p>
+        <div class="fmap">
+          <div class="fn"><h3>创意生成</h3><dl>
+            <dt>Agent 做</dt><dd>从 brief 出发产出角度 / 钩子、文案、图视频变体、本地化与尺寸适配；生成必须以产品数据库为依据，而非模型自由发挥。</dd>
+            <dt>平台已做</dt><dd>Meta Advantage+ Creative、Google AI Max 文案定制、TikTok Symphony（Smart+ 内）都能生成、扩展、混剪素材。</dd>
+            <dt>你仍要建</dt><dd>品牌事实源（规范 + 主张数据库）、生成提示词、多层审核、疲劳检测、变体→原型（archetype）的追踪。</dd></dl></div>
+          <div class="fn"><h3>媒体购买 / 竞价</h3><dl>
+            <dt>Agent 做</dt><dd>设定与调整预算、出价、上限；暂停 / 关停 / 放量广告组；决定广告系列结构。</dd>
+            <dt>平台已做</dt><dd>Smart Bidding（Google）、Advantage+ 预算与版位优化、Smart+ CBO——都在黑盒内部完成。</dd>
+            <dt>你仍要建</dt><dd>决策策略：<em>何时</em>干预、用什么阈值，以及 LLM 无权突破的硬上限。</dd></dl></div>
+          <div class="fn"><h3>预算分配</h3><dl>
+            <dt>Agent 做</dt><dd>按边际增量回报在跨渠道 / 跨系列之间再分配预算。</dd>
+            <dt>平台已做</dt><dd>只有系列内部的分配（如 PMax 在 Google 各渠道间分配）。</dd>
+            <dt>你仍要建</dt><dd>以增量校正后的回报（而非后台 ROAS）为输入的跨渠道分配器，加上节奏控制与日 / 周上限。</dd></dl></div>
+          <div class="fn"><h3>受众 / 分群</h3><dl>
+            <dt>Agent 做</dt><dd>用一方数据、相似人群、意图信号构建与刷新分群；排除已有客户。</dd>
+            <dt>平台已做</dt><dd>Advantage+ Audience 把你的输入当作<em>建议</em>并自动扩展；AI Max 无关键词匹配；Smart+ 自动定向。</dd>
+            <dt>你仍要建</dt><dd>以数据形式定义的受众、排除 / 抑制逻辑、合规的身份方案（不依赖用户级追踪）。</dd></dl></div>
+          <div class="fn"><h3>度量 / 增量</h3><dl>
+            <dt>Agent 做</dt><dd>地理留出（geo holdout）、增量提升研究、MMM；把结果转成每渠道的校正系数。</dd>
+            <dt>平台已做</dt><dd>平台自家的 lift 研究（Meta / Google Conversion Lift，用户级最低约 $5,000）——等于平台给自己判卷。</dd>
+            <dt>你仍要建</dt><dd>独立度量：以自有销售 / CRM 为事实源，GeoLift、Meridian GeoX，以及用实验校准的 MMM。</dd></dl></div>
+          <div class="fn"><h3>报告 / 洞察</h3><dl>
+            <dt>Agent 做</dt><dd>自然语言的业绩叙述、异常检测、根因分析、下一步行动建议。</dd>
+            <dt>平台已做</dt><dd>Ads Manager / Google Ads 报表；PMax 的渠道级报表（2025 年补齐）。</dd>
+            <dt>你仍要建</dt><dd>统一的跨渠道事实表（花费、归因收入 vs 增量收入、毛利），以及每一次 Agent 动作的审计日志。</dd></dl></div>
+        </div>
+        <div class="note"><b>两个容易浪费工夫的误区。</b>其一，「Agentic」≠「自动化」：一条「CPA &gt; $X 就暂停」的规则是自动化；Agent 是在非结构化状态（创意、市场、漏斗）上推理、并通过工具在多个动作中做选择。其二，市场上有两种 Agent：替广告主在围墙花园里买量的（你要建的这种），和买卖双方之间的 Agent 对 Agent 交易（AdCP / AAMP，目前以 CTV 和媒体方为主，还很早期）。</div>
+      </section>
+
+      <!-- 02 PLATFORMS -->
+      <section id="platforms">
+        <h2><span class="no">02</span>三大平台今天自动化到什么程度</h2>
+        <p class="lede">先搞清楚每家平台「替你决定了什么、还留给你什么」，才知道你的系统该写哪一层。平台给出的效果数字均为其官方口径，当方向看，不要当承诺。</p>
+        <div class="plats">
+          <div class="plat">
+            <div class="pname">Meta</div><div class="pprod">Advantage+ · Andromeda · GEM</div>
+            <h4>它决定</h4><p>谁有资格看到广告（检索短名单）、排序与竞价、预算、版位、创意变体。</p>
+            <h4>你保留</h4><p>目标、预算 / 上限、创意素材、品牌控制、受众<em>建议</em>、排除项。</p>
+            <h4>关键事实</h4><ul>
+              <li>Andromeda（2024-12-02，Engineering at Meta）：检索把「数千万候选」收窄到「几千」，召回 +6%、广告质量 +8%（选定人群），模型容量 10,000×，跑在 NVIDIA Grace Hopper 与 MTIA 上。</li>
+              <li>GEM（2025-11-10 索引）：LLM 级教师模型蒸馏进排序器；Meta 称 2025 Q2 Instagram 转化 +5%、Facebook Feed +3%。</li>
+              <li>Meta（2025 年 4 月）：「创意多样化是找到最相关受众的最佳杠杆」——创意即定向。Advantage+ 已是新建销售 / 线索 / 应用系列的默认。</li></ul>
+          </div>
+          <div class="plat">
+            <div class="pname">Google</div><div class="pprod">Performance Max · AI Max · Smart Bidding</div>
+            <h4>它决定</h4><p>渠道、受众、素材组合、出价、落地页（最终到达网址扩展）、关键词之外的查询匹配。</p>
+            <h4>你保留</h4><p>预算、目标（tCPA / tROAS）、素材组与受众信号、品牌包含 / 排除、否定词、网址控制、意向地域。</p>
+            <h4>关键事实</h4><ul>
+              <li>PMax：一个系列跑遍 Search、YouTube、Display、Discover、Gmail、Maps，素材按素材组组织，Google AI 实时组装广告。</li>
+              <li>AI Max（2025-05-06）：搜索词匹配（广泛 + 无关键词）、文案定制、最终到达网址扩展；Google 称通常 +14% 转化、CPA / ROAS 相近，精确 / 词组为主的系列可达 +27%。</li>
+              <li>2025 年 PMax 补齐了渠道级报表与完整搜索词报表（4–8 月）。</li></ul>
+          </div>
+          <div class="plat">
+            <div class="pname">TikTok</div><div class="pprod">Smart+ · Symphony</div>
+            <h4>它决定</h4><p>定向、预算 / 出价（CBO）、版位、创意组合。</p>
+            <h4>你保留</h4><p>目标 / KPI、预算、地域与语言、素材；自 2025 年 10 月起自动化可<b style="color:var(--ink)">按模块开关</b>（定向 / 预算 / 创意 / 版位分别切换）。</p>
+            <h4>关键事实</h4><ul>
+              <li>Smart+（Smart Performance Campaign 的后继，2024 年 4 月起）：单系列最多 30 个广告组、每组 30 个素材组、每素材组 50 条创意。</li>
+              <li>Smart+ Catalog Ads 在封闭测试中 CPA −36%（TikTok 内部数据，2025）。</li>
+              <li>Symphony Automation：推荐创意 + 自动增强，含 50+ 语言配音。</li></ul>
+          </div>
+        </div>
+        <p class="small" style="margin-top:14px">新兴形态：Meta 的 Muse for Small Business（2026-09-29，索引）、Google 的 Ads Advisor / Analytics Advisor（2025-11-12，索引）、Amazon Ads Agent（2025 年 11 月，索引）都是平台内的对话式助手——能分析账户、起草系列、建议修改，但 Meta 的规则是「未经你批准，不发布、不发送、不花钱」。它们是审批交互的参考，不是可依赖的基础设施。</p>
+
+        <div class="api">
+          <h3>执行层：你真正要编程对接的 API</h3>
+          <p class="small" style="margin-top:-4px">三家都免费（有广告账户即可），鉴权均为 OAuth 2.0（Google 另需开发者令牌）。版本号迭代很快，动手前务必回官方文档复核。</p>
+          <div class="api-grid">
+            <div class="a"><b>Meta Marketing API</b><p>系列 / 广告组 / 广告的增删改查、自定义受众、Ads Insights、Conversions API（服务端事件），对象层级与 Ads Manager 一致。Graph API，约每 4 个月一个版本（v26.0 于 2026-07-29 发布，据二手指南）；权限 ads_read / ads_management；服务端用系统用户令牌。Meta 已于 2026 年 7 月向所有开发者开放 Ads MCP server（索引）。</p></div>
+            <div class="a"><b>Google Ads API</b><p>系列、素材组、预算、出价、GAQL 报表；PMax 通过原子化批量 Mutate 创建（预算 + 系列 + 素材组 + 素材）；AI Max 设置自 API v21 起可用。不开放的：Smart Bidding 内部逻辑、竞价数据、竞品出价。</p></div>
+            <div class="a"><b>TikTok Marketing API</b><p>系列 / 广告组 / 广告管理、Spark Ads、视频上传、受众同步。需要应用审核与企业验证，有速率限制。</p></div>
+          </div>
+          <p style="margin:14px 0 0;font-size:14.5px"><b>信号管道（不可谈判）：</b>服务端转化事件（Meta Conversions API、Google 增强型转化 / 离线转化导入、TikTok Events API）同时喂给平台和你自己的数仓。平台的优化质量上限，就是你回传的转化信号质量；而你的度量必须用自有销售 / CRM 数据，绝不能只信平台转化数。</p>
+          <p class="small" style="margin:8px 0 0">协议层（了解即可）：MCP（Anthropic，2024 年 11 月，现属 Linux Foundation）管 Agent↔工具；A2A（Google，2025 年 4 月）管 Agent↔Agent；AdCP（2025 年 10 月，AgenticAdvertising.org）管 Agent 买量任务；IAB Tech Lab 的 AAMP / ARTF 管程序化实时竞价。0→1 先用原生 API + MCP，AdCP / AAMP 是要盯的互操作赌注，不是起点（见精读 #9）。</p>
+        </div>
+      </section>
+
+      <!-- 03 ARCH -->
+      <section id="arch">
+        <h2><span class="no">03</span>一套自动投放系统的架构</h2>
+        <p class="lede">四层加一圈护栏。最重要的一条分工原则：<b>花钱的决定权在代码里，不在 LLM 里</b>——上限、计数、发布由确定性代码把关，LLM 只在边界内做语义工作（排序、起草、解读）。</p>
+        <div class="arch">
+          <div class="layer"><div class="lname">DATA LAYER · 数据层</div><h3>事实与信号</h3><p>一方数据：CRM / 订单、产品目录 + 主张数据库、品牌资产。平台数据：Insights / GAQL / TikTok 报表（花费与投放）。信号回传：CAPI / 增强型转化 / Events API。数仓：统一的花费 × 收入 × 毛利，粒度到地域 × 天。</p></div>
+          <div class="arrow">▼</div>
+          <div class="layer"><div class="lname">DECISION LAYER · 决策层</div><h3>Agent + 确定性策略</h3><p>感知：流式 / 批量指标、创意疲劳、异常、节奏。推理：LLM Agent（分析师 → 策略师）+ ML 模型（饱和曲线、MMM 边际 ROI、创意评分）。策略层是<b>代码而非 LLM</b>：预算上限、关停 / 放量规则、品牌与合规检查、审批路由。</p></div>
+          <div class="arrow">▼</div>
+          <div class="layer"><div class="lname">EXECUTION LAYER · 执行层</div><h3>工具化的 API 调用</h3><p>对 Meta / Google / TikTok API（及 MCP server）的工具封装；变更必须幂等、可 dry-run 预演；每一次调用都留日志。</p></div>
+          <div class="arrow">▼</div>
+          <div class="layer"><div class="lname">FEEDBACK / EVAL LOOP · 反馈与评估环</div><h3>两个回路</h3><p>短回路：平台指标 → 再分配 / 刷新创意。长回路：地理留出 + MMM → 校正系数 → 反哺分配器先验、创意策略与预算切分。评估：离线（历史回放、黄金集）+ 在线（影子模式、留出）；每一个决策都要有可追溯的 trace（如 LangSmith）。</p></div>
+        </div>
+        <div class="guard"><b>护栏环绕所有层：</b>硬上限、允许清单、主张核验、人工审批门。预算护栏全部写在 LLM 之外的代码里：账户 / 日硬上限、单次变更上限（如预算 ±15% / 天）、最低 ROAS / 最高 CPA 触发自动暂停、关停规则（如 3× 目标 CPA 且零转化）、节奏告警、全局急停开关。每次变更记录操作者、理由与变更前后状态——2025 年 11 月曾有 Meta 系列在首小时花掉日预算 150%+ 的报道，这正是第一个要防的失败模式。</div>
+      </section>
+
+      <!-- 04 LADDER -->
+      <section id="ladder">
+        <h2><span class="no">04</span>自主阶梯：一次只上一级</h2>
+        <p class="lede">每一级都有明确的「毕业标准」。没有通过评估，就不要放宽权限——这是整份框架里最可执行的一页。</p>
+        <div class="ladder">
+          <div class="rung"><div class="lv">L0</div><div><h3>手动 · 只读</h3><p>Agent 什么都不做，只有看板和告警；全部决策与执行由人完成。</p><p class="exit"><b>毕业标准：</b>数据层可靠；一个渠道以只读方式经 API 跑通。</p></div></div>
+          <div class="rung"><div class="lv">L1</div><div><h3>辅助 · 只建议</h3><p>Agent 起草动作并附理由，不做任何写入；人在应用内逐条批准 / 驳回。</p><p class="exit"><b>毕业标准：</b>建议被接受或被正确驳回的比例 &gt; 90%；评估全绿。</p></div></div>
+          <div class="rung"><div class="lv">L2</div><div><h3>半自动 · 有界写入</h3><p>Agent 在上限内执行预批准的动作类（如 CPA &gt; 3× 目标自动暂停、每日预算转移 ≤ 15%）；人每天复查队列，批准新创意与预算上调。</p><p class="exit"><b>毕业标准：</b>连续 4–8 周无护栏突破；影子模式结果与人工一致。</p></div></div>
+          <div class="rung"><div class="lv">L3</div><div><h3>自动 · 受监督</h3><p>完整回路，包括创意生成与上线，全部在预算包络与品牌锁定之内；人设定目标与上限、每周复盘、处理异常。</p><p class="exit"><b>毕业标准：</b>回报经增量验证；事故预案实测过。</p></div></div>
+          <div class="rung"><div class="lv">L4</div><div><h3>全自动 · 愿景</h3><p>在包络内无限期运行，只上报异常；人只做治理：目标、上限、品牌事实源、审计。</p><p class="exit"><b>现状：</b>今天高度自动化的营销用例不足 5%（Gartner，经 Adweek 2026 年 10 月报道）。</p></div></div>
+        </div>
+        <h3>0→1 推荐搭建顺序</h3>
+        <div class="steps">
+          <div class="step"><b>只读数据 + 报告 Agent</b>——先在 Meta 上把数拉通、把报表做对。</div>
+          <div class="step"><b>确定性规则</b>——暂停 / 关停 / 节奏，全部经人工批准执行。</div>
+          <div class="step"><b>创意生成流水线</b>——配齐五层审核（见概念区与精读 #12）。</div>
+          <div class="step"><b>预算分配器</b>——以增量校正后的回报为输入，而不是后台 ROAS。</div>
+          <div class="step"><b>扩渠道</b>——再接 Google、TikTok，收拢到一个渠道抽象层后面。</div>
+          <div class="step"><b>逐级放权</b>——按阶梯一次放宽一个动作类。不要一上来就做能花钱的自由多 Agent 群。</div>
+        </div>
+      </section>
+
+      <!-- 05 CONCEPTS -->
+      <section id="concepts">
+        <h2><span class="no">05</span>搭建者必须吃透的概念</h2>
+        <p class="lede">九个概念，按「会在哪一步咬你」排序。前三个决定架构，中间三个决定安全，最后三个决定你算出来的数字能不能信。</p>
+        <div class="concepts">
+          <div class="concept"><h3>工作流 vs Agent</h3><p>Anthropic（2024 年 12 月）的定义是这个领域的标准词汇：<b>工作流</b> = LLM 与工具走预先写好的代码路径；<b>Agent</b> = LLM 动态决定自己的流程与工具使用。五种可组合的工作流模式——提示链、路由、并行化、编排者-执行者、评估者-优化者——覆盖了大多数真实需求。原则：用能通过评估的最简模式；只有当路径无法预先写死、但进展可以验证时，才上真正的 Agent。先直接调 LLM API，框架（LangGraph、CrewAI 等）的抽象会遮住提示词、让调试变难。</p></div>
+          <div class="concept"><h3>工具使用 / Agent-计算机接口</h3><p>设计工具要像设计 UI 一样认真：命名精确、schema 严谨、文档清楚、输出结构化、带幂等键。再强调一次分工：LLM 永远不决定「要不要花钱」——上限、计数、发布由代码决定，LLM 只在边界内做语义判断。</p></div>
+          <div class="concept"><h3>评估即产品</h3><p>离线评估（黄金创意集、历史回放）、在线评估（影子模式：Agent 提议、人执行、再对比）、决策 trace，三者缺一不可。测不了 Agent 的决策质量，就不能安全地放宽它的权限。Anthropic 的三条原则：简单、透明（展示规划步骤）、工具设计用心。</p></div>
+          <div class="concept"><h3>幻觉 / 主张风险</h3><p>模型会一本正经地编造价格、规格、折扣和统计数字。对策是检索 grounding（只从产品 / 主张数据库生成）+ 主张核验层（凡无法对事实源核验的一律拒绝）+ 抽样批次审计。落地细节见精读 #12 的五层流水线。</p></div>
+          <div class="concept"><h3>品牌安全：两层</h3><p><b>适配性</b>（广告出现在哪里，平台有品牌安全模块）与<b>身份一致性</b>（创意是否还是这个品牌：语调、色值、字体、主张）。规模化之后真正的杀手不是灾难性错误，而是大量「略微跑偏」的变体在一个季度内稀释品牌。新兴解法是 <span class="src">brand.json</span>——品牌自有域名上的机器可读品牌事实文件（AdCP 3.0），见精读 #11。</p></div>
+          <div class="concept"><h3>预算护栏</h3><p>确定性、在代码里、在 LLM 之外：账户 / 日硬上限、单次变更上限、ROAS 下限 / CPA 上限触发自动暂停、关停规则、节奏告警、全局急停。每次变更记录操作者、理由、前后状态。超支失控（见 03 节的 150% 案例）是第一个要设计防御的失败模式。</p></div>
+          <div class="concept wide"><h3>归因 vs 增量 vs MMM：三角互证，不要只选一个</h3>
+            <ul>
+              <li><b>归因</b>（末次点击 / MTA）：哪个触点「认领」了转化。适合日常运营；系统性高估再营销与品牌词搜索；受隐私变化侵蚀（仅浏览器追踪会漏掉 30–40% 的转化）。</li>
+              <li><b>增量</b>（地理留出、人群留出、平台 lift）：这笔花费<em>导致</em>了什么，相对于反事实。预算决策的金标准；慢（数周）、粗（渠道级）。</li>
+              <li><b>MMM</b>（Meridian、Robyn）：用饱和与衰减（adstock）回归销售与花费的关系；常开、跨渠道、隐私耐久（聚合数据）。但本质是相关性，必须用实验结果作先验来校准。</li>
+            </ul>
+            <p style="margin-top:8px">运行规则：日常用归因，每季度对主要渠道做地理实验（产出 = 对平台 ROAS 的一个校正系数），跨渠道分配用 MMM——并且要复测，因为平台一变，系数就会漂移。</p></div>
+          <div class="concept"><h3>创意即定向，疲劳是时钟</h3><p>Andromeda 之下，多样化创意（不同角度、钩子、形式、人群）是触达的主要杠杆；近似重复的创意会被算作同一条。创意死得很快——一项 2026 年对 290 万条 Meta 广告的分析显示中位寿命仅 3 天——所以系统需要持续刷新节奏，而不是一次性产出一批。</p></div>
+          <div class="concept"><h3>学习期 / 信号质量</h3><p>平台每个广告组每周约需 50 个转化事件才能退出学习期，改动会重置学习。你的 Agent 必须批量提交变更、尊重学习窗口、不来回折腾设置。干净、去重的服务端转化信号，比任何出价技巧都重要。</p></div>
+        </div>
+      </section>
+
+      <!-- 06 DATA -->
+      <section id="data">
+        <h2><span class="no">06</span>数据锚点：平台 ROAS 有多不可信</h2>
+        <p class="lede">Stella 基于 225 个地理实验（DTC 品牌，2024 年 8 月–2025 年 12 月）发布的增量 ROAS（iROAS）基准。这是目前少有的公开跨渠道对照：先记住量级，再谈优化。</p>
+        <div class="chartcard">
+          <h3>各渠道增量 ROAS 中位水平（iROAS，×）</h3>
+          <div class="chart-scroll">
+          <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="条形图：Performance Max 2.98 倍，Meta 2.92 倍，全部渠道中位数 2.31 倍（四分位距 1.36 到 3.24），TikTok 0.94 倍，品牌词搜索 0.70 倍">
+            <!-- gridlines: plot x 170..670 = 0..3.5, 142.857/unit -->
+            <line class="grid" x1="170" y1="18" x2="170" y2="262"/>
+            <line class="grid" x1="313" y1="18" x2="313" y2="262"/>
+            <line class="grid" x1="456" y1="18" x2="456" y2="262"/>
+            <line class="grid" x1="599" y1="18" x2="599" y2="262"/>
+            <text class="muted-t" x="170" y="282" font-size="12" text-anchor="middle">0×</text>
+            <text class="muted-t" x="313" y="282" font-size="12" text-anchor="middle">1×</text>
+            <text class="muted-t" x="456" y="282" font-size="12" text-anchor="middle">2×</text>
+            <text class="muted-t" x="599" y="282" font-size="12" text-anchor="middle">3×</text>
+            <!-- PMax 2.98 -->
+            <text x="162" y="49" font-size="13.5" text-anchor="end">Performance Max</text>
+            <rect class="bar" x="170" y="28" width="426" height="28" rx="3"/>
+            <text x="604" y="49" font-size="13.5" font-weight="600">2.98×</text>
+            <!-- Meta 2.92 -->
+            <text x="162" y="101" font-size="13.5" text-anchor="end">Meta</text>
+            <rect class="bar" x="170" y="80" width="417" height="28" rx="3"/>
+            <text x="595" y="101" font-size="13.5" font-weight="600">2.92×</text>
+            <!-- Median 2.31, IQR 1.36-3.24 -->
+            <text x="162" y="153" font-size="13.5" text-anchor="end">全部渠道中位数</text>
+            <rect class="bar" x="170" y="132" width="330" height="28" rx="3"/>
+            <line class="iqr" x1="364" y1="146" x2="633" y2="146"/>
+            <line class="iqr" x1="364" y1="138" x2="364" y2="154"/>
+            <line class="iqr" x1="633" y1="138" x2="633" y2="154"/>
+            <text x="508" y="153" font-size="13.5" font-weight="600">2.31×</text>
+            <!-- TikTok 0.94 -->
+            <text x="162" y="205" font-size="13.5" text-anchor="end">TikTok</text>
+            <rect class="bar dim" x="170" y="184" width="134" height="28" rx="3"/>
+            <text x="312" y="205" font-size="13.5" font-weight="600">0.94×</text>
+            <!-- Branded search 0.70 -->
+            <text x="162" y="257" font-size="13.5" text-anchor="end">品牌词搜索</text>
+            <rect class="bar dim" x="170" y="236" width="100" height="28" rx="3"/>
+            <text x="278" y="257" font-size="13.5" font-weight="600">0.70×</text>
+          </svg>
+          </div>
+          <p class="small" style="margin:6px 0 0">中位数上的金色须线为四分位距（IQR 1.36×–3.24×）。低于 1× 意味着每花 1 元、增量收入不到 1 元（未计毛利）。来源：Stella 增量测试指南（2026 年 6 月更新），样本为自选的 DTC 品牌，结果不可直接外推。另注意方向并非单边：Stella 的 46 个反向留出实验中，Meta 的实际增量平均比其报告值还高 21%——平台数字是两个方向都可能错。配合阅读：Haus 对 640 个 Meta 测试的分析也发现 Advantage+ 在测试中期看似好 9%、到结束时反而差 12%（见精读 #7）。</p>
+        </div>
+      </section>
+
+      <!-- 07 ECO -->
+      <section id="eco">
+        <h2><span class="no">07</span>工具与生态速览</h2>
+        <p class="lede">这个领域变化快、厂商自报数字多。下表是「原型地图」而非推荐清单：融资与效果数字均为媒体 / 厂商口径，未经独立核实。</p>
+        <div class="eco">
+          <div class="e"><b>Agent 买量平台</b><p>Apostra（前 Scope3，AdCP 发起方，跨 Meta / Google / Pinterest / Reddit / Spotify / ChatGPT 买量）、PubMatic AgenticOS（2026 年 1 月）、Magnite 买方 Agent、The Trade Desk 对话式界面、Kargo Project Kera。目前以 CTV / 程序化为主，金额小、有人盯着。</p></div>
+          <div class="e"><b>跨渠道 AI 广告管理</b><p>Synter Media（MCP server，覆盖 27 个平台）、MINT.ai、Abijany（经官方 API 操作 Meta / Google / TikTok / YouTube，主打护栏）。与你要建的系统最同构——值得研究的是它们的护栏与审批交互。</p></div>
+          <div class="e"><b>创意生成 Agent</b><p>Runway Ads（视频变体本地化）、Celtra（创意自动化 + 治理，brand.json 共同作者）、VIMDRIVE、AdCreative.ai、Jasper、Writer。差异化已经不在生成速度，而在治理与主张核验。</p></div>
+          <div class="e"><b>度量 / 增量</b><p>Haus、Stella / Measured、Northbeam，以及开源的 Google Meridian + GeoX、Meta GeoLift（2021）、Meta Robyn（开源 MMM）。GeoLift 与 Meridian 免费，小团队就能跑——这是你的分配器要依赖的度量栈。</p></div>
+          <div class="e"><b>Agent 框架（开源）</b><p>LangGraph（有状态图，适合长时运行的广告回路）、CrewAI（角色制：分析师 / 策略师 / 执行者）、AutoGen、MCP（工具标准），以及 n8n / Temporal（可靠执行与调度——动钱的路径放在确定性工作流工具里，不要放进 LLM 循环）。观测配 LangSmith 一类 trace 工具。</p></div>
+          <div class="e"><b>标准组织</b><p>AgenticAdvertising.org / AdCP（brand.json、AdCP 3.0）、IAB Tech Lab AAMP / ARTF、Prebid.org（参考销售 Agent）。Agent 对 Agent 买量正在这里标准化：盯着看，但围墙花园买量先别押在上面。</p></div>
+        </div>
+      </section>
+
+      <!-- 08 READING -->
+      <section id="reading">
+        <h2><span class="no">08</span>全部文章 · 101 篇</h2>
+        <p class="lede">全部为英文（及非中文）来源，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
+        <div class="filters" role="group" aria-label="按类别筛选">
+          <button data-f="all" aria-pressed="true">全部 101</button>
+          <button data-f="base" aria-pressed="false">基础</button>
+          <button data-f="plat" aria-pressed="false">平台深挖</button>
+          <button data-f="arch" aria-pressed="false">系统架构</button>
+          <button data-f="measure" aria-pressed="false">度量 / 增量</button>
+          <button data-f="gov" aria-pressed="false">治理与前沿</button>
+        </div>
+        <p class="readcount" id="readcount">已读 0 / 101</p>
+        <div class="articles" id="articles">
+
+          <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
+            <h3><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective AI agents</a><span class="tag">基础</span></h3>
+            <div class="meta">Anthropic · 2024-12-19</div></div></div>
+            <p class="sum">Anthropic 划出了这个领域的标准分界：工作流（LLM 与工具走预定义代码路径）与 Agent（LLM 动态主导自己的流程与工具使用），并给出五种可组合的工作流模式——提示链、路由、并行化、编排者-执行者、评估者-优化者——以及先直接调 API、保持简单与透明、认真设计工具、先评估再加复杂度的建议。（页面已注明 2024 年 12 月以来的工具生态变化，但模式本身未变。）</p>
+            <p class="why"><b>为什么读：</b>这是防止你第一天就去搭「自由奔跑的 Agent 群」的设计词汇表——广告系统的绝大部分应该是带闸门的工作流，真正的 Agent 只留给无法预写路径、但能验证进展的开放任务。</p>
+            <div class="row"><a class="open" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="plat"><div class="top"><div class="num">02</div><div>
+            <h3><a href="https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/" target="_blank" rel="noopener">Meta Andromeda: Supercharging Advantage+ automation with the next-gen personalized ads retrieval engine</a><span class="tag plat">平台 · Meta</span></h3>
+            <div class="meta">Engineering at Meta · 2024-12-02</div></div></div>
+            <p class="sum">Meta 官方工程解读 Andromeda：检索是广告投放的第一阶段，把数千万候选收窄到几千再进入排序；跑在 NVIDIA Grace Hopper（及 MTIA）上的定制深度网络带来 10,000× 模型容量、检索召回 +6%、选定人群广告质量 +8%，分层索引就是为吸收 Advantage+ 与生成式 AI 带来的创意量爆炸而建的。</p>
+            <p class="why"><b>为什么读：</b>它解释了「为什么创意现在是定向输入」——决定谁能看到广告的是检索层，不是你的受众设置；你的系统必须持续产出真正不同的多样化创意。</p>
+            <div class="row"><a class="open" href="https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="plat"><div class="top"><div class="num">03</div><div>
+            <h3><a href="https://blog.google/products/ads-commerce/google-ai-max-for-search-campaigns/" target="_blank" rel="noopener">Introducing AI Max for Search campaigns</a><span class="tag plat">平台 · Google</span></h3>
+            <div class="meta">Google（The Keyword）· Brian Burdick · 2025-05-06</div></div></div>
+            <p class="sum">Google 把 AI Max 定义为 Search 系列内的一键功能套件：搜索词匹配（广泛 + 无关键词）、文案定制（自动生成标题 / 描述）、最终到达网址扩展，配套品牌 / 地域控制与更丰富的搜索词报表。Google 称通常 +14% 转化、CPA / ROAS 相近，精确 / 词组为主的系列 +27%；发布案例含 L'Oréal（转化率 2×、单转化成本 −31%）与 MyConnect（线索 +16%）——均为 Google 口径。</p>
+            <p class="why"><b>为什么读：</b>这是 Google 一侧「交易条件」的权威表述：关键词清单的重要性下降，落地页 / 素材质量与意图覆盖上升；它同时划清了你的系统还能以编程方式控制什么、什么已被 Google 接管。</p>
+            <div class="row"><a class="open" href="https://blog.google/products/ads-commerce/google-ai-max-for-search-campaigns/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="plat"><div class="top"><div class="num">04</div><div>
+            <h3><a href="https://ads.tiktok.com/business/en-GB/blog/smart-plus-ai-performance-solution" target="_blank" rel="noopener">Smart+: AI-Powered Solution To Maximise Ad Campaign Results</a><span class="tag plat">平台 · TikTok</span></h3>
+            <div class="meta">TikTok for Business · 2026-05-13（2026-10-20 更新）</div></div></div>
+            <p class="sum">TikTok 官方 Smart+ 总览：自动化覆盖定向、预算 / 出价（CBO）、版位与创意（流量、应用、线索、销售），现已可按模块分别开关而非全有全无；上限为 30 广告组 / 30 素材组 / 每素材组 50 创意。Smart+ Catalog Ads 称封闭测试 CPA −36%（TikTok 内部数据，2025）；Symphony Automation 含推荐创意与自动增强（含 50+ 语言配音）。</p>
+            <p class="why"><b>为什么读：</b>TikTok 是多渠道搭建的第三条腿，也是唯一往「更细粒度控制」回摆的平台——它把自动化做成逐模块开关，正是你自己的系统该用的暴露方式，而不是一个总开关。</p>
+            <div class="row"><a class="open" href="https://ads.tiktok.com/business/en-GB/blog/smart-plus-ai-performance-solution" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="arch"><div class="top"><div class="num">05</div><div>
+            <h3><a href="https://medium.com/@brian-curry-research/building-an-agentic-martech-stack-a-technical-deep-dive-07d51931336a" target="_blank" rel="noopener">Building an Agentic MarTech Stack: A Technical Deep Dive</a><span class="tag">架构</span></h3>
+            <div class="meta">Medium · Brian James Curry · 2026 年 2 月</div></div></div>
+            <p class="sum">一份全栈蓝图：编排层（LangGraph / CrewAI）、Agent 层（系列优化、内容生成、受众智能、预算分配、监控、A/B 测试）、推理层（LLM + 向量检索 + ML 模型）、感知层（Kafka / Flink / Redis）、动作层（Google / Meta / TikTok / 邮件 / CMS / CRM）与可观测性，含 LangGraph 代码、感知-推理-行动回路，以及分阶段上线（从影响最大、风险最低的 Agent 开始，6 周内 10% → 50% → 100% 预算）。<b>注意：</b>文中「CPA 降低 30–40%」只归因于未具名的早期采用者，无来源，只能当示意看。</p>
+            <p class="why"><b>为什么读：</b>这是清单里最接近「可照着建」的参考架构——学它的分层与上线纪律，别学它没出处的效果数字。</p>
+            <div class="row"><a class="open" href="https://medium.com/@brian-curry-research/building-an-agentic-martech-stack-a-technical-deep-dive-07d51931336a" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="measure"><div class="top"><div class="num">06</div><div>
+            <h3><a href="https://searchengineland.com/google-meridian-ppc-guide-494563" target="_blank" rel="noopener">The PPC marketer's guide to Google's Meridian</a><span class="tag measure">度量 · MMM</span></h3>
+            <div class="meta">Search Engine Land · 2026-10-09</div></div></div>
+            <p class="sum">Meridian（2024 年推出，2025 年初向所有人开放）是 Python 写的、完全贝叶斯的开源 MMM：地域级分层建模、用 Google 搜索量作自然需求的控制变量、时变截距，以及关键机制——用增量实验结果校准先验。指南给出五步落地法（数据准备、含 adstock / 饱和的设定、MCMC 训练与诊断、校准、情景优化），并对数据洁净度与技术门槛有诚实的提醒。</p>
+            <p class="why"><b>为什么读：</b>MMM 是分配器的「长回路大脑」——这是用因果、隐私耐久的数据（而非后台 ROAS）做预算决策的实操入口，而且代码可查，不是厂商黑盒。</p>
+            <div class="row"><a class="open" href="https://searchengineland.com/google-meridian-ppc-guide-494563" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="measure"><div class="top"><div class="num">07</div><div>
+            <h3><a href="https://orbitllm.com/resources/guides/incrementality-testing-geo-holdout" target="_blank" rel="noopener">Incrementality Testing on a Small Budget: The Geo Holdout Method (2026)</a><span class="tag measure">度量 · 增量</span></h3>
+            <div class="meta">Orbit · 2026-09-25</div></div></div>
+            <p class="sum">一份小预算、无厂商绑定的地理留出配方：用未投放市场构建合成对照，花钱<em>之前</em>先做功效分析（GeoLift 或 Meridian GeoX，都免费开源），留出 2–5 个市场至少一个购买周期加一段后期，产出一个<b>校正系数</b>（增量 ROAS ÷ 平台 ROAS）去修正此后所有平台数字。文中记录了常见陷阱——中途读结果（Haus：Advantage+ 中期看似好 9%、结束时差 12%）、泄漏、测试太短——以及新出现的低门槛（Google 用户级 lift 起价 $5,000）。</p>
+            <p class="why"><b>为什么读：</b>全清单最可操作的一篇度量文章：0→1 阶段用地域销售数据加免费工具就能跑，而它产出的系数正是跨渠道预算分配器需要的输入。</p>
+            <div class="row"><a class="open" href="https://orbitllm.com/resources/guides/incrementality-testing-geo-holdout" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="measure"><div class="top"><div class="num">08</div><div>
+            <h3><a href="https://www.stellaheystella.com/blog/how-to-test-for-incremental-impact-paid-media-incrementality-testing" target="_blank" rel="noopener">How to Test For Incremental Impact: Paid Media &amp; Incrementality Testing</a><span class="tag measure">度量 · 基准</span></h3>
+            <div class="meta">Stella · 2026 年 6 月更新</div></div></div>
+            <p class="sum">Stella 先定义增量收入（实际减反事实），再按可审计性给五种测试设计排序（地理留出、人群留出、平台 lift、switchback、实验校准 MMM），并发布其 225 个 DTC 测试基准（2024 年 8 月–2025 年 12 月）：iROAS 中位数 2.31×（IQR 1.36–3.24×）、品牌词搜索 0.70×、Meta 2.92×、Performance Max 2.98×、TikTok 0.94×。文中明确标注样本为自选，且平台 ROAS 两个方向都可能误导（46 个反向留出中 Meta 实际增量平均比报告高 21%）。</p>
+            <p class="why"><b>为什么读：</b>它同时给你决策框架（选哪种测试、看哪个 KPI——总收入、新客还是毛利，答案会变）和唯一公开的跨渠道 iROAS 基准，用来校验你的第一批测试结果。</p>
+            <div class="row"><a class="open" href="https://www.stellaheystella.com/blog/how-to-test-for-incremental-impact-paid-media-incrementality-testing" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="gov"><div class="top"><div class="num">09</div><div>
+            <h3><a href="https://www.adweek.com/media/a-guide-to-the-new-wide-world-of-agentic-advertising-and-commerce-protocols/" target="_blank" rel="noopener">A Guide to the New, Wide World of Agentic Advertising and Commerce Protocols</a><span class="tag gov">前沿 · 协议</span></h3>
+            <div class="meta">Adweek · 2026-05-28</div></div></div>
+            <p class="sum">一张协议栈地图：基础设施层（MCP，2024 年 11 月；A2A，Google，2025 年 4 月）、Agent 广告层（AdCP，2025 年 10 月，基于 MCP，由 AgenticAdvertising.org 主持；IAB Tech Lab 的 ARTF / AAMP 作为改造 RTB 的另一条路线；Agentic Audiences 做隐私安全的信号交换），以及 Agent 商业层（OpenAI / Stripe 的 ACP、Google UCP、AP2、Visa TAP、x402）。</p>
+            <p class="why"><b>为什么读：</b>写第一行集成代码之前，先弄清每个标准在哪一层——0→1 应落在原生 API / MCP 上，这篇告诉你该盯什么、什么还不能押上公司。</p>
+            <div class="row"><a class="open" href="https://www.adweek.com/media/a-guide-to-the-new-wide-world-of-agentic-advertising-and-commerce-protocols/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="gov"><div class="top"><div class="num">10</div><div>
+            <h3><a href="https://www.adweek.com/programmatic/adweek-tech-advantage-ai-agents-are-increasingly-getting-their-hands-on-ad-dollars/" target="_blank" rel="noopener">AI Agents Are Increasingly Getting Their Hands on Ad Dollars</a><span class="tag gov">现状 · 案例</span></h3>
+            <div class="meta">Adweek（Tech Advantage）· 2026-10-06</div></div></div>
+            <p class="sum">一份落地的现状报告：Apostra 的 Agent 三个月经手约 $120 万买量；Rouge Care 称经 PubMatic AgenticOS 在 $25,000 的 CTV 花费上做到 5× ROAS；The Trade Desk、Magnite、Kargo、Runway 都在出 Agent 产品——但「没有人在规模化地做这件事」：高度自动化的部署在 2025 年营销用例中不足 5%（Gartner，2028 年预测 15%），悬而未决的是问责（「Agent 重分配了 $1,000 万、效果掉了，谁负责？」）与协议碎片化。</p>
+            <p class="why"><b>为什么读：</b>给 0→1 计划的解毒剂：真金白银在动，但金额小、有人监督——这正好验证了 04 节的分级阶梯，也提醒你从第一天就设计问责与审计轨迹。</p>
+            <div class="row"><a class="open" href="https://www.adweek.com/programmatic/adweek-tech-advantage-ai-agents-are-increasingly-getting-their-hands-on-ad-dollars/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="gov"><div class="top"><div class="num">11</div><div>
+            <h3><a href="https://celtra.com/blog/agentic-advertising-without-governance-is-just-chaos-at-scale/" target="_blank" rel="noopener">Agentic Advertising Without Governance Is Just Chaos at Scale</a><span class="tag gov">治理 · 品牌</span></h3>
+            <div class="meta">Celtra · Pia Malovrh · 2026-04-21</div></div></div>
+            <p class="sum">Celtra 产品负责人指出瓶颈不在 AI 能力而在<b>治理缺口</b>：今天的创意 Agent 没有权威的品牌事实源，只能爬网站、猜颜色字体语调，然后靠人工事后 QA 吸收错误——恰好抵消了上 Agent 的意义。解法是 <span class="src">brand.json</span>：发布在品牌自有域名上的机器可读品牌身份文件（AdCP 3.0 的一部分），让治理在生成<em>之前</em>生效，人从「纠错者」变成「治理架构师」。</p>
+            <p class="why"><b>为什么读：</b>它把品牌安全从一份审核清单重构成了基础设施——对应到你的系统，就是一个生成时必须解析的机器可读品牌 / 主张源，而不是靠人逐条看变体。</p>
+            <div class="row"><a class="open" href="https://celtra.com/blog/agentic-advertising-without-governance-is-just-chaos-at-scale/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+          <article class="art" data-cat="gov"><div class="top"><div class="num">12</div><div>
+            <h3><a href="https://vimdrive.com/blog/brand-safe-ai-creative-50000-variants/" target="_blank" rel="noopener">Brand-safe AI creative — what we learned from 50,000 ad variants</a><span class="tag gov">治理 · 实战拆解</span></h3>
+            <div class="meta">VIMDRIVE · 2026-04-08</div></div></div>
+            <p class="sum">一篇把创意 Agent（VIMC01）跑到量级后的实战拆解：品牌安全是一条五层流水线——(1) 确定性硬约束，(2) 微调过的品牌语调分类器，(3) 对产品数据库的主张核验，(4) 抽样批次审计（10–15%，分层抽样），(5) 在<b>原型层</b>做品牌锁定（50 个锁定原型覆盖 5,000 个变体）。反直觉发现：胜率要到约 1,000 个变体后才开始弯折、5,000 后趋平；审计层是「方向盘」，去掉它会产出单条看没问题、整体却同质化稀释的创意。</p>
+            <p class="why"><b>为什么读：</b>全清单最具体的护栏设计：生成周围到底要建什么、要测什么（各层的存活率）、以及到底值得产出多少量，它都给了答案。</p>
+            <div class="row"><a class="open" href="https://vimdrive.com/blog/brand-safe-ai-creative-50000-variants/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">13</div><div>
+            <h3><a href="https://www.digitalapplied.com/blog/official-ads-mcp-servers-meta-google-tiktok-2026-playbook" target="_blank" rel="noopener">Meta, Google, TikTok Ship Official Ads MCP Servers</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Digital Applied · 2026-06-07</div></div></div>
+            <p class="sum">三个月里，Google（4 月 28 日）、Meta（4 月 29 日）、TikTok（5 月 13 日）先后交出平台官方的广告 MCP 服务器，加上 2 月的 Amazon，四家齐了——这是 agent 接入广告账户的“官方通道”，用 OAuth 替代了早期往第三方连接器里粘贴个人 token 的做法。</p>
+            <p class="why"><b>为什么读：</b>执行层 + 协议层（MCP）+ 护栏最实用的接线图——迟早要决定自己的 agent 怎么碰真实账户，这篇把三家官方通道的读写边界、护栏默认值和分阶段上线顺序一次讲清，避免把路线押在“能改”的能力上却没配审批。属于执行层与护栏，约 L1–L3。注：文中 Butler/Till“降本 40%”等厂商数字已明确标注为未经独立验证的目标值，不可直接当规划依据。 ---</p>
+            <div class="row"><a class="open" href="https://www.digitalapplied.com/blog/official-ads-mcp-servers-meta-google-tiktok-2026-playbook" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">14</div><div>
+            <h3><a href="https://tensorops.ai/labs/research/agentic-ai-advertising-2026-field-guide" target="_blank" rel="noopener">Agentic AI in Advertising: A 2026 Field Guide (Media Buying &amp; AdOps)</a><span class="tag">基础</span></h3>
+            <div class="meta">TensorOps（AdTech Lab Research） · 2026 年中</div></div></div>
+            <p class="sum">核心判断是 2026 年的真实状态是“基础设施是真的，部署还很早期，且由人监督”——agent 能跑通的只是部分环节，真正重要的环节仍需懂业务的人。文章先把 agent 与脚本自动化、生成式 AI 区分开：agent 是目标导向、会从结果中学习的系统，而广告恰好适合 agent——决策范围可控、可逆，ROAS、CTR 等反馈以小时计；但警告也直接：agent 只跟底层数据一样好，追踪坏了，它会更快地朝着错误目标优化。</p>
+            <p class="why"><b>为什么读：</b>全栈总览——0→1 搭建前最需要的一张“现在到底能做到哪、不能做到哪”的地图，厂商全景、协议分歧与启动顺序一次给全，可直接当作立项时的对照表。属于决策层 + 执行层 + 协议层 + 护栏，约 L0–L3。注：文中推广了作者方自家的开源项目 YieldAgent，正文仍以行业全景为主。 ---</p>
+            <div class="row"><a class="open" href="https://tensorops.ai/labs/research/agentic-ai-advertising-2026-field-guide" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">15</div><div>
+            <h3><a href="https://www.alkimi.org/news/examples-brands-agencies-using-ai-agents-advertising" target="_blank" rel="noopener">How Brands Are Using AI Agents in Advertising: 21 Sourced Examples by Job</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Alkimi · 2026-10-26</div></div></div>
+            <p class="sum">按工作（规划、购买、创意、衡量、面向消费者的广告形式）分组的 21 个具名品牌实测案例，每个案例都带日期和来源：Movistar 联合 Havas 在西班牙跑通 CTV agent 买量（自然语言 brief、实时调价、频次与品牌安全控制）；Omnicom 已为多个客户执行 agent-to-agent 真实买量；Hershey 花一年建了一套多 agent 的 MMM 系统，并据此把预算倾斜到 Reddit；dentsu France 用几句话 brief 就经 Criteo 的 MCP 完成视频投放激活。</p>
+            <p class="why"><b>为什么读：</b>这是目前最完整的“别人已经把 agent 用到哪一步”的证据清单——直接告诉你哪些环节品牌敢放手（购买、衡量）、哪些环节死守人工（消费者洞察、品牌声音、最终成交批准），以及审批阈值和行动日志该怎么设计。属于执行层 + 衡量回路 + 护栏，约 L1–L3。 ---</p>
+            <div class="row"><a class="open" href="https://www.alkimi.org/news/examples-brands-agencies-using-ai-agents-advertising" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">16</div><div>
+            <h3><a href="https://github.com/nousresearch/brand-conscience" target="_blank" rel="noopener">brand-conscience — RL 预算分配 + Gemini 创意生成的开源全自动投放项目</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">GitHub nousresearch · 2026-10-29</div></div></div>
+            <p class="sum">全自动天花板样本：PPO 强化学习做预算分配 + Gemini 生成创意 + 四道评估门控 + spend 超阈值才叫人。</p>
+            <p class="why"><b>为什么读：</b>激进程度远超生产可用的形态，暂不效仿，但适合对照「全自动的极限长什么样」。</p>
+            <div class="row"><a class="open" href="https://github.com/nousresearch/brand-conscience" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">17</div><div>
+            <h3><a href="https://cogny.com/blog/what-is-an-ai-growth-hacker" target="_blank" rel="noopener">What Is an AI Growth Hacker? The 2026 Guide</a><span class="tag">基础</span></h3>
+            <div class="meta">Cogny · 2026-10-30</div></div></div>
+            <p class="sum">把「AI Growth Hacker」定义成可复用工程闭环：analyse→recommend→execute→learn。</p>
+            <p class="why"><b>为什么读：</b>给出判断营销 Agent 是否「真 Agent」的检验清单（是否直接写入广告平台、有无 human approval 票据、审计轨迹在哪、数据在谁手里）——等于一份 agentic 投放体系的架构验收标准。</p>
+            <div class="row"><a class="open" href="https://cogny.com/blog/what-is-an-ai-growth-hacker" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">18</div><div>
+            <h3><a href="https://news.qq.com/rain/a/20260826A0A9FO00" target="_blank" rel="noopener">一篇讲透 Agent 自进化飞轮怎么搭：评测→记忆→落地→控制</a><span class="tag">系统架构</span></h3>
+            <div class="meta">腾讯技术工程 · 2026-10-30</div></div></div>
+            <p class="sum">把评测、记忆、Self-Improve、人机控制当成一个闭环来讲：自进化瓶颈不在单点而在环节间数据通路。</p>
+            <p class="why"><b>为什么读：</b>记忆分层 L0→L3、「坏经验淘汰速度是强化的 2.4 倍」的非对称设计、按场景分级渐进放权。</p>
+            <div class="row"><a class="open" href="https://news.qq.com/rain/a/20260826A0A9FO00" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">19</div><div>
+            <h3><a href="https://m.36kr.com/p/3418247648693640" target="_blank" rel="noopener">7天干完3个月的活儿？如何理解「营销Agent」？</a><span class="tag">基础</span></h3>
+            <div class="meta">36氪 / 深响 · 2026-10-31</div></div></div>
+            <p class="sum">讲清营销 Agent 的实现范式：「规划者+执行者」Workflow 模式匹配营销流程化特点。</p>
+            <p class="why"><b>为什么读：</b>Head 给霸王茶姬做泰国达人营销的例子（规则筛创作者→实时监控→自动淘汰转移预算）把人工循环压缩成分钟级闭环；并回答「为什么不用通用 Agent」——行业黑话、非标创意判断、专有数据。</p>
+            <div class="row"><a class="open" href="https://m.36kr.com/p/3418247648693640" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">20</div><div>
+            <h3><a href="https://github.com/Synter-Media-AI/mcp-server" target="_blank" rel="noopener">Synter MCP Server — 开源的跨平台广告 MCP</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">GitHub Synter-Media-AI · 2026-10-31</div></div></div>
+            <p class="sum">MIT 开源 MCP server：43 个广告平台可读、16 个核心平台支持写操作（建 campaign、调预算、暂停、拉 ROAS），140+ 工具。安全设计值得照搬：destructive action 二次确认、billing 拒绝转为明确 tool result、支持 dry_run。</p>
+            <p class="why"><b>为什么读：</b>不覆盖百度/Yahoo/Naver，但工具封装模式可迁移。</p>
+            <div class="row"><a class="open" href="https://github.com/Synter-Media-AI/mcp-server" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">21</div><div>
+            <h3><a href="https://timmourey.com/en/ai-max-default-google-ads-editor/" target="_blank" rel="noopener">AI Max on by default in Google Ads Editor: what to check?</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Tim Mourey · 2026-11</div></div></div>
+            <p class="sum">Google Ads Editor 2.14 改了一个起始设置：用它新建搜索广告系列时，AI Max、文案自动生成（Text customisation）、最终到达网址扩展（Final URL expansion）三项现在默认全部开启。也就是说，Google 由此替你决定三件事：广告触发的搜索词、部分广告文案、访客落地的页面。</p>
+            <p class="why"><b>为什么读：</b>护栏 + 执行层的一则“默认值变更”警报——平台正在把自动化从“可选项”变成“默认项”，0→1 搭建者自己的系统必须把“建广告系列时的默认设置审计”做成固定检查项，否则 agent 建出来的广告系列会在无人注意的情况下把落地页和文案交给 Google。属于护栏与执行层，约 L1–L2。注：独立顾问的实务解读，依据为 Google 发布说明与 PPC Land 报道；默认是否覆盖网页版界面与 API 尚未明确。</p>
+            <div class="row"><a class="open" href="https://timmourey.com/en/ai-max-default-google-ads-editor/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">22</div><div>
+            <h3><a href="https://liftlab.com/success-stories/meta-prospecting-incrementality-test/" target="_blank" rel="noopener">Meta Prospecting Incrementality Case Study</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">LiftLab · 2026-11</div></div></div>
+            <p class="sum">一家奢侈鞋履配饰零售商发现：它的 MMM 一直低估 Meta Prospecting 的真实增量回报——模型给的 iROAS 是 1.63，而一次 42 天的 geo 实验测出来几乎是两倍。实验设计是“Go Dark with Pacing”：Meta Prospecting 在 20% 的对照市场里完全暂停，匹配的 20% 实验市场照常投放，差值就是增量。结果：转化提升 24.4%，约 695 个增量转化；按客户类型拆开看，新客提升 42.5%、老客只有 9.9%，说明这个渠道确实在拉新而不是收割存量。</p>
+            <p class="why"><b>为什么读：</b>衡量回路 + 预算分配的实操样本——11 月 27 日 Neeti Khatri 讲的是“为什么增量实验这条腿不能省”，这篇讲的是“实验回来之后预算决策怎么做”：iROAS 回答“这个渠道平均值不值”，mROAS 才回答“下一美元该不该加在这里”；以及“策略变了就要重测，模型会滞后”这条规则。属于衡量回路 + 决策层（预算分配），约 L2–L3。</p>
+            <div class="row"><a class="open" href="https://liftlab.com/success-stories/meta-prospecting-incrementality-test/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">23</div><div>
+            <h3><a href="https://ad-radar.dev/blog/agentic-marketing-2026" target="_blank" rel="noopener">Agentic Marketing in 2026: What AI Agents Can Run Today</a><span class="tag">基础</span></h3>
+            <div class="meta">Ad Radar · 2026-11-01</div></div></div>
+            <p class="sum">基于真实数据的分级评估：报表/竞品研究/素材打标可全交 Agent；建计划、调预算、暂停广告只该「Agent 提案、人审批」。关键数据：2443 条 winning Meta ads 里 AI 生成素材进 top tier 仅 2.6%。</p>
+            <p class="why"><b>为什么读：</b>结论：Agent 跑「读」和「例行」，人守住「素材」和「钱」——可直接抄成权限边界设计。</p>
+            <div class="row"><a class="open" href="https://ad-radar.dev/blog/agentic-marketing-2026" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">24</div><div>
+            <h3><a href="https://dev.to/fengchao/three-ways-ai-memory-fails-too-much-nothing-neither-trusted-4gil" target="_blank" rel="noopener">Three Ways AI Memory Fails: Too Much, Nothing, Neither Trusted</a><span class="tag">系统架构</span></h3>
+            <div class="meta">dev.to fengchao · 2026-11-01</div></div></div>
+            <p class="sum">提炼 Agent 记忆三种失败形态。核心洞察：记忆是排序问题不是存储问题；生产中有效的是按类型分衰减曲线（偏好按月、意图按周、事件按天）。</p>
+            <p class="why"><b>为什么读：</b>「信任」失败最易被忽视——记忆要有来源、状态和可撤销，可审计性比准确性更决定长期可用。</p>
+            <div class="row"><a class="open" href="https://dev.to/fengchao/three-ways-ai-memory-fails-too-much-nothing-neither-trusted-4gil" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">25</div><div>
+            <h3><a href="https://marketing.91app.com/ai-agent-tools-ad-performance-2026/" target="_blank" rel="noopener">AI Agent 工具广告投放怎么用？平台收走受众权后，广告人的四个施力点</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">91APP · 2026-11-02</div></div></div>
+            <p class="sum">拆清 PMax / Advantage+ 是平台黑盒优化引擎而非「你的」agent；独立 Agent 的施力点在黑盒之外：素材切角、市场调研、跨平台自动化、异常诊断。广告主真正能控制的只剩：喂什么 audience signal、给什么素材、设什么目标。</p>
+            <p class="why"><b>为什么读：</b>提醒「自动化会放大错误口径」（先对齐 GA4 与广告平台转化定义）。</p>
+            <div class="row"><a class="open" href="https://marketing.91app.com/ai-agent-tools-ad-performance-2026/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">26</div><div>
+            <h3><a href="https://cdp.com/articles/ai-marketing-agents-guide/" target="_blank" rel="noopener">How to Deploy AI Marketing Agents: 2026 Guide</a><span class="tag">基础</span></h3>
+            <div class="meta">CDP.com · 2026-11-02</div></div></div>
+            <p class="sum">不推销产品的部署框架文。判断表：每季度手工 5-10 个 campaign 够用就别上 agent，需要几十上百个个性化微 campaign 才值得。部署前四件事：统一实时</p>
+            <p class="why"><b>为什么读：</b>判断表：每季度手工 5-10 个 campaign 够用就别上 agent，需要几十上百个个性化微 campaign 才值得。</p>
+            <div class="row"><a class="open" href="https://cdp.com/articles/ai-marketing-agents-guide/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">27</div><div>
+            <h3><a href="https://client.sina.com.cn/news/2026-03-31/doc-inhswttw2415516.shtml" target="_blank" rel="noopener">当 AI 开始「替你花钱」：AI 如何重塑广告营销效率？（36氪 × 快手对谈）</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">36氪 × 快手 · 2026-11-03</div></div></div>
+            <p class="sum">机制层讲透「生成式强化学习出价」：投放是序列决策问题，生成式模型处理环境不确定性，RL 负责全过程收益最大化。数据点：AI 素材转化率比人工高 20-30%（平台掌握全量反馈数据可持续优化）；快手投放全流程自动化已达 90%。</p>
+            <p class="why"><b>为什么读：</b>Meta/Google 方向的中文先行版本。</p>
+            <div class="row"><a class="open" href="https://client.sina.com.cn/news/2026-03-31/doc-inhswttw2415516.shtml" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">28</div><div>
+            <h3><a href="https://technically.dev/posts/claude-code-autonomous-ad-campaign" target="_blank" rel="noopener">I Let Claude Code Autonomously Run Ads for a Month</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Technically.dev · 2026-11-03</div></div></div>
+            <p class="sum">诚实的失败亲测：Claude Code 全自主跑一个月 Meta 广告（$1,493 / 243 leads / CPL $6.14 vs 目标 $2.50）。</p>
+            <p class="why"><b>为什么读：</b>三个教训：时间边界改变 agent 风险偏好（系统性保守）；手动加质量门槛反而全程最差（优化可测量的而非重要的）；核心资产是 31 天 5,500+ 行推理日志——「决策记忆层」的最小可用实现。</p>
+            <div class="row"><a class="open" href="https://technically.dev/posts/claude-code-autonomous-ad-campaign" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">29</div><div>
+            <h3><a href="https://www.woshipm.com/ai/6463289.html" target="_blank" rel="noopener">广告投放这件事，正在变成一条 AI 流水线（卫夕）</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">卫夕指北 / 人人都是产品经理 · 2026-11-04</div></div></div>
+            <p class="sum">借百度营销「三件套」（擎舵 3.0 + AIMax + AI 投放助手）讲平台侧 AI 化架构。核心机制：「素材磨损效应」——素材寿命 3 天到两周，AI 价值在产能追上衰退速度；AIMax 三个模块把资深优化师直觉工程化（四维自动 AB 组合、双向盯盘调控、人群价值分档）。</p>
+            <p class="why"><b>为什么读：</b>6000 家客户 100% 托管说明国内平台侧 agent 化已过概念验证期。</p>
+            <div class="row"><a class="open" href="https://www.woshipm.com/ai/6463289.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">30</div><div>
+            <h3><a href="https://docs.adcontextprotocol.org" target="_blank" rel="noopener">AdCP：广告业的「Agentic OpenRTB」生态现状</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">AdCP × Digiday · 2026-11-04</div></div></div>
+            <p class="sum">协议层第一次推送。buyer/seller agent 之间用标准化任务通信（get_products→create_media_buy→get_media_buy_delivery），idempotency_key + RFC 9421 签名 + 可回放审计日志把「agent 花钱」的安全做进协议本身。冷水：买家觉得 interesting, not urgent，IAB 另搞 AAMP——标准分裂本身是风险。</p>
+            <p class="why"><b>为什么读：</b>启示：自建 agent 层按它的任务抽象设计 schema。</p>
+            <div class="row"><a class="open" href="https://docs.adcontextprotocol.org" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">31</div><div>
+            <h3><a href="https://www.21jingji.com/article/20261102/herald/f8424906abd5b1fb0f62e7cf63566978.html" target="_blank" rel="noopener">AI Agent 加速「上岗」，企业 AI 创新力迎账本检验</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">21世纪经济报道 · 2026-11-05</div></div></div>
+            <p class="sum">钛动科技 Navos 真实数据：洞察/创意/投放调优三环节吃下 90%+ 工作任务，素材产能从一人一天十个到上千个。瓶颈转移：产能释放后人成了卡点——预算决策无法交给模型，因为「能讲清每一帧，却不知道最关键的那几秒」。下一步：投放真实效果数据喂回模型做后训练。</p>
+            <p class="why"><b>为什么读：</b>游族 Agent 渗透率 75% 归因毛利率 +2.46% 可对照。</p>
+            <div class="row"><a class="open" href="https://www.21jingji.com/article/20261102/herald/f8424906abd5b1fb0f62e7cf63566978.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">32</div><div>
+            <h3><a href="https://alkimi.org/news/ad-platforms-ai-agents-timeline-2026" target="_blank" rel="noopener">Which Ad Platforms Have Launched AI Agents? A Sourced 2026 Timeline</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Alkimi · 2026-11-05</div></div></div>
+            <p class="sum">带日期和原始链接的行业时间线（2025.10–2026.10），覆盖 Amazon Ads、Google、TTD、Yahoo DSP、PubMatic、Magnite 及 IAB AAMP / AdCP 协议演进。分类框架干净：平台内 Assistant vs Agent-to-Agent 交易协议——后者才是结构性变化。</p>
+            <p class="why"><b>为什么读：</b>当多渠道接入的「地图」用。</p>
+            <div class="row"><a class="open" href="https://alkimi.org/news/ad-platforms-ai-agents-timeline-2026" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">33</div><div>
+            <h3><a href="https://www.unite.ai/zh-cn/perplexity-computer-links-shopify-sales-to-meta-and-klaviyo-campaigns/" target="_blank" rel="noopener">Perplexity Computer 电商工作流：Shopify → 落地页 → Meta/Klaviyo 一体化</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Unite.AI · 2026-11-06</div></div></div>
+            <p class="sum">把「销售数据→选品→落地页生成→广告搭建→邮件营销」整条链路跑通的产品案例。两个机制亮点：品牌规范和审批关卡是工作流一等公民（广告支出/页面发布/邮件发送可配置为必须人工审核）；Get Maine Lobster 案例（$30k Meta 预算 ROAS +63%）展示每日运营循环。</p>
+            <p class="why"><b>为什么读：</b>可直接抽象成参考架构。</p>
+            <div class="row"><a class="open" href="https://www.unite.ai/zh-cn/perplexity-computer-links-shopify-sales-to-meta-and-klaviyo-campaigns/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">34</div><div>
+            <h3><a href="https://infoq.com/articles/agentic-ai-context-memory-knowledge" target="_blank" rel="noopener">Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures</a><span class="tag">系统架构</span></h3>
+            <div class="meta">InfoQ · 2026-11-07</div></div></div>
+            <p class="sum">把 Agent 架构瓶颈重新定义为「决定 Agent 该知道什么、记多久、忘什么」。框架：Context 是控制平面，Knowledge 是业务规则不变量，Memory 是桥接历史与实时信号的中间层。「幻觉大多是 context 失败」——优化 context 而非最大化 context。</p>
+            <p class="why"><b>为什么读：</b>投放策略知识与运行记忆的分层可直接套用。</p>
+            <div class="row"><a class="open" href="https://infoq.com/articles/agentic-ai-context-memory-knowledge" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">35</div><div>
+            <h3><a href="https://www.cnblogs.com/jarvis-ai-lab/p/19838203" target="_blank" rel="noopener">用 AI Agent 搭建全自动内容 Pipeline：事件驱动架构实战</a><span class="tag">系统架构</span></h3>
+            <div class="meta">博客园 Jarvis 的 AI 工坊 · 2026-11-07</div></div></div>
+            <p class="sum">写工程细节的实战文：①事件驱动 + 人工卡点（AI 执行、人只守三个决策节点）；②三层分离（Skill 编排 / Agent 执行 / 工具层封装数据库与凭证，Agent 不接触密钥）；③用数据库状态机管理任务生命周期而非对话上下文。</p>
+            <p class="why"><b>为什么读：</b>内容 Pipeline 与投放 Pipeline 结构同构，迁移成本低。</p>
+            <div class="row"><a class="open" href="https://www.cnblogs.com/jarvis-ai-lab/p/19838203" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">36</div><div>
+            <h3><a href="https://www.nadeern.com/blog/creative-is-the-new-targeting-2026" target="_blank" rel="noopener">Creative Is the New Targeting? What Buyers Control in 2026</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Nadeer Nelliyullathil · 2026-11-08</div></div></div>
+            <p class="sum">核心论点是“创意即定向”只对了一半：在 AI Max、PMax、Advantage+、Smart+ 上，广告本身确实成了系统判断受众的最强信号——Meta 10 月 28 日称 Andromeda 每秒为超 10 亿支广告打分，自 2025 年以来 Facebook 转化提升 2.4%（Meta 自报数字）；Google AI Max 会从关键词、创意与 URL 中学习搜索词匹配；TikTok Smart+ 自动组合视频与文案择优投放。</p>
+            <p class="why"><b>为什么读：</b>执行层 + 决策层的控制清单——自动化越彻底，买家越要知道自己手里还剩哪些杠杆；文章把四平台的控制项逐项对照官方文档列清，测试方法可直接套用。属于执行层 + 决策层，约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://www.nadeern.com/blog/creative-is-the-new-targeting-2026" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">37</div><div>
+            <h3><a href="https://mldeep.io/blog/multi-agent-systems-for-marketing" target="_blank" rel="noopener">Multi Agent Systems for Marketing: Architecture, Patterns, and Production Pitfalls</a><span class="tag">系统架构</span></h3>
+            <div class="meta">MLDeep · 2026-11-08</div></div></div>
+            <p class="sum">「工程诚实版」多 Agent 营销文（审计约 20 家中型营销团队生产系统）。核心判断：单 Agent + 好工具集在多数场景胜过多 Agent；多 Agent 只在四条件同时满足时才值得。四个</p>
+            <p class="why"><b>为什么读：</b>核心判断：单 Agent + 好工具集在多数场景胜过多 Agent；多 Agent 只在四条件同时满足时才值得。</p>
+            <div class="row"><a class="open" href="https://mldeep.io/blog/multi-agent-systems-for-marketing" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">38</div><div>
+            <h3><a href="https://github.com/linxumoney/cn-ads-skills" target="_blank" rel="noopener">中文广告投放技能库 · CN Ads Skills</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">GitHub linxumoney · 2026-11-08</div></div></div>
+            <p class="sum">把投放方法论编码成 Agent Skills 的开源库（巨量/腾讯/朋友圈/小红书 + 中式直效文案框架）。</p>
+            <p class="why"><b>为什么读：</b>值得看的是组织方式：用户画像→offer 提炼→意识阶段定位→角度扩展→创意生成→效果诊断拆成独立技能再编排成漏斗——分层与自动化投放体系同构，可加 Meta/Yahoo/Naver 技能层。</p>
+            <div class="row"><a class="open" href="https://github.com/linxumoney/cn-ads-skills" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">39</div><div>
+            <h3><a href="https://www.adexchanger.com/the-sell-sider/ai-has-already-decided-first-party-data-will-define-advertisings-agentic-era/" target="_blank" rel="noopener">AI Has Already Decided: First-Party Data Will Define Advertising&#x27;s Agentic Era</a><span class="tag">基础</span></h3>
+            <div class="meta">AdExchanger · 2026-11-09</div></div></div>
+            <p class="sum">机制层讲 agentic 时代的市场结构变化：RTB 是「day trading 的协议」，agent 化投放更接近 portfolio manager（跨平台跨时间的预算配置）。关键链条：agent 要安全做 allocation，前提是信号必须 deterministic、可审计的第一方数据。</p>
+            <p class="why"><b>为什么读：</b>启示：先建数据底座和可归因反馈回路，agent 自主决策才有意义。</p>
+            <div class="row"><a class="open" href="https://www.adexchanger.com/the-sell-sider/ai-has-already-decided-first-party-data-will-define-advertisings-agentic-era/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">40</div><div>
+            <h3><a href="https://adsovereign.com/blog/ai-agents-media-buying" target="_blank" rel="noopener">AI Agents for Media Buying: What Is Live in 2026</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">AdSovereign（Art Kukharenko） · 2026-11-10</div></div></div>
+            <p class="sum">截至 2026 年 11 月 9 日，市面上真正能跑真实预算的买量 agent 屈指可数，作者用一张 12 行的核查表把“已上线 / 内测 / 仅宣布”分开。关键事实：Amazon 在 9 月 29 日把整个广告平台改名为 Amazon Ads Agent，全美广告主可用的 Full-Funnel Campaigns 由 AI 跨版位规划、执行与优化，但对话式 agent 仍在 25 个国家的封闭内测中，且 Full-Funnel 起投为每天 100 美元、广告主批创意却不能自选渠道；</p>
+            <p class="why"><b>为什么读：</b>执行层 + 协议层（AdCP / AAMP）的现状快照——在动手搭买量 agent 之前，先知道哪些东西今天真的能接、哪些还在 PPT 里，避免把路线押在尚未开放的能力上；四档自主权标尺与“每档索要什么证据”可以直接拿来做自己的 L0–L4 升级检查表。属于执行层与护栏，约 L1–L3。 ---</p>
+            <div class="row"><a class="open" href="https://adsovereign.com/blog/ai-agents-media-buying" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">41</div><div>
+            <h3><a href="https://adsovereign.com/blog/agent-ready-ad-infrastructure" target="_blank" rel="noopener">Agent-Ready Ad Infrastructure: What It Means in Practice</a><span class="tag">系统架构</span></h3>
+            <div class="meta">AdSovereign（Art Kukharenko） · 2026-11-10</div></div></div>
+            <p class="sum">一份带来源的 agent-ready 检查清单，把“平台能不能被 agent 安全调用”拆成可核验的能力项：机器可读的产品/交易目录（AdCP 的 `get_products`，当前版 3.2.9，2026-11-09 打标签）、MCP/A2A 端点与发现文件（`brand.json`、`adagents.json`）、注册表（IAB 53 条、AdCP 35 个 agent，截至 11 月 9 日）、认证（AdCP 4.0 计划对花钱操作强制 RFC 9421 请求签名，2027 年初）、护栏（AAMP 2.3 …</p>
+            <p class="why"><b>为什么读：</b>这是首批 Adweek 协议地图（5 月）的 11 月续篇——协议从“概念”到了“版本号、注册表数量、签名时间表”，直接告诉你买方 agent 该按什么顺序接：先做机器可读目录与只读工具，再给花钱操作加签名、审批阈值与幂等键。 ---</p>
+            <div class="row"><a class="open" href="https://adsovereign.com/blog/agent-ready-ad-infrastructure" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">42</div><div>
+            <h3><a href="https://kult-studios.com/en/blog/meta-pubblicita-automatica-ai" target="_blank" rel="noopener">Meta AI ads automation: where it stands in 2026</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Kult Studios · 2026-11-10</div></div></div>
+            <p class="sum">一张截至 11 月的 Advantage+ 自动化现状快照，按时间线列清了什么已上线、什么还在测试：3 月起退出 Advantage+ 创意会被记住；6 月品牌记忆与共享创意工作台进入 WPP 试点；10 月静态图转视频全面开放、商品目录视频进入 beta、能建广告系列并改定向预算的 AI 助手仍在测试；年底前承诺上线用自然语言描述受众。</p>
+            <p class="why"><b>为什么读：</b>执行层 + 护栏的现状总览——Meta 到底把哪些环节交给了 AI、哪些还只是“测试中”，这是决定自己 agent 该接管什么、该留什么的直接依据；翻车案例与责任转移条款则说明护栏不是可选项，而是上线前就必须有的审批与预览机制。属于执行层 + 护栏，约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://kult-studios.com/en/blog/meta-pubblicita-automatica-ai" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">43</div><div>
+            <h3><a href="https://neetikhatri.com/thoughts/triangulation-costs-money" target="_blank" rel="noopener">Triangulated measurement, and the leg nobody funds</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">Neeti Khatri · 2026-11-10</div></div></div>
+            <p class="sum">2026 年的衡量共识可以装进一张幻灯片：MMM 做组合层面的预算分配，增量测试做因果 ground truth，平台归因做战术信号，三者三角互证就能扛住信号丢失。作者同意这个框架，但指出幻灯片藏住了问题：平台归因本来就有、MMM 靠 Meridian 与 Robyn 等开源实现也便宜了，这两条腿都不花钱，而增量测试是唯一要主动“不投广告给一部分人”、连续几周放弃收入来换真相的一条腿，也是季度一紧就最先被砍的一条。</p>
+            <p class="why"><b>为什么读：</b>衡量回路的清醒剂——前面推过的 Meridian 指南、Geo Holdout 方法与 Conversion Lift 讲的都是“怎么做”，这篇讲的是“为什么这条腿不能省、省了会怎样错”。对 0→1 搭建者，它直接决定了衡量回路的预算与组织方式：增量实验不是可选项，是 MMM 的锚。属于衡量回路，约 L2–L3。</p>
+            <div class="row"><a class="open" href="https://neetikhatri.com/thoughts/triangulation-costs-money" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">44</div><div>
+            <h3><a href="https://www.itopmarketing.com/info22829" target="_blank" rel="noopener">没测微信小微，但亲测了腾讯投放 Agent：AI 终于开始干活了</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">三里屯信息流 · 2026-11-10</div></div></div>
+            <p class="sum">真实账户实测而非发布稿：「你说话→它生成操作提案→你确认→它执行」的 human-in-the-loop 结构，批量建创意 20 分钟→5 分钟。</p>
+            <p class="why"><b>为什么读：</b>诚实的边界：Agent 只能引用已有素材、不判断素材好坏（CTR 0.8% 老素材照样跑不动）、自动文案必须人工过合规——「AI 解决重复执行，不解决专业判断」。</p>
+            <div class="row"><a class="open" href="https://www.itopmarketing.com/info22829" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">45</div><div>
+            <h3><a href="https://growth.engineer/" target="_blank" rel="noopener">growth.engineer — 开源的、给 AI Agent 直接跑的增长工作流目录</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">growth.engineer / GitHub GetBrew · 2026-11-10</div></div></div>
+            <p class="sum">Brew.new 团队把验证过的增长打法做成开源目录，每个工作流是一个 markdown，写明用哪些工具和 MCP 调用，可直接插进 Claude/Codex 执行，还提供现成 MCP server URL。</p>
+            <p class="why"><b>为什么读：</b>「工作流即文档、文档即可执行」的组织方式可直接抄；广告素材 persona 预检、outbound 评估门控等工作流改改渠道就能用。</p>
+            <div class="row"><a class="open" href="https://growth.engineer/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">46</div><div>
+            <h3><a href="https://nhimg.org/ai-agents-in-marketing-guide" target="_blank" rel="noopener">AI Agents in Marketing: Securing Content, Ads and Data</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">NHI Mgmt Group · 2026-11-11</div></div></div>
+            <p class="sum">营销 agent 和普通聊天机器人不一样：它以组织的名义发声、花广告预算、碰客户数据，用的往往是没人复核过的长期令牌。文章先按职能排了一张风险表：内容生产（虚假宣称、版权）、社媒发布（被操纵后公开失言、账号接管）、付费媒体（烧预算、违规定向导致账户被封）、网站对话（把误述当成公司承诺）、人群与分析（无合法依据用数据、批量导出客户名单）、社媒监听（读入带指令的公开内容）、评价管理（AI 生成评价违法）——其中社媒发布、付费媒体、人群数据、评价四项标为高风险。</p>
+            <p class="why"><b>为什么读：</b>护栏层目前最全的一份“安全清单”——11 月 22 日 PandaWM 讲的是 Claude Agent SDK 上的六层护栏实现、11 月 26 日 Influencers-Time 讲的是预算审批与熔断，这篇补上之前没系统讲过的三块：agent 身份与令牌治理（非人类身份要有负责人、轮换与清单）、间接提示注入（读公开内容的 agent 绝不能同时有写权限）、以及合规基线（FTC、AI 法案、GDPR 的具体条款与生效时间）。</p>
+            <div class="row"><a class="open" href="https://nhimg.org/ai-agents-in-marketing-guide" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">47</div><div>
+            <h3><a href="https://aws.amazon.com/cn/blogs/china/ai-agents-empower-advertising-industry-practice-of-creative-asset-generation-solutions" target="_blank" rel="noopener">AI 智能体赋能广告行业：创意素材生成解决方案实践</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">AWS 官方博客 · 2026-11-11</div></div></div>
+            <p class="sum">把 agentic 投放闭环拆成三个必须串联的环节：素材生成、智能投放、动态创意优化。工程实现具体：Strands Agents SDK 的「Agents as Tools」模式拆文案/生图/生视频三个 Sub Agent，主 Agent 负责编排重试容错；区分「给主 Agent 看的 Description」和「给子 Agent 的 System Prompt」——multi-agent 常混淆点。</p>
+            <p class="why"><b>为什么读：</b>附开源 Demo 代码。</p>
+            <div class="row"><a class="open" href="https://aws.amazon.com/cn/blogs/china/ai-agents-empower-advertising-industry-practice-of-creative-asset-generation-solutions" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">48</div><div>
+            <h3><a href="https://zhuanlan.zhihu.com/p/1964032975604802217" target="_blank" rel="noopener">站在 Agent 时代回看指标中台的价值，驱动智能体自主决策和行动</a><span class="tag">系统架构</span></h3>
+            <div class="meta">麦当劳中国架构师 × 知乎 · 2026-11-11</div></div></div>
+            <p class="sum">指标语义层是给 Agent 提供机器可读的业务共识：运营 Agent 报告「DAU 下降 10%」，技术 Agent 能立刻理解精确含义并触发根因分析。</p>
+            <p class="why"><b>为什么读：</b>关键提醒：agentic 投放瓶颈往往不在 Agent 本身，而在没有统一指标语义层时每次都要靠 prompt 重新对齐「ROAS 是什么口径、归因窗口是多少」。</p>
+            <div class="row"><a class="open" href="https://zhuanlan.zhihu.com/p/1964032975604802217" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">49</div><div>
+            <h3><a href="https://engineering.fb.com/2026/03/17/developer-tools/ranking-engineer-agent-rea-autonomous-ai-system-accelerating-meta-ads-ranking-innovation/" target="_blank" rel="noopener">Ranking Engineer Agent (REA): The Autonomous AI Agent Accelerating Meta&#x27;s Ads Ranking Innovation</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Meta 工程博客 · 2026-11-12</div></div></div>
+            <p class="sum">公开细节的长时程自主 Agent 架构文档：Agent 自主跑排序模型全生命周期（生成假设→启动训练→debug→迭代）。两个机制设计：Hibernate-and-Wake（长任务挂起休眠、结果回来自动唤醒）、双源假设引擎 + 三阶段规划（Validation→Combination→Exploitation）。</p>
+            <p class="why"><b>为什么读：</b>结果：六模型平均精度翻倍、3 工程师≈过去 16 人产出。</p>
+            <div class="row"><a class="open" href="https://engineering.fb.com/2026/03/17/developer-tools/ranking-engineer-agent-rea-autonomous-ai-system-accelerating-meta-ads-ranking-innovation/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">50</div><div>
+            <h3><a href="https://doop.design/blog/automate-meta-ads-claude-agent" target="_blank" rel="noopener">Automate Meta Ads with a Claude Agent, the Meta CLI and Doop</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Doop · 2026-11-12</div></div></div>
+            <p class="sum">真实账户（SlideSpeak）完整实操：定时唤醒的 Claude Agent 经 Meta CLI 读数据→按规则分类 Winner/Fatigued→设计获胜素材变体→全部 PAUSED 暂存、人只审上线。Guardrails：永不碰预算出价、每周最多 5 条新素材、1000 曝光才允许分类。</p>
+            <p class="why"><b>为什么读：</b>核心洞察：LLM 擅长读 JSON 决策、不擅长点界面——把 API 包成 CLI 是最便宜的路径。</p>
+            <div class="row"><a class="open" href="https://doop.design/blog/automate-meta-ads-claude-agent" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">51</div><div>
+            <h3><a href="https://www.contentgrip.com/tiger-brokers-agentic-ooh/" target="_blank" rel="noopener">Tiger Brokers tests agentic OOH media buying</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">ContentGrip · 2026-11-13</div></div></div>
+            <p class="sum">Tiger Brokers 联合 Adzymic 与 Stellar Ace 在新加坡跑完一场真实的 agentic 户外广告试点（10 月 21 日–11 月 3 日，260 多块数字屏，11 月 12 日披露）：买方 agent 查库存并提案、卖方 agent 从媒体主角度评估提案、创意 agent 按品牌规范与单屏规格准备素材。关键点是人没有被拿掉——Tiger Brokers 先审批准了媒体计划，Stellar Ace 才接受购买；双方也都保留了创意检查。</p>
+            <p class="why"><b>为什么读：</b>这是 AdCP/AAMP 协议讨论之外的第一份真实投放证据——agent 之间传递的是“意图”而非文件与排期表，而分工模型可直接抄：把“拼选项”的协调工作交给 agent，把花钱与品牌适配的最终决定权留在人手里。属于执行层 + 护栏，约 L1–L2。 ---</p>
+            <div class="row"><a class="open" href="https://www.contentgrip.com/tiger-brokers-agentic-ooh/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">52</div><div>
+            <h3><a href="https://developer.cloud.tencent.com/article/2713076" target="_blank" rel="noopener">AI 出海营销的底层逻辑：谁在制造焦虑，谁在真正解题</a><span class="tag">基础</span></h3>
+            <div class="meta">数据猿 × IDC/飞书深诺 · 2026-11-13</div></div></div>
+            <p class="sum">IDC 把出海营销 AI 分 L0-L5 六级并逐环节打分（媒介投放 L2、战略洞察 L1-L2、整合营销和</p>
+            <p class="why"><b>为什么读：</b>IDC 把出海营销 AI 分 L0-L5 六级并逐环节打分（媒介投放 L2、战略洞察 L1-L2、整合营销和合规 L1）——本身是自评地图：先判断各环节在哪级，再决定先自动化哪里。</p>
+            <div class="row"><a class="open" href="https://developer.cloud.tencent.com/article/2713076" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">53</div><div>
+            <h3><a href="https://cnblogs.com/alisystemsoftware/p/23412985" target="_blank" rel="noopener">AI 中台的构建和智能体调优实践（易点天下 × 阿里云）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">易点天下 × 阿里云 · 2026-11-13</div></div></div>
+            <p class="sum">日活 Agent 100+、Skill 1500+ 的生产环境一手复盘。投放链路拆成「Agent 跑流程、人守关口」，关口随信任积累逐步收窄；把优化师经验判断 Skill 化（有输入、有步骤、有验收标准），每次误报收回规则和评测集，形成可回归可审计的飞轮。</p>
+            <p class="why"><b>为什么读：</b>Trace→Golden Set→回归门禁→人工回灌，几乎是 agentic 投放中台施工图。</p>
+            <div class="row"><a class="open" href="https://cnblogs.com/alisystemsoftware/p/23412985" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">54</div><div>
+            <h3><a href="https://www.influencers-time.com/agentic-budget-reallocation-closing-the-approval-gap/" target="_blank" rel="noopener">Agentic Budget Reallocation: Closing the Approval Gap</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Influencers-Time（Jillian Rhodes） · 2026-11-14</div></div></div>
+            <p class="sum">核心论点是预算动作与其他 AI 动作本质不同：建议错了只是一场会，执行错了是真金白银——“能描述预算变化的 agent 是研究工具，能执行预算变化的 agent 是拿着信用卡的员工，按员工来治理它。”文章先列五种最常见的失效模式：指标博弈（agent 只优化看得见的末次点击 ROAS，饿死上层漏斗）、失控再分配（短期峰值诱使 agent 重仓，峰值一过钱已花完）、品牌安全漂移、合同冲突（挪走了已承诺给创作者/媒体的预算）、静默错误（追踪像素坏了，某渠道看起来像奇迹）。</p>
+            <p class="why"><b>为什么读：</b>护栏层 + 决策层（预算分配）的运营手册——SitePoint 那篇讲护栏怎么写代码，这篇讲护栏怎么定规则、怎么上线、出了事怎么停；两者拼起来才是一套完整的预算 agent 治理。属于护栏 + 决策层，约 L1–L3。注：页面文末附带该站的代理商榜单，与正文无关。</p>
+            <div class="row"><a class="open" href="https://www.influencers-time.com/agentic-budget-reallocation-closing-the-approval-gap/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">55</div><div>
+            <h3><a href="https://marketsplash.com/best-ai-media-buying-agents/" target="_blank" rel="noopener">6 Best AI Media Buying Agents and How Much Each Will Do Without Asking</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">MarketSplash（Heather Holland） · 2026-11-15</div></div></div>
+            <p class="sum">按“每款 agent 不经人批准会自己改什么”对比了 6 款买量 agent（Madgicx、Optmyzr、Opteo、Supermetrics、Smartly、Skai），厂商页面均于 11 月 14 日核读并附截图，价格按月花费 1.5 万美元统一折算。核心发现是自主权分档很清晰：Optmyzr 和 Opteo 的 AI 提案一律要人批；Madgicx 有全自动模式；Supermetrics 可按账户设“无需人工批准”；Skai 在护栏内调预算；Smartly 未公开哪些动作可免批。</p>
+            <p class="why"><b>为什么读：</b>这是护栏设计最直接的选型依据——6 款工具的审批档位、价格与适用账户一张表讲清，Meta/Google 官方连接器的权限边界也点明了；“哪些动作绝不放手、单次改动上限、改动间隔”可直接抄进自己系统的审批规则。属于执行层 + 护栏，约 L1–L3。 ---</p>
+            <div class="row"><a class="open" href="https://marketsplash.com/best-ai-media-buying-agents/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">56</div><div>
+            <h3><a href="https://x.com/bggg_ai/article/2077555138282323997" target="_blank" rel="noopener">10.5% 深层转化、90%+ 新用户，ChatGPT Ads 值得吗？</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Nexad（推广动机，数据看量级） · 2026-11-15</div></div></div>
+            <p class="sum">极少数 ChatGPT Ads 一手投放数据分析（Nexad 2026.5-6 美加）：CTR ~4.0%、CPC ~$1.6、深层转化 10.5%（Meta 3%、TikTok &lt;1%），90%+ 新用户。</p>
+            <p class="why"><b>为什么读：</b>投放 Agent（Soku.ai）案例：发现 Google Ads 转化异常后自动调 PostHog 定位到产品 bug——「跨系统归因诊断」是 agentic 投放区别于规则自动化的典型能力。</p>
+            <div class="row"><a class="open" href="https://x.com/bggg_ai/article/2077555138282323997" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">57</div><div>
+            <h3><a href="https://puglisiconsulting.com/digital-marketing-ai-adobe-genstudio-agentic-coworker-approval/" target="_blank" rel="noopener">Adobe GenStudio&#x27;s Agentic Coworker Still Needs a Named Approver</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Puglisi Consulting（Basil C. Puglisi） · 2026-11-16</div></div></div>
+            <p class="sum">对 Adobe MAX（11 月 10 日）发布的独立分析：CX Enterprise Coworker 进驻 GenStudio，用对话界面协调 brief、受众评估与素材变体生产，Brand Intelligence 负责品牌一致性检查。文章指出发布稿里没回答的关键问题——AI 提案在花钱或上线前，由哪个具名的人接受、修改或拒绝？</p>
+            <p class="why"><b>为什么读：</b>它把 Celtra 的品牌治理主张落到一个具体产品的审批缺口上——你的系统里创意 agent 每产出一个提案，都必须有一个具名审批点，而不是“AI 审 AI 就够了”。</p>
+            <div class="row"><a class="open" href="https://puglisiconsulting.com/digital-marketing-ai-adobe-genstudio-agentic-coworker-approval/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">58</div><div>
+            <h3><a href="https://www.pandawm.com/blog/claude-agent-sdk-meta-ads-guardrails-human-approval-en.html" target="_blank" rel="noopener">Claude Agent SDK Meta Ads Guardrails &amp; Human Approval (2026)</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">PandaWM · 2026-11-16</div></div></div>
+            <p class="sum">一篇可以直接照抄的护栏搭建指南，讲如何用 Claude Agent SDK 通过 Meta 官方 ads MCP 服务器起草 Facebook 广告，同时让花钱的动作始终留在人手里。核心是六层护栏：Meta 侧只支持 Employee-role 系统用户 token（Admin-role 不支持），且写操作默认建 PAUSED 状态、激活是需单独确认的独立工具；工具白名单只放必需的 MCP 工具；</p>
+            <p class="why"><b>为什么读：</b>护栏层最落地的施工图——从 token 权限、审批回调、预算上限 hook 到审计日志和上线节奏，六层机制都有代码和配置可以直接搬进自己的 agent；“激活工具永远不让 agent 碰”这条规则尤其值得定为硬性红线。属于护栏 + 执行层，约 L0–L1。 ---</p>
+            <div class="row"><a class="open" href="https://www.pandawm.com/blog/claude-agent-sdk-meta-ads-guardrails-human-approval-en.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">59</div><div>
+            <h3><a href="https://adcontextprotocol.org/perspectives/contextual-signals-bought-by-an-agent-mwjb0moo" target="_blank" rel="noopener">Contextual signals, bought by an agent</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">AgenticAdvertising.org（Florian Mühlhans，True Relevance） · 2026-11-16</div></div></div>
+            <p class="sum">AdCP 官方组织上的一篇生产实测手记：买方 agent 如何用自然语言买到一段上下文定向人群，全程只需四次工具调用。买方 agent 发一句自然语言 brief（“为计划阿尔卑斯徒步假期的人找信号”），约 10 秒拿到窄、中、宽三版草稿；一句话 refine（“只保留多洛米蒂山区小屋徒步，排除滑雪与冬季运动”）后得到新草稿；</p>
+            <p class="why"><b>为什么读：</b>这是 AdCP 从协议文档走向真实交易的第一个完整走通案例——四次调用的时序、6 秒激活、segment ID 回传、按账户计费，说明“agent 之间谈定向、谈交易”已经不是概念图；同时它划清了模型能力的边界（只做翻译不做决策），这对设计自己系统的职责分工有直接参考价值。属于执行层 + 协议层（AdCP），约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://adcontextprotocol.org/perspectives/contextual-signals-bought-by-an-agent-mwjb0moo" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">60</div><div>
+            <h3><a href="https://mediapost.com/publications/article/413607/agents-ran-entire-butlertill-campaign-they-share.html" target="_blank" rel="noopener">Agents Ran Entire Butler/Till Campaign, They Share Results</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">MediaPost · 2026-11-16</div></div></div>
+            <p class="sum">最完整的「无 DSP、无人工优化桌」全自主投放复盘：Geloso 的 CTV campaign 由 PubMatic AgenticOS 上的 agent 规划执行，全面超基线。协议层设计：MCP 做 agent 通信、AdCP 把「意图→交易」标准化成多轮对话，交易直接写入 ad server 绕开 bid stream。设置时间 -87%、问题解决 -70%、供应链成本效率 5.5×传统 DSP。</p>
+            <p class="why"><b>为什么读：</b>数字由利益相关方发布，方向可信、具体数字打折看。</p>
+            <div class="row"><a class="open" href="https://mediapost.com/publications/article/413607/agents-ran-entire-butlertill-campaign-they-share.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">61</div><div>
+            <h3><a href="https://buttergrow.com/blog/creative-feed-testing-agent-openclaw-developer-story" target="_blank" rel="noopener">We Built a Creative Feed Testing Agent with OpenClaw</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">ButterGrow · 2026-11-16</div></div></div>
+            <p class="sum">写工程细节的素材测试 agent 复盘：素材 10-12 天疲劳、人工换图总在周五、learning phase 被频繁重置。核心设计「把素材当带 schema 的数据」：Asset/PublishJob 类型契约，五阶段（ingest→generate→validate→publish→learn）全发 typed event、失败可重放。经验：bandit 永不做大跳（10%→80% 分步爬坡，避开报表切点），避免行为「看起来像在对抗平台」。</p>
+            <p class="why"><b>为什么读：</b>六周：重复上传归零、policy 拒绝 5.3%→1.6%、ROAS +9%。</p>
+            <div class="row"><a class="open" href="https://buttergrow.com/blog/creative-feed-testing-agent-openclaw-developer-story" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="base"><div class="top"><div class="num">62</div><div>
+            <h3><a href="https://www.conversion-conf.com/post/ai-in-media-buying" target="_blank" rel="noopener">AI in Media Buying 2026: Launch, Optimisation, Rules</a><span class="tag">基础</span></h3>
+            <div class="meta">Conversion Conf · 2026-11-17</div></div></div>
+            <p class="sum">一份 11 月 17 日更新的实操指南，把“平台现状、AI 助手内广告、内容标注规则、买量团队的用法、数据、人的位置、风险、小团队工作流”放在一篇里讲清，且严格区分了“已上线 / 测试中 / 只是传闻”：Meta 的对话式建 campaign 仍在测试，AI 受众发现承诺年底前上线；Google 的 AI Max 自动升级已推迟到 2027 年 2 月；TikTok Smart+ 可按模块开关自动化。</p>
+            <p class="why"><b>为什么读：</b>它把过去三天推送过的零散动态（Meta 测试、TikTok Smart+ 扩展、AI Max 迁移）拼成一张“现在到底能用什么、不能用什么”的全景图，独立数据又能帮你对厂商数字去魅；8 步工作流可直接当作 0→1 的落地顺序参考。属于决策层 + 执行层 + 护栏，约 L0–L2。</p>
+            <div class="row"><a class="open" href="https://www.conversion-conf.com/post/ai-in-media-buying" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">63</div><div>
+            <h3><a href="https://louder.com.au/2026/11/11/agentic-advertising-and-control" target="_blank" rel="noopener">Agentic is the label. Giving up control is the reality</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Louder · 2026-11-17</div></div></div>
+            <p class="sum">对 Amazon Ads Agent / DVA+ 的冷静拆解：控制权没有消失，只是被挪进 advanced settings，且新广告主默认拿不到——平台 agentic 化的实际路径是「默认自动、进阶要申请」。值得注意的不是 DVA+ 本身，而是它重演了 PMax/Advantage+ 的剧本：你定义目标，平台决定怎么达成。</p>
+            <p class="why"><b>为什么读：</b>结论可抄：四个守住控制的位置（统一 stack、第一方数据与归因、agent 只引导不执行、premium supply 走 PG/PD）。</p>
+            <div class="row"><a class="open" href="https://louder.com.au/2026/11/11/agentic-advertising-and-control" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">64</div><div>
+            <h3><a href="https://hagi.studio/notes/average-just-got-free" target="_blank" rel="noopener">Average just got free.</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">HAGI Studio Notes · 2026-11-17</div></div></div>
+            <p class="sum">六周时间线：10 月 6 日 Meta 在 Advertising Week 推出静态图转视频的生成式广告；10 月 22 日 Adweek 报道广告主因 Meta AI 未经请求改了图片、轮播、翻译和链接而撤广告；10 月 28 日 Meta 工程师称生成式 AI 已帮广告主做出数亿条新广告，Andromeda 检索第一阶段重建后每秒处理超 10 亿条广告；10 月 30 日 TikTok 推出 Smart+ Creative Selections，可自动让新推荐创意上线；</p>
+            <p class="why"><b>为什么读：</b>护栏 + 执行层（创意）的一则“默认值已变”警报——11 月 24 日 Brandlio 讲的是三平台 AI 改广告的退出开关清单，这篇补上另一半：即使关掉了开关也要面对的问题——当所有人用同样的增强做同样的产品图，信息流会趋同，“具体”成了新的稀缺品；以及产品图被改动的购买信心成本（Baymard 数据）是创意 agent 设计时必须进护栏的硬约束。属于护栏与执行层（创意），约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://hagi.studio/notes/average-just-got-free" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">65</div><div>
+            <h3><a href="https://basenotedata.com/blog/google-conversion-lift" target="_blank" rel="noopener">How Google&#x27;s Conversion Lift works</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">BaseNoteData（Chelsea Cramer） · 2026-11-17</div></div></div>
+            <p class="sum">Google 自家增量测试工具 Conversion Lift 的完整操作手册：原理是把广告随机藏起来一部分受众，比较两组转化差，得出真正由广告带来的增量。分用户型（按人群切分，可看年龄性别细分）和地域型（按地区切分，支持线下转化）两种；门槛是至少 1,000 个可观测转化（模型推算的不算）和 5,000 美元预算，支持 Search、Display、Video、Demand Gen、Android 应用与 Performance Max，iOS 应用与 Travel 广告不在列。</p>
+            <p class="why"><b>为什么读：</b>衡量回路里最实用的施工细节——AI Max / PMax 的官方数字到底是增量还是“本来就会发生的转化被认领”，只有这类 holdout 才能回答；文章把准入门槛、自助开放时间、11 月新数据规则和结果读法一次给全，建衡量模块前照着检查一遍能避开多数坑。属于衡量回路，约 L1–L2。 ---</p>
+            <div class="row"><a class="open" href="https://basenotedata.com/blog/google-conversion-lift" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">66</div><div>
+            <h3><a href="https://www.thekeyword.co/news/tiktok-smart-plus-search-ads" target="_blank" rel="noopener">TikTok Extends Smart+ Automation to Search Ads Campaigns</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">The Keyword · 2026-11-17</div></div></div>
+            <p class="sum">TikTok 在 Advertising Week New York 2026 上宣布：搜索广告正式并入 Smart+，关键词定位、出价与搜索预算管理由系统在同一笔购买里处理；同时推出 Smart+ Creative Selection，把广告主自有素材、Symphony 生成的 AI 素材与创作者内容收进同一个审批队列。值得注意的默认设置：自动关键词对中小商家默认开启（新增关键词不通知广告主），对大客户默认关闭；报表把所有自动关键词合并成一行，只展开花费最高的 10 个词，部分匹配显示为“unknown”。</p>
+            <p class="why"><b>为什么读：</b>Google 用 AI Max 接管搜索、Meta 把 Advantage+ 变默认之后，TikTok 也把自动化推进到搜索——它最新的意图来源。实操含义很具体：搜索词报告成了核心工作（那是你唯一能看到系统在买什么的地方），高表现词要手动挪进关键词列表、其余用否定关键词挡住。属于执行层，约 L1；审批队列的设计也值得抄进自己的护栏。</p>
+            <div class="row"><a class="open" href="https://www.thekeyword.co/news/tiktok-smart-plus-search-ads" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">67</div><div>
+            <h3><a href="https://www.vickylalwani.net/insights/ai-for-paid-media" target="_blank" rel="noopener">AI for Paid Media in 2027: A Strategy for Google and Meta</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Vicky Lalwani · 2026-11-18</div></div></div>
+            <p class="sum">一篇付费媒体的 AI 战略总览，核心是三层分工：平台内 AI（Google、Meta）负责出价、匹配、版位与素材；自己的 AI 层（Claude、ChatGPT、接数据的 agent）负责跨平台分析、审计、简报与提案；人只管目标、预算分配与审批——“优势不在功能，而在输入”。</p>
+            <p class="why"><b>为什么读：</b>决策层 + 数据层的战略框架——0→1 搭建前先想清楚三层谁负责什么、哪些输入决定成败、以及如何用自己的数据而不是平台报表来判断自动化是否真有效；独立研究对照官方数字的写法，也是以后评估任何厂商宣称的标尺。属于决策层 + 数据层，约 L1–L3。</p>
+            <div class="row"><a class="open" href="https://www.vickylalwani.net/insights/ai-for-paid-media" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">68</div><div>
+            <h3><a href="https://arxiv.org/abs/2606.26116" target="_blank" rel="noopener">Divergent Recommendations, Convergent Diagnoses: Cross-Provider Failure-Mode Convergence in AI Commercial Recommendation</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">arXiv · 2026-11-18</div></div></div>
+            <p class="sum">把 GEO 从玄学变成可测量的漏斗：S1 不可检索→S2 检索未提及→S3 提及未推荐→S4 推荐。两个关键发现：ChatGPT 和 Claude 对推荐哪个品牌约三分之二时候不一致（Jaccard 0.35，低于同 prompt 重跑基线）——别指望一套 prompt 通用；但对联合失败模式的诊断一致性高达 95.1%，且品牌越弱越一致（长尾 99.6%）——意味着一套失败诊断方法论可跨模型复用。</p>
+            <p class="why"><b>为什么读：</b>另外那个「被提及 82 次零推荐」的案例（预算约束下价格不匹配）说明 price fit 是 agent 推荐的硬约束。</p>
+            <div class="row"><a class="open" href="https://arxiv.org/abs/2606.26116" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">69</div><div>
+            <h3><a href="https://affectgroup.com/blog/google-meridian-2-2-0-better-mmm-calibration-model-validation-and-budget-optimization/" target="_blank" rel="noopener">Google Meridian 2.2.0: MMM Calibration and Budget Optimization</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">Affect Group · 2026-11-18</div></div></div>
+            <p class="sum">对 Google 11 月 5 日发布的开源 MMM 框架 Meridian 2.2.0 的逐项解读，来源为 GitHub 发布说明与 PyPI，文中对每处改动的实际影响都写了限定。值得注意的四点：一是验证抽样新增 balanced 选项，可让留出样本在时间与地理两个维度上都分布均匀，对季节性强、区域需求不均的广告主更有意义；</p>
+            <p class="why"><b>为什么读：</b>衡量回路的工具链更新——Meridian 是 0→1 体系里做预算分配与增量验证的核心开源件，这次更新直接关系到“实验结果如何喂给 MMM”和“预算优化建议是否可信”；已有模型在用的话，`contribution_n` 的修复是必须先检查的动作。属于衡量回路 + 决策层（预算分配）。</p>
+            <div class="row"><a class="open" href="https://affectgroup.com/blog/google-meridian-2-2-0-better-mmm-calibration-model-validation-and-budget-optimization/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">70</div><div>
+            <h3><a href="https://www.pandawm.com/blog/claude-facebook-ads-automation-end-to-end-pipeline-2026.html" target="_blank" rel="noopener">Claude 操作 Facebook 广告投放全流程自动化：端到端流水线（2026）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">PandaWM · 2026-11-19</div></div></div>
+            <p class="sum">把 Meta 官方广告 MCP、Marketing API v27.0、Ads CLI 和 Agent SDK 四条接入路径的分工讲清楚了，且给出关键安全边界：MCP 写入的广告默认暂停、建议直接禁用 ads_activate_entity 让 AI 无法激活花钱。核心原则「AI 起草、系统暂停、人工激活」是一个可以直接抄的权限模型——比笼统说 human-in-the-loop 更具体到工具层配置。</p>
+            <p class="why"><b>为什么读：</b>对正在搭自动化投放体系的人来说，这是一份接近可直接照做的工程清单。</p>
+            <div class="row"><a class="open" href="https://www.pandawm.com/blog/claude-facebook-ads-automation-end-to-end-pipeline-2026.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">71</div><div>
+            <h3><a href="https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html" target="_blank" rel="noopener">《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践</a><span class="tag">系统架构</span></h3>
+            <div class="meta">美团技术团队 · 2026-11-19</div></div></div>
+            <p class="sum">罕见的把广告业务 Agent 的评测体系讲到工程级细节的公开材料：以投放巡检为例，把业务 SOP 还原成状态图（业务状态、条件分支、提前停止点、跨 Skill 转交点），自顶向下拆场景、再用线上 Bad Case 抽象成失效模式自底向上补齐，六类 41 个评测场景。成功标准不只看「答案像不对」，而是三层：SOP 流程遵循、工具调用有据可依、交付物可验收。</p>
+            <p class="why"><b>为什么读：</b>对搭自动化投放体系的启示：评测集和 Agent 要同步建，巡检/诊断类任务可以先照这个方法建 Benchmark。</p>
+            <div class="row"><a class="open" href="https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">72</div><div>
+            <h3><a href="https://www.langchain.com/blog/context-engineering-challenges-late-2026" target="_blank" rel="noopener">New context engineering challenges in late 2026（LangChain）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">LangChain Blog · 2026-11-20</div></div></div>
+            <p class="sum">Harrison Chase 指出 agent 架构收敛后真正未解的难题：proactive/always-on agent 的上下文工程。核心问题是「主动但不烦人」的通知校准、记忆写入什么/何时写的智能层设计、异步 subagent 完成后如何回传上下文、以及 goal tracking（拆目标→跑实验→迭代而非重复）。</p>
+            <p class="why"><b>为什么读：</b>这些恰好是「低人介入 agentic 投放」会撞上的问题：投放 Agent 本质就是常驻的 goal-driven agent。</p>
+            <div class="row"><a class="open" href="https://www.langchain.com/blog/context-engineering-challenges-late-2026" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">73</div><div>
+            <h3><a href="https://en.sedaily.com/business/2026/11/07/korean-platforms-race-to-launch-ai-advertising-agents" target="_blank" rel="noopener">韩国平台竞赛：NAVER N Ads 与 Kakao AI Krew 的投放 Agent 实战</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Seoul Economic Daily · 2026-11-20</div></div></div>
+            <p class="sum">日韩渠道的一手动态：NAVER 把广告主中心改造成 N Ads，AI 先诊断 campaign 再推改进项（诊断+方案+预期效果一屏呈现，一键应用），Ads Assistant 直接定位广告没跑起来的原因而不走客服；Kakao 12 月 closed beta 的 AI Krew 支持自然语言下目标，AI 定定向/出价/素材方向，改预算和落地页需人工批准。</p>
+            <p class="why"><b>为什么读：</b>值得注意的共同设计是「AI 提案 + 人批准 + 一键执行」的人机边界，和自建投放 Agent 的护栏思路一致。</p>
+            <div class="row"><a class="open" href="https://en.sedaily.com/business/2026/11/07/korean-platforms-race-to-launch-ai-advertising-agents" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">74</div><div>
+            <h3><a href="https://joliveradvertising.com/case-study/ai-video-creative-vs-in-house-creative-meta-lead-gen-test" target="_blank" rel="noopener">AI vs In-House Video: 10% Lower Cost Per Lead on Meta</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">J Oliver Advertising · 2026-11-21</div></div></div>
+            <p class="sum">少见的第三方 agency 公开自费对照测试：同一账户、同受众、同预算结构，AI 视频对自家真人制作视频直接 head-to-head 跑两个月。诚实的方法论披露比结论更有价值：CTR 几乎完全相同（4.60% vs 4.61%），AI 的 CPL 优势来自更低的点击成本（$0.23 vs $0.28），且优势在全部三个人群一致出现（创意效应而非人群效应）；同时主动标出自己不是干净 split test、花费不对等。对自动化投放体</p>
+            <p class="why"><b>为什么读：</b>少见的第三方 agency 公开自费对照测试：同一账户、同受众、同预算结构，AI 视频对自家真人制作视频直接 head-to-head 跑两个月。</p>
+            <div class="row"><a class="open" href="https://joliveradvertising.com/case-study/ai-video-creative-vs-in-house-creative-meta-lead-gen-test" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">75</div><div>
+            <h3><a href="https://mem0.ai/blog/state-of-ai-agent-memory-2026" target="_blank" rel="noopener">State of AI Agent Memory 2026: Benchmarks &amp; Trends（Mem0）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Mem0（厂商视角，数据打折看） · 2026-11-21</div></div></div>
+            <p class="sum">把 agent 记忆从玄学变成可对照的 benchmark 地图：LoCoMo（对话召回）/LongMemEval（知识更新、最挑剔）/BEAM（1M-10M token 规模）/DolphinBench（记忆是否改善工具行动结果）各有分工——核心选型逻辑是按 agent 的工作负载选 benchmark，而非找『最好』的。</p>
+            <p class="why"><b>为什么读：</b>注意 Mem0 自己是利益相关方，架构思路可参考、自家分数打折看。</p>
+            <div class="row"><a class="open" href="https://mem0.ai/blog/state-of-ai-agent-memory-2026" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">76</div><div>
+            <h3><a href="https://solo.synwin.com/zh/learn/fighting-on-three-fronts-google-meta-and-tiktok-ai-is-reshuffling-the-job-of-media-buying-zh" target="_blank" rel="noopener">Google、Meta、TikTok 三线作战：平台黑盒各为其主，跨渠道协调层补位</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Synwin Marketers · 2026-11-22</div></div></div>
+            <p class="sum">把「多渠道 agentic 投放」最核心的机制问题讲清楚了：PMax/Advantage+/Smart+ 是三个各为其主的黑盒，同时开会互相抬价、互相抢归因，同一个盘子里的钱没有裁判——所以协调层的价值不是替代原生算法，而是全局预算规则、人群重叠检测和统一归因。落地四步（洗结构→定规则→先建素材库再开机→学习期手别痒）和「每个广告组至少 8-10 条在跑变体」的经验值</p>
+            <p class="why"><b>为什么读：</b>落地四步（洗结构→定规则→先建素材库再开机→学习期手别痒）和「每个广告组至少 8-10 条在跑变体」的经验值都可执行。</p>
+            <div class="row"><a class="open" href="https://solo.synwin.com/zh/learn/fighting-on-three-fronts-google-meta-and-tiktok-ai-is-reshuffling-the-job-of-media-buying-zh" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">77</div><div>
+            <h3><a href="https://www.27sem.com/article/31189" target="_blank" rel="noopener">豆包工作、WorkBuddy 接入广告系统：AI Agent 从办公助手变成投放操盘手</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">艾奇在线 · 2026-11-22</div></div></div>
+            <p class="sum">两个标志性动态：字节「豆包工作」官方接入抖音生活服务、巨量本地推和 TikTok for Business 三款插件，腾讯 WorkBuddy 直连腾讯广告后台——通用对话 Agent 开始获得广告平台的一级写权限，从「问答助手」变成「投放操盘手」。文章把 AI 已接管的执行清单（日报、异常识别、建广告、调预算出价、定时巡检、违规词审核）逐项列出，相当于一份免费的「哪些活该自动化」盘点；剩下给优化师的三件事（重新理解业务、做判断决策、对结果负责）本质就是人机边界的护栏设计问题。</p>
+            <p class="why"><b>为什么读：</b>对从 0 到 1 搭体系的人，这俩连接器的授权粒度和动作边界本身就是很好的参照样本。</p>
+            <div class="row"><a class="open" href="https://www.27sem.com/article/31189" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">78</div><div>
+            <h3><a href="https://www.brandlio.io/blog/ai-ad-edits-opt-out-checklist" target="_blank" rel="noopener">AI Ad Edits on ChatGPT, Meta &amp; Google: Opt-Out Checklist</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Brandlio · 2026-11-23</div></div></div>
+            <p class="sum">过去八周，ChatGPT、Meta、Google 三家先后把“AI 改广告”从建议变成了默认动作：ChatGPT Ads 的“创意增强”于 10 月 29–30 日默认开启，可重写标题、翻译文案、改图尺寸，还能把点击送到站内另一页面，且四个改动共用一个开关、无法逐项关闭；Meta 的图片转视频 10 月 6 日全面开放，产品浏览功能 10 月 28 日起在未退出的既有广告上自动开启，修订后的商业条款自 11 月 20 日生效，其中 AI 功能条款称 AI“可能出错”、责任全归广告主；</p>
+            <p class="why"><b>为什么读：</b>护栏层最直接的一课——自动化投放的第一道防线不是自己的 agent，而是平台默认替你改掉的广告与条款；文章把三家平台的默认改动、开关位置与审批分级一次给全，建系统前照着走一遍，等于给执行层装上“默认不信任平台改动”的检查点。属于护栏，约 L1–L2。 ---</p>
+            <div class="row"><a class="open" href="https://www.brandlio.io/blog/ai-ad-edits-opt-out-checklist" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">79</div><div>
+            <h3><a href="https://arxiv.org/abs/2611.31466" target="_blank" rel="noopener">AdProducer: Towards Agentic Advertising Video Generation</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">arXiv（Kunyang Li、Chaoyang Wang、Mubarak Shah、Yuzhang Shang） · 2026-11-23</div></div></div>
+            <p class="sum">首个端到端的广告视频生成 agentic 框架：输入一份简短创意简报，输出成片广告。多模态 agent 先自主做产品调研（联网与图片搜索），把调研结果转成以卖点为驱动的分镜脚本，再驱动一个冻结的视频生成模型出片——关键洞察是产品调研与创意设计密不可分，调研拿到什么信息，决定了哪些卖点能被真实呈现、该怎么呈现。</p>
+            <p class="why"><b>为什么读：</b>执行层（创意生成）目前最前沿的参考实现——它把“agent 做创意”拆成了可复用的三段式（调研 → 分镜 → 生成），并给出了一套衡量广告视频“产品没跑偏”的评估方法（PG-Score），这正是自己搭创意 agent 时最缺的两样东西：结构与验收标准。属于执行层 + 决策层（卖点选择），约 L1–L2。 ---</p>
+            <div class="row"><a class="open" href="https://arxiv.org/abs/2611.31466" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">80</div><div>
+            <h3><a href="https://agentstatus.dev/blog/state-of-reliability" target="_blank" rel="noopener">State of AI Agent Reliability 2026</a><span class="tag">系统架构</span></h3>
+            <div class="meta">AgentStatus（厂商视角，交叉引用了 HB-Eval/arXiv/Arize 原始研究） · 2026-11-23</div></div></div>
+            <p class="sum">用数据把「demo 能跑 ≠ 生产可用」量化了：理想条件 86.9% 通过率的 agent，遇到扰动掉到 44%，差距 42.9 个百分点——而传统 uptime 监控完全看不见这个 gap，因为 agent 一直在「运行」。架构分层数据最有用：裸 ReAct 扰动下 ~50%，ReAct+Reflect ~70%，Plan+Reflect 74.9%，即内建反思/自纠机制值 30 个百分点的可靠性。</p>
+            <p class="why"><b>为什么读：</b>对投放 Agent 的直接启示：跨系统写操作的 agent 必须带反思+校验层，且监控指标要盯「行为正确性」而非可用性。</p>
+            <div class="row"><a class="open" href="https://agentstatus.dev/blog/state-of-reliability" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">81</div><div>
+            <h3><a href="https://woshipm.com/ai/6498070.html" target="_blank" rel="noopener">腾讯 AdBuddy 上线：广告投放 Agent 的「对话式全链路」形态</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">人人都是产品经理 / 产品笔记 · 2026-11-23</div></div></div>
+            <p class="sum">AdBuddy 是继 WorkBuddy 后腾讯把 Buddy 家族延伸到广告侧的一步，值得看的不是功能列表而是三个产品机制：① @ 引用账户/计划/素材的资产引用语法，把对话和投放对象结构化绑定；② 「妙招」把多步工作流存成可分享可改参的模板，且支持把对话结果自动沉淀为妙招——工作流即资产的思路和 growth.engineer 一致；③ 自动化任务分「规则执行」和「AI 执行」两种模式，等于把确定性任务和判断性任务的边界直接做成了产品开关。</p>
+            <p class="why"><b>为什么读：</b>加上昨天推过的豆包工作接入巨量/TikTok，国内两大平台的通用 Agent 都拿到了广告一级入口，对话式投放正在变成默认形态。</p>
+            <div class="row"><a class="open" href="https://woshipm.com/ai/6498070.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">82</div><div>
+            <h3><a href="https://adplug.app/automated-facebook-ads" target="_blank" rel="noopener">Automated Facebook Ads: Advantage+, Rules and AI in 2026</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">AdPlug（12年 PPC、$100M+ 投放经验的一线视角） · 2026-11-24</div></div></div>
+            <p class="sum">把 Meta 账户上的三层自动化职责边界画得很清楚：Advantage+ 负责分发（它不知道你的毛利）、Automated Rules 每 30 分钟机械执行（不管语境是否还成立）、AI 负责读数和提案但改动必须过人。可执行细节密集：Advantage+ 是 sales campaign 满足三个条件后的「状态」而非类型、API 默认开着 multi-advertiser ads 要手动关、老客户排除是 Meta 会保留的少数硬约束、月预算 3k 以下别拆多 campaign。</p>
+            <p class="why"><b>为什么读：</b>对搭 Meta 自动化投放体系的人，这是一份按层分工的权限设计参考。</p>
+            <div class="row"><a class="open" href="https://adplug.app/automated-facebook-ads" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">83</div><div>
+            <h3><a href="https://medium.com/@faycal.zouine.usa/i-fed-googles-geo-testing-tool-fake-experiments-it-found-a-lift-four-times-too-often-ebd08d2ff40a" target="_blank" rel="noopener">I tested Google&#x27;s geo-experiment tool on experiments where nothing happened</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">Faycal Zouine（Medium） · 2026-11-24</div></div></div>
+            <p class="sum">Google 9 月发布了 Meridian GeoX：开源的 geo 实验设计与解读框架，分层抽样选测试/对照地区、用时间回归（TBR）预测“没投广告会卖多少”，再以“设计感知安慰剂推断”判断结果是否真实；结果还可作为先验喂给 Meridian MMM。作者是前 agency 测量从业者，曾在 Popeyes 用过 Meridian，他用爱荷华州 2012 年以来的全部酒类批发销售数据（真实数据、假实验）做了独立复现：63 个研究窗口、每个跑 100 次 A/A 测试，并把七条假设预先写进 git。 结果分两面。</p>
+            <p class="why"><b>为什么读：</b>衡量回路的一次独立“验货”——11 月 21 日的 Meridian 2.2.0 讲了怎么把实验结果校准进 MMM，这篇讲的是校准之前必须先问的问题：GeoX 给你的误差棒可能比真实窄两倍，过窄的先验会让一次实验在 MMM 里权重过大。实操结论很具体：任何 geo 实验工具先在自己的历史数据上做 A/A 回测（拿两年销量、假装过去十几个时段跑过 campaign，数它误报几次），以及做设计时把可检出效应按承诺值的两倍来规划。</p>
+            <div class="row"><a class="open" href="https://medium.com/@faycal.zouine.usa/i-fed-googles-geo-testing-tool-fake-experiments-it-found-a-lift-four-times-too-often-ebd08d2ff40a" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">84</div><div>
+            <h3><a href="https://www.sitepoint.com/what-an-ai-marketing-agent-actually-does-and-how-to-build-a-guarded-one/" target="_blank" rel="noopener">What an AI Marketing Agent Actually Does, and How to Build a Guarded One</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">SitePoint（Sophie Marks） · 2026-11-24</div></div></div>
+            <p class="sum">先帮读者拆穿一个概念泡沫：很多标榜 agent 的营销产品只是“定时任务换了个名字”或 if/else 分支加一段模型文案。真正的 agent 是目标 + 工具集 + 感知—推理—行动—观察的循环，判断标准是“如果能提前画出完整决策树，那就是自动化；如果路径取决于模型看数据后的决定，才是 agent”。</p>
+            <p class="why"><b>为什么读：</b>护栏层最落地的工程课——护栏不是写在文档里的政策，而是写在代码里的 check() 函数；最小实现加测试不到两百行，可直接作为自己预算 agent 的骨架起点。属于护栏 + 执行层 + 决策层，约 L0–L2。注：文中举例提及一家厂商（Larven）的 Meta 广告 agent，作者已明确标注按厂商自述对待、正文不依赖它。 ---</p>
+            <div class="row"><a class="open" href="https://www.sitepoint.com/what-an-ai-marketing-agent-actually-does-and-how-to-build-a-guarded-one/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">85</div><div>
+            <h3><a href="https://mp.weixin.qq.com/s/uqY8kzhDNzrrOle0_TTR0g" target="_blank" rel="noopener">意图驱动的增长中台：从自动化执行到 Agent 深度决策</a><span class="tag">系统架构</span></h3>
+            <div class="meta">微信公众号 kelovp.ai · 2026-11-24</div></div></div>
+            <p class="sum">少数从「经营总账」视角拆投放 Agent 架构的中文长文：核心论点是 If-Then 规则引擎处理不了带上下文的模糊决策（ROI 跌可能是 eCPM 波动也可能是内容卡点），Agent 的价值在于识别商业化模型后对相同数据给出相反动作——IAA 看流量周转率、IAP 看付费卡点。</p>
+            <p class="why"><b>为什么读：</b>架构上执行层减重（OpenClaw 降级为 Action Gateway）、Tools 资产化（商业化/素材/投放三类原子能力）、模型按意图自主编排；最后把「经营盘感」封装成私有 Skill 库作为壁垒的判断，和把优化师经验 Skill 化的思路一致。</p>
+            <div class="row"><a class="open" href="https://mp.weixin.qq.com/s/uqY8kzhDNzrrOle0_TTR0g" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">86</div><div>
+            <h3><a href="https://www.digitalapplied.com/blog/agentic-paid-media-creative-testing-workflow-2026" target="_blank" rel="noopener">Agentic Creative Testing for Paid Media: 2026 Workflow</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">digitalapplied.com · 2026-11-25</div></div></div>
+            <p class="sum">把 generate→tag→launch→read→iterate 五阶段从五个孤立工具收拢成一个闭环，核心洞察是：素材产量问题已解决，差距在于结构化打标（attribute-level 归因）和读取节奏，而不是生成速度。文中最有价值的是明确了自动化之后剩给人的三个决策门（offer/claims 合规、品牌安全与 AI 披露、预算授权），以及哪些品类不该全自动化。</p>
+            <p class="why"><b>为什么读：</b>对搭自动化投放体系的人来说，这就是「人机分工边界」的现成参考框架。</p>
+            <div class="row"><a class="open" href="https://www.digitalapplied.com/blog/agentic-paid-media-creative-testing-workflow-2026" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">87</div><div>
+            <h3><a href="https://www.lycorp.co.jp/ja/news/release/020776" target="_blank" rel="noopener">LINE Yahoo「Agent i」开始对广告主计费：AI 对话内投放广告正式商业化</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">lycorp.co.jp · 2026-11-25</div></div></div>
+            <p class="sum">日本市场的标志性事件：Yahoo! JAPAN 的 AI Agent「Agent i」内，搜索联动购物广告已全量放开并开始对广告主收费，运营型 display 广告也在逐步扩大。机制上广告随用户与 Agent 对话的上下文实时触发，与既有的搜索/展示广告投放共用库存，广告主无需单独指定 Agent 版位——这意味着日韩渠道的投放体系需要开始考虑「AI 对话上下文」这个新归因入口。</p>
+            <p class="why"><b>为什么读：</b>做 Yahoo Japan 渠道的同学值得直接读原文细节。</p>
+            <div class="row"><a class="open" href="https://www.lycorp.co.jp/ja/news/release/020776" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">88</div><div>
+            <h3><a href="https://marketingtriangulation.com/blog/marketing-measurement-stack" target="_blank" rel="noopener">Marketing Measurement Stack: What to Build at Each Budget</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Marketing Triangulation · 2026-11-25</div></div></div>
+            <p class="sum">衡量体系分四层，按预算档位决定先建哪层：第一层是自己拥有的数据（后端订单与收入、服务端事件、CAPI / 增强转化、每周导出的分渠道花费与收入历史——MMM 需要两到三年每周数据，现在就开始存）；第二层是保持干净的归因（同一转化定义、业务目标为主转化、统一 UTM、只比较同一窗口的数字、绝不把各平台数字相加）；第三层是增量测试（GeoLift、Meridian GeoX、Google 与 Meta 的 Conversion Lift、自建 holdout，每年至少 2–4 次，先测预算最大或最不信任的渠道）；</p>
+            <p class="why"><b>为什么读：</b>衡量回路 + 数据层的施工顺序图——它回答的不是“用什么工具”，而是“在你这个预算阶段，什么值得建、什么可以等”，正好对应 0→1 搭建者最容易犯的错：跳过数据层先买归因工具。属于数据层与衡量回路，约 L0–L2（随预算档位上升到 L3）。</p>
+            <div class="row"><a class="open" href="https://marketingtriangulation.com/blog/marketing-measurement-stack" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">89</div><div>
+            <h3><a href="https://grayn.ai/blog/ai-agents-for-paid-ads" target="_blank" rel="noopener">AI Agents for Paid Ads: What to Automate, What to Approve and What to Keep Human</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Grayn Blog · 2026-11-26</div></div></div>
+            <p class="sum">把「投放 Agent 该放开多少权限」这个问题做成了可执行的分级框架：报表和告警可全自动、预算/定向/建广由 Agent 起草人批准、出价目标和转化追踪保持人工。文章按三种 Agent 形态（平台内置 / 自有助手接 MCP / 独立工具）逐一列出它们今天在 Meta/Google 各能碰到什么、各自盲区在哪，附 2026 年 Meta ads MCP、Google Ads MCP、Ask Advisor 的关键时间线，结尾有 30 天渐进放权计划。</p>
+            <p class="why"><b>为什么读：</b>对从 0 到 1 搭 agentic 投放体系，这是权限设计层面最直接可抄的一份清单。</p>
+            <div class="row"><a class="open" href="https://grayn.ai/blog/ai-agents-for-paid-ads" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">90</div><div>
+            <h3><a href="https://langchain.com/blog/paid-media-agent" target="_blank" rel="noopener">How we built LangChain&#x27;s Paid Media Agent（官方复盘+开源）</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">LangChain Blog · 2026-11-27</div></div></div>
+            <p class="sum">LangChain 自家投放 Agent 的完整工程复盘并开源了代码：Agent 常驻 Slack，每周一拉广告平台+数仓数据出分析，可提议关键词/定向/文案改动并走人工审批。最有价值的机制结论是「模型只做判断，代码负责一致性」——把计算、口径规则、安全护栏全部下沉到代码后，单个报告工作流成本降 40 倍、耗时从 18 分钟到 85 秒。</p>
+            <p class="why"><b>为什么读：</b>这正是从 0 到 1 搭自动化投放体系的权限与成本设计范本，仓库可直接 fork 改造。</p>
+            <div class="row"><a class="open" href="https://langchain.com/blog/paid-media-agent" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">91</div><div>
+            <h3><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">The components of agent memory（Anthropic）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Anthropic Research · 2026-11-27</div></div></div>
+            <p class="sum">Anthropic 官方拆解 Agent 记忆分层：transcripts → memory notes → wiki 表示 → 预注入上下文，核心机制是「dreaming」——用会话间空闲算力回放日志、纠错并整理记忆，类比睡眠期的记忆巩固。文中 CL-Bench 实验很说明问题：带记忆目录后各模型得分普遍从 ~0.3-0.6 提到 0.83+，且差距主要来自模型会不会把观察「收敛成经过验证的规则」。</p>
+            <p class="why"><b>为什么读：</b>对想做长期运行的投放 Agent 来说，这是记忆架构设计的权威参考。</p>
+            <div class="row"><a class="open" href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">92</div><div>
+            <h3><a href="https://arxiv.org/abs/2610.19454" target="_blank" rel="noopener">AdCoEvo：协同进化的多 Agent 广告投放系统（arXiv）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">arXiv 2610.19454 · 2026-11-28</div></div></div>
+            <p class="sum">平台侧自动化投放的学术一手研究：把投放决策按时间尺度和粒度做角色分工——账户预算规划、广告单元投放策略调整、期末诊断三个 Agent 各管一段，诊断结果回流指导下一周期规划，再用真实投放结算数据轮换更新各角色策略参数，形成「协同进化」。关键对照实验：相比固定参数的多 Agent 系统，协同进化带来额外的 3.96% 广告主价值提升——说明「参数更新回路的组织方式」本身是独立的性能来源，不只是多 Agent 拆分在起作用。</p>
+            <p class="why"><b>为什么读：</b>对自建投放体系的启示：把「诊断→规划→执行→结算反馈→参数更新」的闭环结构当成架构第一性问题来设计。</p>
+            <div class="row"><a class="open" href="https://arxiv.org/abs/2610.19454" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">93</div><div>
+            <h3><a href="https://cmainative.cmcm.com/blog/replit-agent-spending-approval-20261113" target="_blank" rel="noopener">Agent 代企业花钱：Replit 代购与广告上线，企业先定三档花钱权限</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">猎豹AI实战派 · 2026-11-28</div></div></div>
+            <p class="sum">Replit Agent 11 月新增代购物资和直接投 Google 广告两个能力，标志通用 Agent 从「干活的」变成「花钱的」。最有价值的是把花钱权限拆成三档放行：查和比不用批、下单扣款每笔先批金额、周期性支出暂不放开——每档写清谁批、超限额双人批。机制上值得注意：Agent 在结账前停下等批准、付款期间关闭壳访问和通用浏览、审批检查写在代码里而非靠模型自觉。</p>
+            <p class="why"><b>为什么读：</b>这套「按风险分档 + 代码级 guardrail」的框架可直接迁移到投放 Agent 的预算权限设计。</p>
+            <div class="row"><a class="open" href="https://cmainative.cmcm.com/blog/replit-agent-spending-approval-20261113" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">94</div><div>
+            <h3><a href="http://affectgroup.com/blog/moengage-introduces-merlin-global-agent-agent-harness-and-aampe-ai-decisioning/" target="_blank" rel="noopener">MoEngage: Merlin AI Agents and Aampe AI Decisioning</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Affect Group · 2026-11-28</div></div></div>
+            <p class="sum">MoEngage 在 11 月的 NEXT Autumn &#x27;26 上连发三件套：Merlin Agent Harness（统一工作台：Context Hub 集中品牌上下文、创意生成、多 agent 协作、与 CRM/数仓的双向连接）、Merlin Global Agent（通用总代理，常驻监测指标变化，发现复购下滑等问题后主动做原因分析并准备拉回 campaign，不用人逐个下指令）、以及 6 月收购的 Aampe 的 AI Decisioning 完整并入平台。</p>
+            <p class="why"><b>为什么读：</b>决策层的一次范式样本——前面推过的多是“agent 帮人做事”，这篇讲的是“agent 替每个人做决定”：Thompson Sampling 的探索/利用平衡、属性级学习迁移、holdout 测增量，都是自己搭决策层时可直接借鉴的设计。属于决策层 + 执行层，约 L1–L3。</p>
+            <div class="row"><a class="open" href="http://affectgroup.com/blog/moengage-introduces-merlin-global-agent-agent-harness-and-aampe-ai-decisioning/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">95</div><div>
+            <h3><a href="https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work" target="_blank" rel="noopener">AI Marketing Automation: Workflows, Agents &amp; 8 Templates（CXL）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">CXL / Peep Laja · 2026-11-29</div></div></div>
+            <p class="sum">CXL 创始人写的「先 workflow 还是先 agent」决策框架，观点反直觉但扎实：多数营销任务用「固定流程 + 一两个 AI 步骤」的 workflow 就够，agent 只该留给「步骤取决于发现什么」的开放任务（如深度账户调研）。给出的三层判定表（谁来决定下一步、能否处理脏输入、失败模式）可以直接当架构评审 checklist，八个 B2B workflow 模板（报告、监控、研究简报、内容复用）改改渠道就能落地。</p>
+            <p class="why"><b>为什么读：</b>还引了 Gartner 的 agent washing 数据（数千家 agentic 厂商中只有约 130 家是真的，40%+ 项目 2027 年前会取消）——对正在从 0 到 1 搭体系的团队，这是很好的「别过度工程化」提醒。</p>
+            <div class="row"><a class="open" href="https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">96</div><div>
+            <h3><a href="https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy" target="_blank" rel="noopener">Welcome to the B2A Economy: How Agents Buy（a16z 11,307 次 Agent 购物实测）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">a16z × The Prompting Company · 2026-11-29</div></div></div>
+            <p class="sum">迄今最大规模的消费 Agent 购物行为实测（1,270 prompts / 11,307 runs，Grok Bot、Muse、Instinct、Dots），把「Agent 作为买家」的机制量化了：候选集极窄（Muse 从自家 Meta 目录拉 50 条、浏览平均只看 3 个产品页）、价格是第一决策因素（43%，品牌几乎不计入）、同价时 86% 选退货政策更好的零售商、275 组对比中 72% 选更贵但更可信的卖家。</p>
+            <p class="why"><b>为什么读：</b>这意味着 GEO 之后，商品页结构化、全成本透明、免登录购买链路会成为新的投放基建，值得放进 AI 渠道探索清单。</p>
+            <div class="row"><a class="open" href="https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">97</div><div>
+            <h3><a href="https://github.com/adsorgcn/AdsPilot" target="_blank" rel="noopener">AdsPilot：把 SEM/联盟投放做成「基座+插件」交给你自己的 Agent 跑（开源）</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">GitHub / adsorgcn · 2026-11-30</div></div></div>
+            <p class="sum">目前少见的一条完整开源无人值守 SEM 投放链路：39 个 MCP 工具 + Python 标准库脚本，覆盖 Google Ads 建系列/调价/暂停词、CJ/Impact 联盟归因、Data Manager 转化回灌、Cloudflare 落地页部署，日循环 daily.py 自动跑并产出 report.json。</p>
+            <p class="why"><b>为什么读：</b>几乎就是「低人介入 agentic 投放」的一个可抄的工程模板。</p>
+            <div class="row"><a class="open" href="https://github.com/adsorgcn/AdsPilot" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">98</div><div>
+            <h3><a href="https://cacm.acm.org/blogcacm/the-most-used-ai-agent-in-the-world-won-on-memory-not-intelligence/" target="_blank" rel="noopener">The Most-Used AI Agent in the World Won on Memory, Not Intelligence（CACM）</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Communications of the ACM · 2026-11-30</div></div></div>
+            <p class="sum">用 Hermes（一天处理 224B tokens、90 天登顶）的案例论证：生产环境里 Agent 的边际优势不在推理能力，而在「制度化记忆」。核心机制是完成任务后自动把解法沉淀成可检索的 skill 文件，下次调用先查库、推理只做兜底——类比 BGP/OSPF 靠累积状态而非每次重新算路。文章把记忆当成需要生命周期策略（保留/衰减/审计）、治理（skill 库归属权）和安全面（被污染输入会固化成错误行为）的正式基础设施来讨论，这三点在大多数企业 Agent 框架里完全缺席。</p>
+            <p class="why"><b>为什么读：</b>对投放 Agent 的直接启发：跑通的建广/止损套路应该沉淀为可复用 skill 库，而不是每次冷启动。</p>
+            <div class="row"><a class="open" href="https://cacm.acm.org/blogcacm/the-most-used-ai-agent-in-the-world-won-on-memory-not-intelligence/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">99</div><div>
+            <h3><a href="https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/" target="_blank" rel="noopener">ChatGPT Ads 广告机制详解：query 由 OpenAI 自己的 Agent 写，且不开放 prompt 级报表</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Search Engine Journal × Adweek / OpenAI 工程博客 · 2026-12-01</div></div></div>
+            <p class="sum">把 ChatGPT Ads 的匹配机制讲到了工程层：一个叫 orchestrator 的模型从对话推断购买意图并自己写搜索 query（甚至跨话题串联——问完 Yosemite 行程再问鞋，会合成『适合徒步的鞋』），再用这个隐藏 query 走检索-打分-竞价的经典漏斗；OpenAI CTO 明确表示不会开放 prompt 级报表。另一条同期动态：Business Agents 开放美外市场并支持 Sponsored Business Agent 广告位。</p>
+            <p class="why"><b>为什么读：</b>对新渠道的意义：这是「平台黑盒化」的极致形态——关键词投放范式在 ChatGPT 里直接不存在，你能控制的只有 context hints、素材和商品 feed，归因口径必须按聚合指标重新设计。</p>
+            <div class="row"><a class="open" href="https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">100</div><div>
+            <h3><a href="https://mixpeek.com/guides/iab-agent-registry-agents" target="_blank" rel="noopener">IAB Tech Lab Agent Registry: every agent and MCP server, by category</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Mixpeek · 2026-12-01</div></div></div>
+            <p class="sum">IAB Tech Lab 的 Agent &amp; MCP Server Registry 是广告业 agent 的公开目录（registry.iabtechlab.ai），是 IAB AAMP 工作的组成部分，注册表本身也可作 MCP 服务器被查询。Mixpeek 按 2026-12-01 的注册表 API 拉了一份全量快照并每月更新：共 59 个 agent、50 家公司；协议上 58 个是 MCP 服务器、只有 1 个 A2A agent（Kintsugi）；</p>
+            <p class="why"><b>为什么读：</b>框架与协议层的一张“现状地图”——11 月 29 日 Digital Applied 讲的是四家官方广告 MCP 服务器各自能读写什么，这篇补上全行业视角：现在能接的 agent 都分布在哪些环节、哪些环节还是空白（衡量只有 3 个、广告主侧为零），以及选型时按“活计”而非按“名气”对照工具数；自建 agent 时，这张表就是一份现成的集成候选清单与能力边界参考。属于框架与协议层（连接层），约 L0–L1。</p>
+            <div class="row"><a class="open" href="https://mixpeek.com/guides/iab-agent-registry-agents" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">101</div><div>
+            <h3><a href="https://pubmatic.com/blog/inside-agenticos-a-look-at-pubmatics-full-buy-side-agent-stack" target="_blank" rel="noopener">Inside AgenticOS: PubMatic 买侧 Agent 全栈拆解（Audience/Insights/Activation/Buyer 四件套）</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">PubMatic 工程博客 · 2026-12-01</div></div></div>
+            <p class="sum">少见的把「买侧 agentic 投放」拆成完整角色分工的平台官方文档：Audience Discovery（自然语言查 250+ 数据伙伴的人群包）→ Campaign Insights（主动诊断 pacing 异常而非事后看报表）→ Media Activation（agent 能做 trader 能做的一切：预算策略/排期/goal/品牌安全/deal 定向）→ Buyer Agent（总协调，把自然语言目标翻译成子 Agent 调用并把结果带回买方的原生 LLM 环境）。</p>
+            <p class="why"><b>为什么读：</b>对自建体系的启示：这四层角色拆分本身就是投放 Agent 的参考架构——尤其是「Insights 主动诊断」和「Activation 全权执行」分开的设计。</p>
+            <div class="row"><a class="open" href="https://pubmatic.com/blog/inside-agenticos-a-look-at-pubmatics-full-buy-side-agent-stack" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+
+        </div>
+      </section>
+
+      <!-- 09 PLAN -->
+      <section id="plan">
+        <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 101 篇按上方分类筛选、按需读。</p>
+        <div class="plan">
+          <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
+          <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
+          <div class="day"><div class="d">DAY 3 · 架构</div><h3>系统怎么搭、协议在哪层</h3><ul><li>#5 Curry《Agentic MarTech Stack》</li><li>#9 Adweek《Agentic Advertising Protocols》</li></ul></div>
+          <div class="day"><div class="d">DAY 4 · 增量入门</div><h3>先学会不信后台数字</h3><ul><li>#7 Orbit《Geo Holdout Method》</li><li>#8 Stella《Incremental Impact》</li></ul></div>
+          <div class="day"><div class="d">DAY 5 · 分配与治理</div><h3>MMM 与品牌事实源</h3><ul><li>#6 Search Engine Land《Meridian 指南》</li><li>#11 Celtra《Governance Is…》</li></ul></div>
+          <div class="day"><div class="d">DAY 6 · 落地校验</div><h3>护栏细节与行业现实</h3><ul><li>#12 VIMDRIVE《50,000 ad variants》</li><li>#10 Adweek《Agents &amp; Ad Dollars》</li></ul></div>
+        </div>
+        <p class="small" style="margin-top:14px">首批之后维持同一节奏：每天最多两篇，只推能改变框架或决策的文章，不凑数。</p>
+      </section>
+
+      <!-- 10 CAVEATS -->
+      <section id="caveats">
+        <h2><span class="no">10</span>未决问题与口径提醒</h2>
+        <div class="caveats"><ul>
+          <li><b>API 版本号变得很快。</b>Meta Marketing API v26.0（2026 年 7 月）与 Google Ads API 的版本来自索引 / 二手来源；动手时回官方文档复核，不要信任何二手转述的版本号。TikTok Marketing API 的速率限制与版本同理。</li>
+          <li><b>厂商效果数字未经独立核实。</b>所有「+14% / +22% / −36% CPA」都是平台自家测试；独立结果一贯更参差（如 Haus：Advantage+ 相对手动高估 12 个百分点；58% 的品牌在手动投放上测得更高 iROAS）。未找到 Advantage+ vs PMax vs Smart+ 在相同预算下的独立正面对决。</li>
+          <li><b>部分细节为二手 corroboration。</b>Meta GEM（2025-11-10）与 Meta 创意多样化指引（2025-04-22）经搜索与二手来源印证，未逐篇打开原文；Andromeda 原文本身已核验，支撑核心结论。</li>
+          <li><b>平台原生 Agent 的定价与可用范围仍在变</b>（Meta Muse 分层、Google Ads Advisor 的推出范围，部分仅限美国），框架未依赖这些信息。</li>
+          <li><b>本次调研的边界：</b>未在 Ads Manager / Ads API 里做实测，无账户级数据；初创公司的融资与客户成果未超出媒体报道范围核实。</li>
+        </ul></div>
+      </section>
+
+      <footer>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 101 篇（截至 2026-12-02，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
+      </footer>
+    </main>
   </div>
-  <div class="grid" id="list"></div>
-  <div class="empty hidden" id="empty">没有匹配的文章</div>
-</div>
-
-<!-- GUIDE -->
-<div class="view" id="v-guide">
-  <div class="gintro">
-    基于 <b>文章库里的 32 篇真实内容</b> 整理的学习路径（每条都标注了对应的库内文章，点击可直接跳转到文章库并高亮）。逻辑：<b>初阶</b>先建立框架和判断力 → <b>中阶</b>按五个模块搭骨架、每个模块都有可抄的参考实现 → <b>高阶</b>在架构取舍、自进化闭环和协议层上做性能优化。随新文章入库持续补充。
-  </div>
-  <div class="path" id="path"></div>
-</div>
-
-<!-- FRAMEWORK -->
-<div class="view" id="v-fw">
-  <div class="gintro">
-    自动化投放体系的<b>五层框架</b>——野火对你从 0 到 1 搭建这件事的拆解。每层标注了学习路径中对应的模块，先做 L1/L2（数据地基），L3/L4 再自动化，L5 的放权速度决定整体成熟度。
-  </div>
-  <div class="layers" id="layers"></div>
-  <div class="note">三个关键判断：① 不从 L4 起步——没有 L1/L2 数据地基的 Agent 是瞎子；② LLM 的真正价值在创意和洞察，不在高频执行决策；③ Meta 是最好的第一战场（API 完善、创意驱动、闭环快），验证后再复制到 Yahoo/Naver。</div>
-</div>
-
-<footer>维护：野火 · 数据更新至 2026-11-20 · 每日 9 点推送持续同步</footer>
 </div>
 
 <script>
-const ART = [{"date": "2026-11-19", "title": "Claude 操作 Facebook 广告投放全流程自动化：端到端流水线（2026）", "url": "https://www.pandawm.com/blog/claude-facebook-ads-automation-end-to-end-pipeline-2026.html", "cat": "AI 营销 / 自动化投放案例", "src": "PandaWM", "why": "把 Meta 官方广告 MCP、Marketing API v27.0、Ads CLI 和 Agent SDK 四条接入路径的分工讲清楚了，且给出关键安全边界：MCP 写入的广告默认暂停、建议直接禁用 ads_activate_entity 让 AI 无法激活花钱。核心原则「AI 起草、系统暂停、人工激活」是一个可以直接抄的权限模型——比笼统说 human-in-the-loop 更具体到工具层配置。对正在搭自动化投放体系的人来说，这是一份接近可直接照做的工程清单。"}, {"date": "2026-11-19", "title": "《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践", "url": "https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html", "cat": "AI 营销 / 框架与评估", "src": "美团技术团队", "why": "罕见的把广告业务 Agent 的评测体系讲到工程级细节的公开材料：以投放巡检为例，把业务 SOP 还原成状态图（业务状态、条件分支、提前停止点、跨 Skill 转交点），自顶向下拆场景、再用线上 Bad Case 抽象成失效模式自底向上补齐，六类 41 个评测场景。成功标准不只看「答案像不对」，而是三层：SOP 流程遵循、工具调用有据可依、交付物可验收。对搭自动化投放体系的启示：评测集和 Agent 要同步建，巡检/诊断类任务可以先照这个方法建 Benchmark。"}, {"date": "2026-11-17", "title": "Agentic is the label. Giving up control is the reality", "url": "https://louder.com.au/2026/11/11/agentic-advertising-and-control", "cat": "AI 营销 / 平台与渠道", "src": "Louder", "why": "对 Amazon Ads Agent / DVA+ 的冷静拆解：控制权没有消失，只是被挪进 advanced settings，且新广告主默认拿不到——平台 agentic 化的实际路径是「默认自动、进阶要申请」。值得注意的不是 DVA+ 本身，而是它重演了 PMax/Advantage+ 的剧本：你定义目标，平台决定怎么达成。结论可抄：四个守住控制的位置（统一 stack、第一方数据与归因、agent 只引导不执行、premium supply 走 PG/PD）。"}, {"date": "2026-11-18", "title": "Divergent Recommendations, Convergent Diagnoses: Cross-Provider Failure-Mode Convergence in AI Commercial Recommendation", "url": "https://arxiv.org/abs/2606.26116", "cat": "AI 营销 / 框架与评估", "src": "arXiv", "why": "把 GEO 从玄学变成可测量的漏斗：S1 不可检索→S2 检索未提及→S3 提及未推荐→S4 推荐。两个关键发现：ChatGPT 和 Claude 对推荐哪个品牌约三分之二时候不一致（Jaccard 0.35，低于同 prompt 重跑基线）——别指望一套 prompt 通用；但对联合失败模式的诊断一致性高达 95.1%，且品牌越弱越一致（长尾 99.6%）——意味着一套失败诊断方法论可跨模型复用。另外那个「被提及 82 次零推荐」的案例（预算约束下价格不匹配）说明 price fit 是 agent 推荐的硬约束。"}, {"date": "2026-10-30", "title": "What Is an AI Growth Hacker? The 2026 Guide", "url": "https://cogny.com/blog/what-is-an-ai-growth-hacker", "cat": "AI 营销 / 框架与评估", "src": "Cogny", "why": "把「AI Growth Hacker」定义成可复用工程闭环：analyse→recommend→execute→learn。给出判断营销 Agent 是否「真 Agent」的检验清单（是否直接写入广告平台、有无 human approval 票据、审计轨迹在哪、数据在谁手里）——等于一份 agentic 投放体系的架构验收标准。"}, {"date": "2026-10-30", "title": "一篇讲透 Agent 自进化飞轮怎么搭：评测→记忆→落地→控制", "url": "https://news.qq.com/rain/a/20260826A0A9FO00", "cat": "Agent 设计 / 记忆与自进化", "src": "腾讯技术工程", "why": "把评测、记忆、Self-Improve、人机控制当成一个闭环来讲：自进化瓶颈不在单点而在环节间数据通路。记忆分层 L0→L3、「坏经验淘汰速度是强化的 2.4 倍」的非对称设计、按场景分级渐进放权。"}, {"date": "2026-10-31", "title": "7天干完3个月的活儿？如何理解「营销Agent」？", "url": "https://m.36kr.com/p/3418247648693640", "cat": "AI 营销 / 框架与评估", "src": "36氪 / 深响", "why": "讲清营销 Agent 的实现范式：「规划者+执行者」Workflow 模式匹配营销流程化特点。Head 给霸王茶姬做泰国达人营销的例子（规则筛创作者→实时监控→自动淘汰转移预算）把人工循环压缩成分钟级闭环；并回答「为什么不用通用 Agent」——行业黑话、非标创意判断、专有数据。"}, {"date": "2026-10-31", "title": "Synter MCP Server — 开源的跨平台广告 MCP", "url": "https://github.com/Synter-Media-AI/mcp-server", "cat": "开源项目 / 广告工具层", "src": "GitHub", "why": "MIT 开源 MCP server：43 个广告平台可读、16 个核心平台支持写操作（建 campaign、调预算、暂停、拉 ROAS），140+ 工具。安全设计值得照搬：destructive action 二次确认、billing 拒绝转为明确 tool result、支持 dry_run。不覆盖百度/Yahoo/Naver，但工具封装模式可迁移。"}, {"date": "2026-11-01", "title": "Agentic Marketing in 2026: What AI Agents Can Run Today", "url": "https://ad-radar.dev/blog/agentic-marketing-2026", "cat": "AI 营销 / 框架与评估", "src": "Ad Radar", "why": "基于真实数据的分级评估：报表/竞品研究/素材打标可全交 Agent；建计划、调预算、暂停广告只该「Agent 提案、人审批」。关键数据：2443 条 winning Meta ads 里 AI 生成素材进 top tier 仅 2.6%。结论：Agent 跑「读」和「例行」，人守住「素材」和「钱」——可直接抄成权限边界设计。"}, {"date": "2026-11-01", "title": "Three Ways AI Memory Fails: Too Much, Nothing, Neither Trusted", "url": "https://dev.to/fengchao/three-ways-ai-memory-fails-too-much-nothing-neither-trusted-4gil", "cat": "Agent 设计 / 记忆与自进化", "src": "dev.to", "why": "提炼 Agent 记忆三种失败形态。核心洞察：记忆是排序问题不是存储问题；生产中有效的是按类型分衰减曲线（偏好按月、意图按周、事件按天）。「信任」失败最易被忽视——记忆要有来源、状态和可撤销，可审计性比准确性更决定长期可用。"}, {"date": "2026-11-02", "title": "AI Agent 工具广告投放怎么用？平台收走受众权后，广告人的四个施力点", "url": "https://marketing.91app.com/ai-agent-tools-ad-performance-2026/", "cat": "AI 营销 / 平台与渠道", "src": "91APP", "why": "拆清 PMax / Advantage+ 是平台黑盒优化引擎而非「你的」agent；独立 Agent 的施力点在黑盒之外：素材切角、市场调研、跨平台自动化、异常诊断。广告主真正能控制的只剩：喂什么 audience signal、给什么素材、设什么目标。提醒「自动化会放大错误口径」（先对齐 GA4 与广告平台转化定义）。"}, {"date": "2026-11-02", "title": "How to Deploy AI Marketing Agents: 2026 Guide", "url": "https://cdp.com/articles/ai-marketing-agents-guide/", "cat": "AI 营销 / 框架与评估", "src": "CDP.com", "why": "不推销产品的部署框架文。判断表：每季度手工 5-10 个 campaign 够用就别上 agent，需要几十上百个个性化微 campaign 才值得。部署前四件事：统一实时数据底座、前置 guardrail、从辅助任务分阶段上线、基于 holdout 的度量——和从 0 到 1 搭体系的路径同构。"}, {"date": "2026-11-03", "title": "当 AI 开始「替你花钱」：AI 如何重塑广告营销效率？（36氪 × 快手江鹏对谈）", "url": "https://client.sina.com.cn/news/2026-03-31/doc-inhswttw2415516.shtml", "cat": "AI 营销 / 自动化投放案例", "src": "36氪 × 快手", "why": "机制层讲透「生成式强化学习出价」：投放是序列决策问题，生成式模型处理环境不确定性，RL 负责全过程收益最大化。数据点：AI 素材转化率比人工高 20-30%（平台掌握全量反馈数据可持续优化）；快手投放全流程自动化已达 90%。Meta/Google 方向的中文先行版本。"}, {"date": "2026-11-03", "title": "I Let Claude Code Autonomously Run Ads for a Month", "url": "https://technically.dev/posts/claude-code-autonomous-ad-campaign", "cat": "AI 营销 / 自动化投放案例", "src": "Technically.dev", "why": "诚实的失败亲测：Claude Code 全自主跑一个月 Meta 广告（$1,493 / 243 leads / CPL $6.14 vs 目标 $2.50）。三个教训：时间边界改变 agent 风险偏好（系统性保守）；手动加质量门槛反而全程最差（优化可测量的而非重要的）；核心资产是 31 天 5,500+ 行推理日志——「决策记忆层」的最小可用实现。"}, {"date": "2026-11-04", "title": "广告投放这件事，正在变成一条 AI 流水线（卫夕）", "url": "https://www.woshipm.com/ai/6463289.html", "cat": "AI 营销 / 平台与渠道", "src": "卫夕指北 / 人人都是产品经理", "why": "借百度营销「三件套」（擎舵 3.0 + AIMax + AI 投放助手）讲平台侧 AI 化架构。核心机制：「素材磨损效应」——素材寿命 3 天到两周，AI 价值在产能追上衰退速度；AIMax 三个模块把资深优化师直觉工程化（四维自动 AB 组合、双向盯盘调控、人群价值分档）。6000 家客户 100% 托管说明国内平台侧 agent 化已过概念验证期。"}, {"date": "2026-11-04", "title": "AdCP：广告业的「Agentic OpenRTB」生态现状", "url": "https://docs.adcontextprotocol.org", "cat": "AI 营销 / 协议与标准", "src": "AdCP × Digiday", "why": "协议层第一次推送。buyer/seller agent 之间用标准化任务通信（get_products→create_media_buy→get_media_buy_delivery），idempotency_key + RFC 9421 签名 + 可回放审计日志把「agent 花钱」的安全做进协议本身。冷水：买家觉得 interesting, not urgent，IAB 另搞 AAMP——标准分裂本身是风险。启示：自建 agent 层按它的任务抽象设计 schema。"}, {"date": "2026-11-05", "title": "AI Agent 加速「上岗」，企业 AI 创新力迎账本检验", "url": "https://www.21jingji.com/article/20261102/herald/f8424906abd5b1fb0f62e7cf63566978.html", "cat": "AI 营销 / 自动化投放案例", "src": "21世纪经济报道", "why": "钛动科技 Navos 真实数据：洞察/创意/投放调优三环节吃下 90%+ 工作任务，素材产能从一人一天十个到上千个。瓶颈转移：产能释放后人成了卡点——预算决策无法交给模型，因为「能讲清每一帧，却不知道最关键的那几秒」。下一步：投放真实效果数据喂回模型做后训练。游族 Agent 渗透率 75% 归因毛利率 +2.46% 可对照。"}, {"date": "2026-11-05", "title": "Which Ad Platforms Have Launched AI Agents? A Sourced 2026 Timeline", "url": "https://alkimi.org/news/ad-platforms-ai-agents-timeline-2026", "cat": "AI 营销 / 协议与标准", "src": "Alkimi", "why": "带日期和原始链接的行业时间线（2025.10–2026.10），覆盖 Amazon Ads、Google、TTD、Yahoo DSP、PubMatic、Magnite 及 IAB AAMP / AdCP 协议演进。分类框架干净：平台内 Assistant vs Agent-to-Agent 交易协议——后者才是结构性变化。当多渠道接入的「地图」用。"}, {"date": "2026-11-06", "title": "Perplexity Computer 电商工作流：Shopify → 落地页 → Meta/Klaviyo 一体化", "url": "https://www.unite.ai/zh-cn/perplexity-computer-links-shopify-sales-to-meta-and-klaviyo-campaigns/", "cat": "AI 营销 / 自动化投放案例", "src": "Unite.AI", "why": "把「销售数据→选品→落地页生成→广告搭建→邮件营销」整条链路跑通的产品案例。两个机制亮点：品牌规范和审批关卡是工作流一等公民（广告支出/页面发布/邮件发送可配置为必须人工审核）；Get Maine Lobster 案例（$30k Meta 预算 ROAS +63%）展示每日运营循环。可直接抽象成参考架构。"}, {"date": "2026-11-07", "title": "Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures", "url": "https://infoq.com/articles/agentic-ai-context-memory-knowledge", "cat": "Agent 设计 / 记忆与自进化", "src": "InfoQ", "why": "把 Agent 架构瓶颈重新定义为「决定 Agent 该知道什么、记多久、忘什么」。框架：Context 是控制平面，Knowledge 是业务规则不变量，Memory 是桥接历史与实时信号的中间层。「幻觉大多是 context 失败」——优化 context 而非最大化 context。投放策略知识与运行记忆的分层可直接套用。"}, {"date": "2026-11-07", "title": "用 AI Agent 搭建全自动内容 Pipeline：事件驱动架构实战", "url": "https://www.cnblogs.com/jarvis-ai-lab/p/19838203", "cat": "AI 营销 / 中台与工程", "src": "博客园 Jarvis 的 AI 工坊", "why": "写工程细节的实战文：①事件驱动 + 人工卡点（AI 执行、人只守三个决策节点）；②三层分离（Skill 编排 / Agent 执行 / 工具层封装数据库与凭证，Agent 不接触密钥）；③用数据库状态机管理任务生命周期而非对话上下文。内容 Pipeline 与投放 Pipeline 结构同构，迁移成本低。"}, {"date": "2026-11-08", "title": "Multi Agent Systems for Marketing: Architecture, Patterns, and Production Pitfalls", "url": "https://mldeep.io/blog/multi-agent-systems-for-marketing", "cat": "Agent 设计 / 架构与编排", "src": "MLDeep", "why": "「工程诚实版」多 Agent 营销文（审计约 20 家中型营销团队生产系统）。核心判断：单 Agent + 好工具集在多数场景胜过多 Agent；多 Agent 只在四条件同时满足时才值得。四个真实存活模式（supervisor-specialist、pipeline 等）和「第二个月还能跑」的设计原则。"}, {"date": "2026-11-08", "title": "中文广告投放技能库 · CN Ads Skills", "url": "https://github.com/linxumoney/cn-ads-skills", "cat": "开源项目 / 广告工具层", "src": "GitHub linxumoney", "why": "把投放方法论编码成 Agent Skills 的开源库（巨量/腾讯/朋友圈/小红书 + 中式直效文案框架）。值得看的是组织方式：用户画像→offer 提炼→意识阶段定位→角度扩展→创意生成→效果诊断拆成独立技能再编排成漏斗——分层与自动化投放体系同构，可加 Meta/Yahoo/Naver 技能层。"}, {"date": "2026-11-09", "title": "AI Has Already Decided: First-Party Data Will Define Advertising's Agentic Era", "url": "https://www.adexchanger.com/the-sell-sider/ai-has-already-decided-first-party-data-will-define-advertisings-agentic-era/", "cat": "AI 营销 / 框架与评估", "src": "AdExchanger", "why": "机制层讲 agentic 时代的市场结构变化：RTB 是「day trading 的协议」，agent 化投放更接近 portfolio manager（跨平台跨时间的预算配置）。关键链条：agent 要安全做 allocation，前提是信号必须 deterministic、可审计的第一方数据。启示：先建数据底座和可归因反馈回路，agent 自主决策才有意义。"}, {"date": "2026-11-10", "title": "没测微信小微，但亲测了腾讯投放 Agent：AI 终于开始干活了", "url": "https://www.itopmarketing.com/info22829", "cat": "AI 营销 / 自动化投放案例", "src": "三里屯信息流", "why": "真实账户实测而非发布稿：「你说话→它生成操作提案→你确认→它执行」的 human-in-the-loop 结构，批量建创意 20 分钟→5 分钟。诚实的边界：Agent 只能引用已有素材、不判断素材好坏（CTR 0.8% 老素材照样跑不动）、自动文案必须人工过合规——「AI 解决重复执行，不解决专业判断」。"}, {"date": "2026-11-10", "title": "growth.engineer — 开源的、给 AI Agent 直接跑的增长工作流目录", "url": "https://growth.engineer/", "cat": "开源项目 / 增长工作流", "src": "growth.engineer / GitHub GetBrew", "why": "Brew.new 团队把验证过的增长打法做成开源目录，每个工作流是一个 markdown，写明用哪些工具和 MCP 调用，可直接插进 Claude/Codex 执行，还提供现成 MCP server URL。「工作流即文档、文档即可执行」的组织方式可直接抄；广告素材 persona 预检、outbound 评估门控等工作流改改渠道就能用。"}, {"date": "2026-11-11", "title": "AI 智能体赋能广告行业：创意素材生成解决方案实践", "url": "https://aws.amazon.com/cn/blogs/china/ai-agents-empower-advertising-industry-practice-of-creative-asset-generation-solutions", "cat": "AI 营销 / 中台与工程", "src": "AWS 官方博客", "why": "把 agentic 投放闭环拆成三个必须串联的环节：素材生成、智能投放、动态创意优化。工程实现具体：Strands Agents SDK 的「Agents as Tools」模式拆文案/生图/生视频三个 Sub Agent，主 Agent 负责编排重试容错；区分「给主 Agent 看的 Description」和「给子 Agent 的 System Prompt」——multi-agent 常混淆点。附开源 Demo 代码。"}, {"date": "2026-11-11", "title": "站在 Agent 时代回看指标中台的价值，驱动智能体自主决策和行动", "url": "https://zhuanlan.zhihu.com/p/1964032975604802217", "cat": "AI 营销 / 中台与工程", "src": "麦当劳中国架构师 × 知乎", "why": "指标语义层是给 Agent 提供机器可读的业务共识：运营 Agent 报告「DAU 下降 10%」，技术 Agent 能立刻理解精确含义并触发根因分析。关键提醒：agentic 投放瓶颈往往不在 Agent 本身，而在没有统一指标语义层时每次都要靠 prompt 重新对齐「ROAS 是什么口径、归因窗口是多少」。"}, {"date": "2026-11-12", "title": "Ranking Engineer Agent (REA): The Autonomous AI Agent Accelerating Meta's Ads Ranking Innovation", "url": "https://engineering.fb.com/2026/03/17/developer-tools/ranking-engineer-agent-rea-autonomous-ai-system-accelerating-meta-ads-ranking-innovation/", "cat": "AI 营销 / 自动化投放案例", "src": "Meta 工程博客", "why": "公开细节的长时程自主 Agent 架构文档：Agent 自主跑排序模型全生命周期（生成假设→启动训练→debug→迭代）。两个机制设计：Hibernate-and-Wake（长任务挂起休眠、结果回来自动唤醒）、双源假设引擎 + 三阶段规划（Validation→Combination→Exploitation）。结果：六模型平均精度翻倍、3 工程师≈过去 16 人产出。"}, {"date": "2026-11-12", "title": "Automate Meta Ads with a Claude Agent, the Meta CLI and Doop", "url": "https://doop.design/blog/automate-meta-ads-claude-agent", "cat": "AI 营销 / 自动化投放案例", "src": "Doop", "why": "真实账户（SlideSpeak）完整实操：定时唤醒的 Claude Agent 经 Meta CLI 读数据→按规则分类 Winner/Fatigued→设计获胜素材变体→全部 PAUSED 暂存、人只审上线。Guardrails：永不碰预算出价、每周最多 5 条新素材、1000 曝光才允许分类。核心洞察：LLM 擅长读 JSON 决策、不擅长点界面——把 API 包成 CLI 是最便宜的路径。"}, {"date": "2026-11-13", "title": "AI 出海营销的底层逻辑：谁在制造焦虑，谁在真正解题", "url": "https://developer.cloud.tencent.com/article/2713076", "cat": "AI 营销 / 框架与评估", "src": "数据猿 × IDC/飞书深诺", "why": "IDC 把出海营销 AI 分 L0-L5 六级并逐环节打分（媒介投放 L2、战略洞察 L1-L2、整合营销和合规 L1）——本身是自评地图：先判断各环节在哪级，再决定先自动化哪里。对 L1「投票式 AI」的批判扎实：多模型并联不是多 Agent 协作，缺的是任务拆解、冲突仲裁、交叉验证。"}, {"date": "2026-11-13", "title": "AI 中台的构建和智能体调优实践（易点天下 × 阿里云）", "url": "https://cnblogs.com/alisystemsoftware/p/23412985", "cat": "AI 营销 / 中台与工程", "src": "易点天下 × 阿里云", "why": "日活 Agent 100+、Skill 1500+ 的生产环境一手复盘。投放链路拆成「Agent 跑流程、人守关口」，关口随信任积累逐步收窄；把优化师经验判断 Skill 化（有输入、有步骤、有验收标准），每次误报收回规则和评测集，形成可回归可审计的飞轮。Trace→Golden Set→回归门禁→人工回灌，几乎是 agentic 投放中台施工图。"}, {"date": "2026-11-15", "title": "10.5% 深层转化、90%+ 新用户，ChatGPT Ads 值得吗？", "url": "https://x.com/bggg_ai/article/2077555138282323997", "cat": "AI 营销 / 平台与渠道", "src": "Nexad（推广动机，数据看量级）", "why": "极少数 ChatGPT Ads 一手投放数据分析（Nexad 2026.5-6 美加）：CTR ~4.0%、CPC ~$1.6、深层转化 10.5%（Meta 3%、TikTok <1%），90%+ 新用户。投放 Agent（Soku.ai）案例：发现 Google Ads 转化异常后自动调 PostHog 定位到产品 bug——「跨系统归因诊断」是 agentic 投放区别于规则自动化的典型能力。"}, {"date": "2026-11-16", "title": "Agents Ran Entire Butler/Till Campaign, They Share Results", "url": "https://mediapost.com/publications/article/413607/agents-ran-entire-butlertill-campaign-they-share.html", "cat": "AI 营销 / 自动化投放案例", "src": "MediaPost", "why": "最完整的「无 DSP、无人工优化桌」全自主投放复盘：Geloso 的 CTV campaign 由 PubMatic AgenticOS 上的 agent 规划执行，全面超基线。协议层设计：MCP 做 agent 通信、AdCP 把「意图→交易」标准化成多轮对话，交易直接写入 ad server 绕开 bid stream。设置时间 -87%、问题解决 -70%、供应链成本效率 5.5×传统 DSP。数字由利益相关方发布，方向可信、具体数字打折看。"}, {"date": "2026-11-16", "title": "We Built a Creative Feed Testing Agent with OpenClaw", "url": "https://buttergrow.com/blog/creative-feed-testing-agent-openclaw-developer-story", "cat": "AI 营销 / 中台与工程", "src": "ButterGrow", "why": "写工程细节的素材测试 agent 复盘：素材 10-12 天疲劳、人工换图总在周五、learning phase 被频繁重置。核心设计「把素材当带 schema 的数据」：Asset/PublishJob 类型契约，五阶段（ingest→generate→validate→publish→learn）全发 typed event、失败可重放。经验：bandit 永不做大跳（10%→80% 分步爬坡，避开报表切点），避免行为「看起来像在对抗平台」。六周：重复上传归零、policy 拒绝 5.3%→1.6%、ROAS +9%。"}, {"date": "2026-10-29", "title": "brand-conscience — RL 预算分配 + Gemini 创意生成的开源全自动投放项目", "url": "https://github.com/nousresearch/brand-conscience", "cat": "开源项目 / 广告工具层", "src": "GitHub", "why": "全自动天花板样本：PPO 强化学习做预算分配 + Gemini 生成创意 + 四道评估门控 + spend 超阈值才叫人。激进程度远超生产可用的形态，暂不效仿，但适合对照「全自动的极限长什么样」。"}, {"date": "2026-11-20", "title": "New context engineering challenges in late 2026（LangChain）", "url": "https://www.langchain.com/blog/context-engineering-challenges-late-2026", "cat": "Agent 设计 / 架构与编排", "src": "LangChain Blog", "why": "Harrison Chase 指出 agent 架构收敛后真正未解的难题：proactive/always-on agent 的上下文工程。核心问题是「主动但不烦人」的通知校准、记忆写入什么/何时写的智能层设计、异步 subagent 完成后如何回传上下文、以及 goal tracking（拆目标→跑实验→迭代而非重复）。这些恰好是「低人介入 agentic 投放」会撞上的问题：投放 Agent 本质就是常驻的 goal-driven agent。"}, {"date": "2026-11-20", "title": "韩国平台竞赛：NAVER N Ads 与 Kakao AI Krew 的投放 Agent 实战", "url": "https://en.sedaily.com/business/2026/11/07/korean-platforms-race-to-launch-ai-advertising-agents", "cat": "AI 营销 / 平台与渠道", "src": "Seoul Economic Daily", "why": "日韩渠道的一手动态：NAVER 把广告主中心改造成 N Ads，AI 先诊断 campaign 再推改进项（诊断+方案+预期效果一屏呈现，一键应用），Ads Assistant 直接定位广告没跑起来的原因而不走客服；Kakao 12 月 closed beta 的 AI Krew 支持自然语言下目标，AI 定定向/出价/素材方向，改预算和落地页需人工批准。值得注意的共同设计是「AI 提案 + 人批准 + 一键执行」的人机边界，和自建投放 Agent 的护栏思路一致。"}, {"date": "2026-11-21", "title": "AI vs In-House Video: 10% Lower Cost Per Lead on Meta", "url": "https://joliveradvertising.com/case-study/ai-video-creative-vs-in-house-creative-meta-lead-gen-test", "cat": "AI 营销 / 自动化投放案例", "src": "J Oliver Advertising", "why": "少见的第三方 agency 公开自费对照测试：同一账户、同受众、同预算结构，AI 视频对自家真人制作视频直接 head-to-head 跑两个月。诚实的方法论披露比结论更有价值：CTR 几乎完全相同（4.60% vs 4.61%），AI 的 CPL 优势来自更低的点击成本（$0.23 vs $0.28），且优势在全部三个人群一致出现（创意效应而非人群效应）；同时主动标出自己不是干净 split test、花费不对等。对自动化投放体系的意义：AI 素材的价值不在更抓眼球，而在单位注意力成本更低+可量产，这决定了素材 Agent 的验收指标应该盯 CPC/CPM 而非 CTR。"}, {"date": "2026-11-21", "title": "State of AI Agent Memory 2026: Benchmarks & Trends（Mem0）", "url": "https://mem0.ai/blog/state-of-ai-agent-memory-2026", "cat": "Agent 设计 / 记忆与自进化", "src": "Mem0（厂商视角，数据打折看）", "why": "把 agent 记忆从玄学变成可对照的 benchmark 地图：LoCoMo（对话召回）/LongMemEval（知识更新、最挑剔）/BEAM（1M-10M token 规模）/DolphinBench（记忆是否改善工具行动结果）各有分工——核心选型逻辑是按 agent 的工作负载选 benchmark，而非找『最好』的。两个对投放 Agent 直接相关的点：评测必须同时盯准确率、token 消耗和延迟（每 query 26k token 的方案不可生产）；开放难题里 memory staleness 和按时间衰减正好对应预算决策依据会过期的问题。注意 Mem0 自己是利益相关方，架构思路可参考、自家分数打折看。"}, {"date": "2026-11-22", "title": "豆包工作、WorkBuddy 接入广告系统：AI Agent 从办公助手变成投放操盘手", "url": "https://www.27sem.com/article/31189", "cat": "AI 营销 / 自动化投放案例", "src": "艾奇在线", "why": "两个标志性动态：字节「豆包工作」官方接入抖音生活服务、巨量本地推和 TikTok for Business 三款插件，腾讯 WorkBuddy 直连腾讯广告后台——通用对话 Agent 开始获得广告平台的一级写权限，从「问答助手」变成「投放操盘手」。文章把 AI 已接管的执行清单（日报、异常识别、建广告、调预算出价、定时巡检、违规词审核）逐项列出，相当于一份免费的「哪些活该自动化」盘点；剩下给优化师的三件事（重新理解业务、做判断决策、对结果负责）本质就是人机边界的护栏设计问题。对从 0 到 1 搭体系的人，这俩连接器的授权粒度和动作边界本身就是很好的参照样本。"}, {"date": "2026-11-22", "title": "Google、Meta、TikTok 三线作战：平台黑盒各为其主，跨渠道协调层补位", "url": "https://solo.synwin.com/zh/learn/fighting-on-three-fronts-google-meta-and-tiktok-ai-is-reshuffling-the-job-of-media-buying-zh", "cat": "AI 营销 / 框架与评估", "src": "Synwin Marketers", "why": "把「多渠道 agentic 投放」最核心的机制问题讲清楚了：PMax/Advantage+/Smart+ 是三个各为其主的黑盒，同时开会互相抬价、互相抢归因，同一个盘子里的钱没有裁判——所以协调层的价值不是替代原生算法，而是全局预算规则、人群重叠检测和统一归因。落地四步（洗结构→定规则→先建素材库再开机→学习期手别痒）和「每个广告组至少 8-10 条在跑变体」的经验值都可执行。最有洞察的一点：渠道协调项目最先冒出来的改善不是成本降了而是浪费少了，说明跨渠道人群重叠是隐藏的第一口肥肉。"}, {"date": "2026-11-23", "title": "腾讯 AdBuddy 上线：广告投放 Agent 的「对话式全链路」形态", "url": "https://woshipm.com/ai/6498070.html", "cat": "AI 营销 / 自动化投放案例", "src": "人人都是产品经理 / 产品笔记", "why": "AdBuddy 是继 WorkBuddy 后腾讯把 Buddy 家族延伸到广告侧的一步，值得看的不是功能列表而是三个产品机制：① @ 引用账户/计划/素材的资产引用语法，把对话和投放对象结构化绑定；② 「妙招」把多步工作流存成可分享可改参的模板，且支持把对话结果自动沉淀为妙招——工作流即资产的思路和 growth.engineer 一致；③ 自动化任务分「规则执行」和「AI 执行」两种模式，等于把确定性任务和判断性任务的边界直接做成了产品开关。加上昨天推过的豆包工作接入巨量/TikTok，国内两大平台的通用 Agent 都拿到了广告一级入口，对话式投放正在变成默认形态。"}, {"date": "2026-11-23", "title": "State of AI Agent Reliability 2026", "url": "https://agentstatus.dev/blog/state-of-reliability", "cat": "AI 营销 / 框架与评估", "src": "AgentStatus（厂商视角，交叉引用了 HB-Eval/arXiv/Arize 原始研究）", "why": "用数据把「demo 能跑 ≠ 生产可用」量化了：理想条件 86.9% 通过率的 agent，遇到扰动掉到 44%，差距 42.9 个百分点——而传统 uptime 监控完全看不见这个 gap，因为 agent 一直在「运行」。架构分层数据最有用：裸 ReAct 扰动下 ~50%，ReAct+Reflect ~70%，Plan+Reflect 74.9%，即内建反思/自纠机制值 30 个百分点的可靠性。另一条曲线是复杂度：multi-tool→multi-turn→multi-agent→autonomous 失败率递增，自主性越高的 agent 复合错误越重。对投放 Agent 的直接启示：跨系统写操作的 agent 必须带反思+校验层，且监控指标要盯「行为正确性」而非可用性。注意作者本身卖 MCP 监控服务，框架可信、结论里带私货。"}, {"date": "2026-11-24", "title": "意图驱动的增长中台：从自动化执行到 Agent 深度决策", "url": "https://mp.weixin.qq.com/s/uqY8kzhDNzrrOle0_TTR0g", "cat": "AI 营销 / 中台与工程", "src": "微信公众号 kelovp.ai", "why": "少数从「经营总账」视角拆投放 Agent 架构的中文长文：核心论点是 If-Then 规则引擎处理不了带上下文的模糊决策（ROI 跌可能是 eCPM 波动也可能是内容卡点），Agent 的价值在于识别商业化模型后对相同数据给出相反动作——IAA 看流量周转率、IAP 看付费卡点。架构上执行层减重（OpenClaw 降级为 Action Gateway）、Tools 资产化（商业化/素材/投放三类原子能力）、模型按意图自主编排；最后把「经营盘感」封装成私有 Skill 库作为壁垒的判断，和把优化师经验 Skill 化的思路一致。"}, {"date": "2026-11-24", "title": "Automated Facebook Ads: Advantage+, Rules and AI in 2026", "url": "https://adplug.app/automated-facebook-ads", "cat": "AI 营销 / 平台与渠道", "src": "AdPlug（12年 PPC、$100M+ 投放经验的一线视角）", "why": "把 Meta 账户上的三层自动化职责边界画得很清楚：Advantage+ 负责分发（它不知道你的毛利）、Automated Rules 每 30 分钟机械执行（不管语境是否还成立）、AI 负责读数和提案但改动必须过人。可执行细节密集：Advantage+ 是 sales campaign 满足三个条件后的「状态」而非类型、API 默认开着 multi-advertiser ads 要手动关、老客户排除是 Meta 会保留的少数硬约束、月预算 3k 以下别拆多 campaign。对搭 Meta 自动化投放体系的人，这是一份按层分工的权限设计参考。"}, {"date": "2026-11-25", "title": "Agentic Creative Testing for Paid Media: 2026 Workflow", "url": "https://www.digitalapplied.com/blog/agentic-paid-media-creative-testing-workflow-2026", "cat": "AI 营销 / 框架与评估", "src": "digitalapplied.com", "why": "把 generate→tag→launch→read→iterate 五阶段从五个孤立工具收拢成一个闭环，核心洞察是：素材产量问题已解决，差距在于结构化打标（attribute-level 归因）和读取节奏，而不是生成速度。文中最有价值的是明确了自动化之后剩给人的三个决策门（offer/claims 合规、品牌安全与 AI 披露、预算授权），以及哪些品类不该全自动化。对搭自动化投放体系的人来说，这就是「人机分工边界」的现成参考框架。"}, {"date": "2026-11-25", "title": "LINE Yahoo「Agent i」开始对广告主计费：AI 对话内投放广告正式商业化", "url": "https://www.lycorp.co.jp/ja/news/release/020776", "cat": "AI 营销 / 平台与渠道", "src": "lycorp.co.jp", "why": "日本市场的标志性事件：Yahoo! JAPAN 的 AI Agent「Agent i」内，搜索联动购物广告已全量放开并开始对广告主收费，运营型 display 广告也在逐步扩大。机制上广告随用户与 Agent 对话的上下文实时触发，与既有的搜索/展示广告投放共用库存，广告主无需单独指定 Agent 版位——这意味着日韩渠道的投放体系需要开始考虑「AI 对话上下文」这个新归因入口。做 Yahoo Japan 渠道的同学值得直接读原文细节。"}, {"date": "2026-11-26", "title": "易点天下 AI 中台的构建和智能体调优实践", "url": "https://segmentfault.com/a/1190000048369501", "cat": "AI 营销 / 中台与工程", "src": "SegmentFault 阿里云云原生", "why": "一家每天处理大量客户广告预算的出海营销公司（易点天下）公开的生产级落地：100+ 日活 Agent、130+ MCP、1500+ Skill，六步投放链路里哪些给 Agent、哪些留人工关口讲得很具体。最有价值的是「Skill 化」方法论——把老师傅的经验判断拆成有输入/步骤/标准的可复用能力，每次误报回灌进规则和评测集，再配合 Trace 留痕 + 回归评测当发布门禁 + 人审后才回灌生产，构成完整的可观测-可评估-可治理飞轮。对正在从 0 到 1 搭自动化投放体系的人来说，这基本就是目标态架构的参考实现。"}, {"date": "2026-11-26", "title": "AI Agents for Paid Ads: What to Automate, What to Approve and What to Keep Human", "url": "https://grayn.ai/blog/ai-agents-for-paid-ads", "cat": "AI 营销 / 自动化投放案例", "src": "Grayn Blog", "why": "把「投放 Agent 该放开多少权限」这个问题做成了可执行的分级框架：报表和告警可全自动、预算/定向/建广由 Agent 起草人批准、出价目标和转化追踪保持人工。文章按三种 Agent 形态（平台内置 / 自有助手接 MCP / 独立工具）逐一列出它们今天在 Meta/Google 各能碰到什么、各自盲区在哪，附 2026 年 Meta ads MCP、Google Ads MCP、Ask Advisor 的关键时间线，结尾有 30 天渐进放权计划。对从 0 到 1 搭 agentic 投放体系，这是权限设计层面最直接可抄的一份清单。"}, {"date": "2026-11-27", "title": "How we built LangChain's Paid Media Agent（官方复盘+开源）", "url": "https://langchain.com/blog/paid-media-agent", "cat": "AI 营销 / 自动化投放案例", "src": "LangChain Blog", "why": "LangChain 自家投放 Agent 的完整工程复盘并开源了代码：Agent 常驻 Slack，每周一拉广告平台+数仓数据出分析，可提议关键词/定向/文案改动并走人工审批。最有价值的机制结论是「模型只做判断，代码负责一致性」——把计算、口径规则、安全护栏全部下沉到代码后，单个报告工作流成本降 40 倍、耗时从 18 分钟到 85 秒。这正是从 0 到 1 搭自动化投放体系的权限与成本设计范本，仓库可直接 fork 改造。"}, {"date": "2026-11-27", "title": "The components of agent memory（Anthropic）", "url": "https://www.anthropic.com/research/components-of-agent-memory", "cat": "Agent 设计 / 记忆与自进化", "src": "Anthropic Research", "why": "Anthropic 官方拆解 Agent 记忆分层：transcripts → memory notes → wiki 表示 → 预注入上下文，核心机制是「dreaming」——用会话间空闲算力回放日志、纠错并整理记忆，类比睡眠期的记忆巩固。文中 CL-Bench 实验很说明问题：带记忆目录后各模型得分普遍从 ~0.3-0.6 提到 0.83+，且差距主要来自模型会不会把观察「收敛成经过验证的规则」。对想做长期运行的投放 Agent 来说，这是记忆架构设计的权威参考。"}, {"date": "2026-11-28", "title": "AdCoEvo：协同进化的多 Agent 广告投放系统（arXiv）", "url": "https://arxiv.org/abs/2610.19454", "cat": "AI 营销 / 框架与评估", "src": "arXiv 2610.19454", "why": "平台侧自动化投放的学术一手研究：把投放决策按时间尺度和粒度做角色分工——账户预算规划、广告单元投放策略调整、期末诊断三个 Agent 各管一段，诊断结果回流指导下一周期规划，再用真实投放结算数据轮换更新各角色策略参数，形成「协同进化」。关键对照实验：相比固定参数的多 Agent 系统，协同进化带来额外的 3.96% 广告主价值提升——说明「参数更新回路的组织方式」本身是独立的性能来源，不只是多 Agent 拆分在起作用。对自建投放体系的启示：把「诊断→规划→执行→结算反馈→参数更新」的闭环结构当成架构第一性问题来设计。"}, {"date": "2026-11-28", "title": "Agent 代企业花钱：Replit 代购与广告上线，企业先定三档花钱权限", "url": "https://cmainative.cmcm.com/blog/replit-agent-spending-approval-20261113", "cat": "AI 营销 / 平台与渠道", "src": "猎豹AI实战派", "why": "Replit Agent 11 月新增代购物资和直接投 Google 广告两个能力，标志通用 Agent 从「干活的」变成「花钱的」。最有价值的是把花钱权限拆成三档放行：查和比不用批、下单扣款每笔先批金额、周期性支出暂不放开——每档写清谁批、超限额双人批。机制上值得注意：Agent 在结账前停下等批准、付款期间关闭壳访问和通用浏览、审批检查写在代码里而非靠模型自觉。这套「按风险分档 + 代码级 guardrail」的框架可直接迁移到投放 Agent 的预算权限设计。"}, {"date": "2026-11-29", "title": "Welcome to the B2A Economy: How Agents Buy（a16z 11,307 次 Agent 购物实测）", "url": "https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy", "cat": "AI 营销 / 平台与渠道", "src": "a16z × The Prompting Company", "why": "迄今最大规模的消费 Agent 购物行为实测（1,270 prompts / 11,307 runs，Grok Bot、Muse、Instinct、Dots），把「Agent 作为买家」的机制量化了：候选集极窄（Muse 从自家 Meta 目录拉 50 条、浏览平均只看 3 个产品页）、价格是第一决策因素（43%，品牌几乎不计入）、同价时 86% 选退货政策更好的零售商、275 组对比中 72% 选更贵但更可信的卖家。对增长的直接含义：转化漏斗的新瓶颈在 guest checkout（支持访客结账的店 Agent 走完表单 81%，要求登录的店全军覆没）。这意味着 GEO 之后，商品页结构化、全成本透明、免登录购买链路会成为新的投放基建，值得放进 AI 渠道探索清单。"}, {"date": "2026-11-29", "title": "AI Marketing Automation: Workflows, Agents & 8 Templates（CXL）", "url": "https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work", "cat": "AI 营销 / 框架与评估", "src": "CXL / Peep Laja", "why": "CXL 创始人写的「先 workflow 还是先 agent」决策框架，观点反直觉但扎实：多数营销任务用「固定流程 + 一两个 AI 步骤」的 workflow 就够，agent 只该留给「步骤取决于发现什么」的开放任务（如深度账户调研）。给出的三层判定表（谁来决定下一步、能否处理脏输入、失败模式）可以直接当架构评审 checklist，八个 B2B workflow 模板（报告、监控、研究简报、内容复用）改改渠道就能落地。还引了 Gartner 的 agent washing 数据（数千家 agentic 厂商中只有约 130 家是真的，40%+ 项目 2027 年前会取消）——对正在从 0 到 1 搭体系的团队，这是很好的「别过度工程化」提醒。"}, {"date": "2026-11-30", "title": "The Most-Used AI Agent in the World Won on Memory, Not Intelligence（CACM）", "url": "https://cacm.acm.org/blogcacm/the-most-used-ai-agent-in-the-world-won-on-memory-not-intelligence/", "cat": "Agent 设计 / 记忆与自进化", "src": "Communications of the ACM", "why": "用 Hermes（一天处理 224B tokens、90 天登顶）的案例论证：生产环境里 Agent 的边际优势不在推理能力，而在「制度化记忆」。核心机制是完成任务后自动把解法沉淀成可检索的 skill 文件，下次调用先查库、推理只做兜底——类比 BGP/OSPF 靠累积状态而非每次重新算路。文章把记忆当成需要生命周期策略（保留/衰减/审计）、治理（skill 库归属权）和安全面（被污染输入会固化成错误行为）的正式基础设施来讨论，这三点在大多数企业 Agent 框架里完全缺席。对投放 Agent 的直接启发：跑通的建广/止损套路应该沉淀为可复用 skill 库，而不是每次冷启动。"}, {"date": "2026-11-30", "title": "AdsPilot：把 SEM/联盟投放做成「基座+插件」交给你自己的 Agent 跑（开源）", "url": "https://github.com/adsorgcn/AdsPilot", "cat": "开源项目 / 广告工具层", "src": "GitHub / adsorgcn", "why": "目前少见的一条完整开源无人值守 SEM 投放链路：39 个 MCP 工具 + Python 标准库脚本，覆盖 Google Ads 建系列/调价/暂停词、CJ/Impact 联盟归因、Data Manager 转化回灌、Cloudflare 落地页部署，日循环 daily.py 自动跑并产出 report.json。最有参考价值的是三个设计决策：插件/主干判据（凡对外部 API 说话的就是插件，加平台不动主干）；判断与执行分离（SOUL 规则层只给建议，M1/M2 才执行，其余提议）；写操作双开关门控（--apply + config 布尔同时为真才允许外部写，默认 --dry-run）。几乎就是「低人介入 agentic 投放」的一个可抄的工程模板。"}, {"date": "2026-12-01", "title": "ChatGPT Ads 广告机制详解：query 由 OpenAI 自己的 Agent 写，且不开放 prompt 级报表", "url": "https://www.searchenginejournal.com/openai-isnt-planning-prompt-level-reports-for-chatgpt-ads/599126/", "cat": "AI 营销 / 平台与渠道", "src": "Search Engine Journal × Adweek / OpenAI 工程博客", "why": "把 ChatGPT Ads 的匹配机制讲到了工程层：一个叫 orchestrator 的模型从对话推断购买意图并自己写搜索 query（甚至跨话题串联——问完 Yosemite 行程再问鞋，会合成『适合徒步的鞋』），再用这个隐藏 query 走检索-打分-竞价的经典漏斗；OpenAI CTO 明确表示不会开放 prompt 级报表。另一条同期动态：Business Agents 开放美外市场并支持 Sponsored Business Agent 广告位。对新渠道的意义：这是「平台黑盒化」的极致形态——关键词投放范式在 ChatGPT 里直接不存在，你能控制的只有 context hints、素材和商品 feed，归因口径必须按聚合指标重新设计。"}, {"date": "2026-12-01", "title": "Inside AgenticOS: PubMatic 买侧 Agent 全栈拆解（Audience/Insights/Activation/Buyer 四件套）", "url": "https://pubmatic.com/blog/inside-agenticos-a-look-at-pubmatics-full-buy-side-agent-stack", "cat": "AI 营销 / 平台与渠道", "src": "PubMatic 工程博客", "why": "少见的把「买侧 agentic 投放」拆成完整角色分工的平台官方文档：Audience Discovery（自然语言查 250+ 数据伙伴的人群包）→ Campaign Insights（主动诊断 pacing 异常而非事后看报表）→ Media Activation（agent 能做 trader 能做的一切：预算策略/排期/goal/品牌安全/deal 定向）→ Buyer Agent（总协调，把自然语言目标翻译成子 Agent 调用并把结果带回买方的原生 LLM 环境）。协议分层讲得也清楚：AdCP 定义 agent 做什么、MCP/A2A 定义怎么连、AAMP 定义在大规模基础设施里怎么信任。对自建体系的启示：这四层角色拆分本身就是投放 Agent 的参考架构——尤其是「Insights 主动诊断」和「Activation 全权执行」分开的设计。"}];
-const CATS = {"AI 营销":["自动化投放案例","框架与评估","平台与渠道","协议与标准","中台与工程"],"Agent 设计":["记忆与自进化","架构与编排"],"开源项目":["广告工具层","增长工作流"]};, "Agent 设计": ["记忆与自进化", "架构与编排"], "开源项目": ["广告工具层", "增长工作流"]};
-  chips.appendChild(mk('全部 · '+ART.length, curCat==='全部', ()=>{curCat='全部';curSub='';renderChips();render();}));
-  for(const c of Object.keys(CATS)){
-    const n=ART.filter(a=>a.cat.startsWith(c)).length;
-    chips.appendChild(mk(c+' · '+n, curCat===c, ()=>{curCat=c;curSub='';renderChips();render();}));
+(function(){
+  var filterBtns = document.querySelectorAll('.filters button');
+  var arts = document.querySelectorAll('#articles .art');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-f');
+      arts.forEach(function(a){
+        a.style.display = (f === 'all' || a.getAttribute('data-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+  var count = document.getElementById('readcount');
+  function updateCount(){
+    var n = document.querySelectorAll('#articles .art.read').length;
+    count.textContent = '已读 ' + n + ' / 101';
   }
-  if(curCat!=='全部'&&CATS[curCat]){
-    for(const s of CATS[curCat]){
-      const n=ART.filter(a=>a.cat===curCat+' / '+s).length;
-      const el=document.createElement('button');el.className='subchip'+(curSub===s?' on':'');el.textContent=s+' · '+n;
-      el.onclick=()=>{curSub=(curSub===s?'':s);renderChips();render();};sc.appendChild(el);
-    }
-  }
-}
-function match(a){
-  if(curCat!=='全部'&&!a.cat.startsWith(curCat))return false;
-  if(curSub&&a.cat!==curCat+' / '+curSub)return false;
-  if(query){const hay=(a.title+' '+a.why+' '+(a.src||'')+' '+(a.url||'')).toLowerCase();if(!hay.includes(query))return false;}
-  return true;
-}
-function render(highlightDate){
-  const list=document.getElementById('list');list.innerHTML='';
-  const items=ART.filter(match);
-  document.getElementById('empty').classList.toggle('hidden',items.length>0);
-  for(const a of items){
-    const d=document.createElement('div');d.className='card'+(highlightDate&&a.date===highlightDate?' hl':'');
-    if(highlightDate&&a.date===highlightDate){d.style.borderColor='var(--acc)';}
-    const extras=(a.extra||[]).map(e=>`<div class="extra"><b>${e.date} 补充推送：</b>${e.note}</div>`).join('');
-    d.innerHTML=`<h2><a href="${a.url}" target="_blank" rel="noopener">${a.title}</a></h2>
-      <div class="meta"><span>${a.date}</span><span class="cat">${a.cat}</span><span>${a.src||''}</span></div>
-      <div class="why">${a.why}</div>${extras}`;
-    list.appendChild(d);
-  }
-}
-document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
-
-// guide: ref clicks jump to articles view, set filter, highlight
-function refClick(refStr){
-  // ref format: "YYYY-MM-DD Title" or "模块 X: ..." — parse date prefix if present
-  const m=refStr.match(/^(\d{4}-\d{2}-\d{2})\s+(.*)$/);
-  if(m){
-    const date=m[1];const title=m[2];
-    // find article
-    const a=ART.find(x=>x.date===date&&x.title.includes(title.slice(0,12)))||ART.find(x=>x.title.includes(title.slice(0,12)));
-    if(a){
-      curCat='全部';curSub='';query='';document.getElementById('q').value='';
-      renderChips();render(a.date);
-      switchTab('articles');
-      return;
-    }
-  }
-  // module refs: switch to guide highlight — just stay
-}
-function renderGuide(){
-  const el=document.getElementById('path');el.innerHTML='';
-  for(const st of PATH){
-    const d=document.createElement('div');d.className='stage';
-    let blocks='';
-    for(const b of st.blocks){
-      const refs=b.refs.map(r=>`<button class="ref" data-ref="${r.replace(/"/g,'&quot;')}">${r}</button>`).join('');
-      blocks+=`<div class="block"><h4>${b.name}</h4><div class="digest">${b.digest}</div><div class="refs">${refs}</div></div>`;
-    }
-    d.innerHTML=`<h3>${st.stage}</h3><div class="goal">${st.goal}</div><div class="weeks">${st.weeks}</div>${blocks}`;
-    el.appendChild(d);
-  }
-  el.querySelectorAll('.ref').forEach(b=>b.onclick=()=>refClick(b.dataset.ref));
-}
-function renderFw(){
-  const el=document.getElementById('layers');el.innerHTML='';
-  for(const l of FW){
-    const d=document.createElement('div');d.className='layer';
-    const refs=l.refs.map(r=>`<div class="lref">◦ ${r}</div>`).join('');
-    d.innerHTML=`<h3>${l.layer}</h3><p>${l.desc}</p>${refs}`;
-    el.appendChild(d);
-  }
-}
-const PATH = [{"stage": "初阶", "goal": "先建立框架，不急着动手", "weeks": "约 1-2 周", "blocks": [{"name": "① 理解全局：自动化投放到底在自动化什么", "refs": ["2026-11-01 Agentic Marketing in 2026: What AI Agents Can Run Today", "2026-11-13 AI 出海营销的底层逻辑：谁在制造焦虑，谁在真正解题", "2026-11-26 AI Agents for Paid Ads: What to Automate, What to Approve and What to Keep Human", "2026-11-29 AI Marketing Automation: Workflows, Agents & 8 Templates（CXL）"], "digest": "先读这两篇建立坐标系。核心输出是一张「任务分级表」：哪些环节 Agent 能全自动（报表、竞品研究、素材打标）、哪些只能提案人审（建计划、调预算、暂停）、哪些还到不了（战略、合规）。IDC 的 L0-L5 分级是现成的自评地图——先给自己每个环节打分，再决定第一刀切哪里。"}, {"name": "② 理解边界：平台黑盒 vs 自建 Agent 的分工", "refs": ["2026-11-02 AI Agent 工具广告投放怎么用？平台收走受众权后，广告人的四个施力点", "2026-11-09 AI Has Already Decided: First-Party Data Will Define Advertising's Agentic Era", "2026-11-17 Agentic is the label. Giving up control is the reality", "2026-11-22 Google、Meta、TikTok 三线作战：平台黑盒各为其主，跨渠道协调层补位", "2026-11-24 Automated Facebook Ads: Advantage+, Rules and AI in 2026"], "digest": "关键认知：PMax/Advantage+ 是平台自己的优化引擎，不是你的 Agent。平台收走执行层后，你能控制的只剩三件事——喂什么 audience signal、给什么素材、设什么目标。而 agent 要安全做预算配置，前提是 deterministic、可审计的第一方数据。结论：先建数据地基，agent 自主才有意义。"}, {"name": "③ 建立验收标准：什么是「真」投放 Agent", "refs": ["2026-10-30 What Is an AI Growth Hacker? The 2026 Guide", "2026-11-02 How to Deploy AI Marketing Agents: 2026 Guide", "2026-11-22 豆包工作、WorkBuddy 接入广告系统：AI Agent 从办公助手变成投放操盘手"], "digest": "拿着这两篇当 checklist：真 Agent 要能直接写入广告平台（而不只是出建议）、有 human approval 票据环节、有审计轨迹、数据在你自己的仓库。同时认清起点：每季度手工 5-10 个 campaign 够用就别上 agent——数量级上不去，agent 化不划算。"}]}, {"stage": "中阶", "goal": "分模块搭骨架，每个模块找对应参考实现", "weeks": "约 1-2 月", "blocks": [{"name": "模块 A：渠道连接层（MCP / API 封装）", "refs": ["2026-10-31 Synter MCP Server — 开源的跨平台广告 MCP", "2026-11-12 Automate Meta Ads with a Claude Agent, the Meta CLI and Doop", "2026-11-25 LINE Yahoo「Agent i」开始对广告主计费：AI 对话内投放广告正式商业化", "2026-11-27 How we built LangChain's Paid Media Agent（官方复盘+开源）", "2026-12-01 ChatGPT Ads 广告机制详解：query 由 OpenAI 自己的 Agent 写，且不开放 prompt 级报表"], "digest": "动手起点。两个可抄的样板：Synter 的安全设计（destructive action 二次确认、billing 拒绝转为 tool result、dry_run）；Doop 的最简路径（把 Marketing API 包成 CLI、全 JSON 输出——LLM 擅长读 JSON 决策，不擅长点界面）。日韩 Yahoo/Naver 渠道 API 粗糙，参考它们的封装模式自建。"}, {"name": "模块 B：数据与指标语义层", "refs": ["2026-11-11 站在 Agent 时代回看指标中台的价值，驱动智能体自主决策和行动", "2026-11-09 AI Has Already Decided: First-Party Data Will Define Advertising's Agentic Era", "2026-11-24 意图驱动的增长中台：从自动化执行到 Agent 深度决策"], "digest": "最容易跳过、最不该跳过的一层。核心问题：Agent 每次都要靠 prompt 重新对齐「ROAS 什么口径、归因窗口多少」就没法可靠决策。把指标定义结构化成机器可读的语义层，是 agent 之间以及 agent 与你之间通信的通用语言。"}, {"name": "模块 C：记忆与上下文工程", "refs": ["2026-11-01 Three Ways AI Memory Fails: Too Much, Nothing, Neither Trusted", "2026-11-07 Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures", "2026-11-03 I Let Claude Code Autonomously Run Ads for a Month", "2026-11-20 New context engineering challenges in late 2026（LangChain）", "2026-11-27 The components of agent memory（Anthropic）"], "digest": "投放 Agent 长期跑的关键。三个要点：记忆是排序问题不是存储问题（按类型分衰减曲线）；Context/Knowledge/Memory 三层分开（策略规则是知识、历史出价效果是记忆）；最小可用实现就是 Claude Code 实验里那份每天自动写、冷启动先读的推理日志。"}, {"name": "模块 D：创意流水线", "refs": ["2026-11-11 AI 智能体赋能广告行业：创意素材生成解决方案实践", "2026-11-16 We Built a Creative Feed Testing Agent with OpenClaw", "2026-11-25 Agentic Creative Testing for Paid Media: 2026 Workflow"], "digest": "素材是投放的核心杠杆（素材磨损 3 天-2 周，AI 价值在产能追上衰退）。两个工程样板：AWS 的 multi-agent 素材生成（文案/生图/生视频子 Agent + 主 Agent 编排）；ButterGrow 的 contract-first 素材测试（Asset/PublishJob 类型契约、五阶段 typed event、失败可重放）。"}, {"name": "模块 E：人机边界与护栏设计", "refs": ["2026-11-10 没测微信小微，但亲测了腾讯投放 Agent：AI 终于开始干活了", "2026-11-12 Automate Meta Ads with a Claude Agent, the Meta CLI and Doop", "2026-11-07 用 AI Agent 搭建全自动内容 Pipeline：事件驱动架构实战", "2026-11-19 Claude 操作 Facebook 广告投放全流程自动化：端到端流水线（2026）"], "digest": "回答「自主性放多大」：AI 解决重复执行，不解决专业判断（腾讯投放 Agent 实测边界）；Agent 永不碰预算出价、每周限 5 条新创意（Doop 护栏）；事件驱动 + 人工卡点、人只守三个决策节点（内容 Pipeline 实战）。共同模式：关口随信任积累逐步收窄。"}]}, {"stage": "高阶", "goal": "从能跑到跑得优：自进化、协议与架构取舍", "weeks": "持续", "blocks": [{"name": "① 架构取舍：什么时候该拆多 Agent", "refs": ["2026-11-08 Multi Agent Systems for Marketing: Architecture, Patterns, and Production Pitfalls"], "digest": "审计 20 家生产系统的结论：单 Agent + 好工具集在多数场景胜过多 Agent。多 Agent 只在四条件同时满足时才值得（子任务上下文需求不同、需专用工具/模型、编排成本低于专业化收益、链路可整体评估）。拆错是高阶最常见的性能杀手。"}, {"name": "② 自进化飞轮：评测、回灌与放权", "refs": ["2026-10-30 一篇讲透 Agent 自进化飞轮怎么搭：评测→记忆→落地→控制", "2026-11-13 AI 中台的构建和智能体调优实践（易点天下 × 阿里云）", "2026-11-19 《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践", "2026-11-26 易点天下 AI 中台的构建和智能体调优实践"], "digest": "性能优化的正解不是换更大的模型，而是闭环转起来：Trace 留痕→Golden Set 评测→回归门禁→人工确认回灌。易点天下的量级参考：日活 Agent 100+、Skill 1500+、AI 覆盖约一半核心执行、人均提效 40%。每次误报收回规则和评测集——坏经验淘汰速度要快于好经验强化。"}, {"name": "③ 看懂平台内部在做什么，避免重复造轮子", "refs": ["2026-11-03 当 AI 开始「替你花钱」（36氪 × 快手江鹏对谈）", "2026-11-12 Ranking Engineer Agent (REA): Meta 官方工程博客", "2026-11-09 当 AI 开始「替你花钱」（36氪 × 快手江鹏对谈）", "2026-11-20 Korean Platforms Race to Launch AI Advertising Agents", "2026-12-01 Inside AgenticOS: PubMatic 买侧 Agent 全栈拆解"], "digest": "平台投放自动化已到 90%（快手），Meta 内部用 REA 让 Agent 自己调排序模型。判断：平台内自动化吃掉的环节不要自建重复做，力气花在跨平台编排、素材切角和第一方信号上——这是自建体系的差异化空间。"}, {"name": "④ 协议层：为未来多渠道接入预留标准接口", "refs": ["2026-11-04 AdCP：广告业的「Agentic OpenRTB」生态现状", "2026-11-05 Which Ad Platforms Have Launched AI Agents? A Sourced 2026 Timeline", "2026-11-16 Agents Ran Entire Butler/Till Campaign, They Share Results", "2026-11-18 Divergent Recommendations, Convergent Diagnoses (GEO 失败漏斗)"], "digest": "自建 agent 层时工具 schema 按AdCP 的任务抽象设计（get_products→create_media_buy→get_media_buy_delivery），未来各渠道接入成本大幅降低。AdCP 已跑通第一笔真金白银的 agent-to-agent campaign（设置时间 -87%）。标准会分裂（IAB AAMP vs AdCP），设计上留抽象层就好。"}]}];
-const FW = [{"layer":"L1 连接层","desc":"接入 Meta / Google / 百度 / Yahoo / Naver 等渠道 API，统一抽象各渠道能力边界；转化数据回流与日韩本地渠道 postback 归因是难点。","refs":["模块 A：渠道连接层"]},{"layer":"L2 数据层","desc":"spend / 转化 / 创意表现的数据仓库、归因逻辑、campaign 状态快照；指标语义层在这里定义——agent 决策的地基。","refs":["模块 B：数据与指标语义层"]},{"layer":"L3 决策层","desc":"预算分配、动态出价、创意迭代（生成→小流量测试→放大赢家）、search term mining。高频精确决策交给规则/算法，LLM 负责非结构化判断。","refs":["模块 C：记忆与上下文工程","② 自进化飞轮"]},{"layer":"L4 执行层","desc":"LLM 处理长链路规划与非结构化输入；出价这类高频执行不能靠 LLM 每 5 分钟想一次。渠道写操作的封装与安全设计在这层。","refs":["模块 A：渠道连接层","模块 D：创意流水线"]},{"layer":"L5 交互层","desc":"审核、护栏（预算上限/品牌安全）、分级放权——自动化成熟度本质是这层的收敛速度。","refs":["模块 E：人机边界与护栏设计","③ 看懂平台内部在做什么"]}]
-let curCat='全部', curSub='', query='', curTab='articles', pendingRef=null;
-
-function switchTab(v){
-  curTab=v;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
-  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+v));
-  if(v==='articles' && pendingRef){ // scroll to highlighted card
-    setTimeout(()=>{
-      const el=document.querySelector('.card.hl');
-      if(el){el.scrollIntoView({behavior:'smooth',block:'center'});}
-      pendingRef=null;
-    },80);
-  }
-}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.v));
-
-// articles
-function renderChips(){
-  const chips=document.getElementById('chips');chips.innerHTML='';
-  const sc=document.getElementById('subchips');sc.innerHTML='';
-  const mk=(label,on,fn)=>{const el=document.createElement('button');el.className='chip'+(on?' on':'');el.textContent=label;el.onclick=fn;return el;};
-  chips.appendChild(mk('全部 · '+ART.length, curCat==='全部', ()=>{curCat='全部';curSub='';renderChips();render();}));
-  for(const c of Object.keys(CATS)){
-    const n=ART.filter(a=>a.cat.startsWith(c)).length;
-    chips.appendChild(mk(c+' · '+n, curCat===c, ()=>{curCat=c;curSub='';renderChips();render();}));
-  }
-  if(curCat!=='全部'&&CATS[curCat]){
-    for(const s of CATS[curCat]){
-      const n=ART.filter(a=>a.cat===curCat+' / '+s).length;
-      const el=document.createElement('button');el.className='subchip'+(curSub===s?' on':'');el.textContent=s+' · '+n;
-      el.onclick=()=>{curSub=(curSub===s?'':s);renderChips();render();};sc.appendChild(el);
-    }
-  }
-}
-function match(a){
-  if(curCat!=='全部'&&!a.cat.startsWith(curCat))return false;
-  if(curSub&&a.cat!==curCat+' / '+curSub)return false;
-  if(query){const hay=(a.title+' '+a.why+' '+(a.src||'')+' '+(a.url||'')).toLowerCase();if(!hay.includes(query))return false;}
-  return true;
-}
-function render(highlightDate){
-  const list=document.getElementById('list');list.innerHTML='';
-  const items=ART.filter(match);
-  document.getElementById('empty').classList.toggle('hidden',items.length>0);
-  for(const a of items){
-    const d=document.createElement('div');d.className='card'+(highlightDate&&a.date===highlightDate?' hl':'');
-    if(highlightDate&&a.date===highlightDate){d.style.borderColor='var(--acc)';}
-    const extras=(a.extra||[]).map(e=>`<div class="extra"><b>${e.date} 补充推送：</b>${e.note}</div>`).join('');
-    d.innerHTML=`<h2><a href="${a.url}" target="_blank" rel="noopener">${a.title}</a></h2>
-      <div class="meta"><span>${a.date}</span><span class="cat">${a.cat}</span><span>${a.src||''}</span></div>
-      <div class="why">${a.why}</div>${extras}`;
-    list.appendChild(d);
-  }
-}
-document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
-
-// guide: ref clicks jump to articles view, set filter, highlight
-function refClick(refStr){
-  // ref format: "YYYY-MM-DD Title" or "模块 X: ..." — parse date prefix if present
-  const m=refStr.match(/^(\d{4}-\d{2}-\d{2})\s+(.*)$/);
-  if(m){
-    const date=m[1];
-renderChips();render();renderGuide();renderFw();
+  document.querySelectorAll('#articles .mark').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var art = btn.closest('.art');
+      var on = art.classList.toggle('read');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已读 ✓' : '标记已读';
+      updateCount();
+    });
+  });
+})();
 </script>
 </body>
 </html>
