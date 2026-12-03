@@ -20,3 +20,4 @@
 | 2026-11-30 | 2 篇（见 `2026-11-30.md`）：LiftLab《Meta Prospecting Incrementality Case Study》、Tim Mourey《AI Max on by default in Google Ads Editor: what to check?》 |
 | 2026-12-01 | 2 篇（见 `2026-12-01.md`）：Faycal Zouine《I tested Google's geo-experiment tool on experiments where nothing happened》、HAGI Studio Notes《Average just got free.》 |
 | 2026-12-02 | 2 篇（见 `2026-12-02.md`）：Mixpeek《IAB Tech Lab Agent Registry: every agent and MCP server, by category》、NHI Mgmt Group《AI Agents in Marketing: Securing Content, Ads and Data》 |
+| 2026-12-03 | 2 篇（见 `2026-12-03.md`）：Shelly Palmer《AdCP (Ad Context Protocol): A Real Attempt To Make Agents Buy Media》、Marketing Triangulation《Google Meridian MMM: What It Is and How to Use It》 |
