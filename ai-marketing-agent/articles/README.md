@@ -22,3 +22,4 @@
 | 2026-12-02 | 2 篇（见 `2026-12-02.md`）：Mixpeek《IAB Tech Lab Agent Registry: every agent and MCP server, by category》、NHI Mgmt Group《AI Agents in Marketing: Securing Content, Ads and Data》 |
 | 2026-12-03 | 2 篇（见 `2026-12-03.md`）：Shelly Palmer《AdCP (Ad Context Protocol): A Real Attempt To Make Agents Buy Media》、Marketing Triangulation《Google Meridian MMM: What It Is and How to Use It》 |
 | 2026-12-04 | 2 篇（见 `2026-12-04.md`）：OneMetrik《Performance Max Image Extraction: Dec 4 Default Change》、Markus Brinsa《Telling an Ad Agent to Stay on Budget Is Not a Control》 |
+| 2026-12-05 | 2 篇（见 `2026-12-05.md`）：ADOTAT《Everyone Is Selling AI Media Buying. AdCP And IAB Tech Lab Say It Isn't Running Yet.》、Grayn《What Is an AI Media Buyer? Tools, Limits and Cost (2026)》 |
