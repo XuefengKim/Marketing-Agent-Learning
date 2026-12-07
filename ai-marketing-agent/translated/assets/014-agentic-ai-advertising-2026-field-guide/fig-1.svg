@@ -1,0 +1,52 @@
+<svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-describedby="spectrum-desc">
+  <desc id="spectrum-desc">Three-column spectrum from rule-based automation (thermostat) through generative AI (responder) to agentic AI (operator). The agentic column lists the perceive-reason-act loop and highlights that goal-orientation, not script-following, is what distinguishes it.</desc>
+  <style>
+    .ink{fill:#05283D}
+    .line{stroke:#05283D;stroke-width:1.4;fill:none}
+    .faint{stroke:#05283D;stroke-opacity:.32;stroke-width:1;fill:none;stroke-dasharray:3 3}
+    .accent{fill:#0E2C5B}
+    .light{fill:#05283D;fill-opacity:0.55}
+    .label{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#05283D;letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
+    .body{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:13px;fill:#05283D}
+    .body-sm{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;opacity:0.75}
+    .heading{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:18px;fill:#05283D;font-weight:600}
+    .mono{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;font-weight:600}
+    .axis{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:10px;fill:#05283D;opacity:0.6}
+</style>
+  <rect width="880" height="360" fill="#E5EEF3"/>
+  <text x="40" y="38" class="label">Fig. 1 — A short taxonomy</text>
+  <text x="40" y="68" class="heading">Rule-based · Generative · Agentic</text>
+
+  <!-- column 1 -->
+  <rect x="40" y="100" width="240" height="220" fill="none" stroke="#05283D" stroke-width="1.2"/>
+  <text x="60" y="128" class="mono">RULE-BASED</text>
+  <text x="60" y="148" class="body-sm">if cost &gt; X, lower bid.</text>
+  <text x="60" y="180" class="body">Thermostat.</text>
+  <text x="60" y="204" class="body-sm">Reactive. Deterministic.</text>
+  <text x="60" y="222" class="body-sm">Executes a fixed script.</text>
+  <text x="60" y="260" class="label">EXAMPLE</text>
+  <text x="60" y="280" class="body-sm">Platform automated rules</text>
+  <text x="60" y="296" class="body-sm">CPC bidding scripts</text>
+
+  <!-- column 2 -->
+  <rect x="320" y="100" width="240" height="220" fill="none" stroke="#05283D" stroke-width="1.2"/>
+  <text x="340" y="128" class="mono">GENERATIVE</text>
+  <text x="340" y="148" class="body-sm">"Write me a headline."</text>
+  <text x="340" y="180" class="body">Responder.</text>
+  <text x="340" y="204" class="body-sm">Prompted. Stateless.</text>
+  <text x="340" y="222" class="body-sm">Produces on request.</text>
+  <text x="340" y="260" class="label">EXAMPLE</text>
+  <text x="340" y="280" class="body-sm">Asset and copy generation</text>
+  <text x="340" y="296" class="body-sm">2024–2025 wave</text>
+
+  <!-- column 3 -->
+  <rect x="600" y="100" width="240" height="220" fill="#05283D"/>
+  <text x="620" y="128" class="mono" style="fill:#E5EEF3">AGENTIC</text>
+  <text x="620" y="148" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.8">"Hit a CPA of $35."</text>
+  <text x="620" y="180" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:18px;fill:#E5EEF3;font-weight:600">Operator.</text>
+  <text x="620" y="204" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.8">Goal-oriented. Adaptive.</text>
+  <text x="620" y="222" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.8">Perceive · reason · act.</text>
+  <text x="620" y="260" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">EXAMPLE</text>
+  <text x="620" y="280" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.8">Read brief → structure → bid →</text>
+  <text x="620" y="296" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.8">optimize → report → iterate</text>
+</svg>

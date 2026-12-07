@@ -1,0 +1,67 @@
+<svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-describedby="amp-desc">
+  <desc id="amp-desc">A two-panel before-and-after diagram. Left panel: an agent sitting on broken conversion tracking and broad-match keywords, with an arrow ballooning outward into a large red "burn" cloud. Right panel: an agent sitting on clean tracking and tight account structure, with an arrow expanding into a large dark "lift" rectangle. The point: agents amplify whatever foundation is underneath them.</desc>
+  <style>
+    .ink{fill:#05283D}
+    .line{stroke:#05283D;stroke-width:1.4;fill:none}
+    .faint{stroke:#05283D;stroke-opacity:.32;stroke-width:1;fill:none;stroke-dasharray:3 3}
+    .accent{fill:#0E2C5B}
+    .light{fill:#05283D;fill-opacity:0.55}
+    .label{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#05283D;letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
+    .body{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:13px;fill:#05283D}
+    .body-sm{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;opacity:0.75}
+    .heading{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:18px;fill:#05283D;font-weight:600}
+    .mono{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;font-weight:600}
+    .axis{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:10px;fill:#05283D;opacity:0.6}
+
+    .panel{fill:none;stroke:#05283D;stroke-width:1.4}
+    .burn{fill:#05283D;fill-opacity:0.10;stroke:#05283D;stroke-width:1.2;stroke-dasharray:4 3}
+    .lift{fill:#05283D}
+  </style>
+  <rect width="880" height="380" fill="#E5EEF3"/>
+  <text x="40" y="38" class="label">Fig. 6 — Agents amplify the foundation</text>
+  <text x="40" y="68" class="heading">Same agent, two foundations.</text>
+
+  <!-- Left panel: broken foundation -->
+  <rect x="40" y="100" width="380" height="240" class="panel"/>
+  <text x="60" y="128" class="mono">FOUNDATION: BROKEN</text>
+  <rect x="60" y="148" width="160" height="60" fill="none" stroke="#05283D" stroke-width="1"/>
+  <text x="140" y="172" text-anchor="middle" class="body-sm">broken conversion</text>
+  <text x="140" y="188" text-anchor="middle" class="body-sm">tracking</text>
+  <rect x="60" y="216" width="160" height="50" fill="none" stroke="#05283D" stroke-width="1"/>
+  <text x="140" y="240" text-anchor="middle" class="body-sm">broad-match keywords</text>
+  <text x="140" y="256" text-anchor="middle" class="body-sm">no negatives</text>
+  <text x="140" y="296" text-anchor="middle" class="mono">+ agent</text>
+  <text x="140" y="314" text-anchor="middle" class="body-sm">running 24/7</text>
+  <!-- arrow -->
+  <path d="M 230 232 L 280 232" class="line" marker-end="url(#arrA)"/>
+  <!-- burn cloud -->
+  <ellipse cx="350" cy="232" rx="55" ry="68" class="burn"/>
+  <text x="350" y="222" text-anchor="middle" class="mono">BURN</text>
+  <text x="350" y="244" text-anchor="middle" class="body-sm">$3,000</text>
+  <text x="350" y="260" text-anchor="middle" class="body-sm">in a week</text>
+
+  <!-- Right panel: clean foundation -->
+  <rect x="460" y="100" width="380" height="240" class="panel" style="stroke-width:1.6"/>
+  <text x="480" y="128" class="mono">FOUNDATION: CLEAN</text>
+  <rect x="480" y="148" width="160" height="60" fill="none" stroke="#05283D" stroke-width="1"/>
+  <text x="560" y="172" text-anchor="middle" class="body-sm">audited tracking</text>
+  <text x="560" y="188" text-anchor="middle" class="body-sm">consented signal</text>
+  <rect x="480" y="216" width="160" height="50" fill="none" stroke="#05283D" stroke-width="1"/>
+  <text x="560" y="240" text-anchor="middle" class="body-sm">tight match types</text>
+  <text x="560" y="256" text-anchor="middle" class="body-sm">curated negatives</text>
+  <text x="560" y="296" text-anchor="middle" class="mono">+ agent</text>
+  <text x="560" y="314" text-anchor="middle" class="body-sm">running 24/7</text>
+  <!-- arrow -->
+  <path d="M 650 232 L 700 232" class="line" marker-end="url(#arrA)"/>
+  <!-- lift rect -->
+  <rect x="710" y="180" width="110" height="104" class="lift"/>
+  <text x="765" y="222" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;letter-spacing:0.04em;text-transform:uppercase;font-weight:700">LIFT</text>
+  <text x="765" y="246" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.85">incremental</text>
+  <text x="765" y="262" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.85">ROAS</text>
+
+  <defs>
+    <marker id="arrA" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#05283D"/>
+    </marker>
+  </defs>
+</svg>

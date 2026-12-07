@@ -1,0 +1,70 @@
+<svg viewBox="0 0 880 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-describedby="a2a-desc">
+  <desc id="a2a-desc">Diagram of agent-to-agent advertising. On the left, a buyer (advertiser, agency) defines a brief; their buyer agent stack reaches across an MCP substrate through two contested adtech protocol layers — AdCP from Scope3/PubMatic/Yahoo and IAB Tech Lab AAMP/ARTF/UCP — to a seller agent stack at a publisher or SSP. An Agent Registry sits beneath, providing identity and accountability.</desc>
+  <style>
+    .ink{fill:#05283D}
+    .line{stroke:#05283D;stroke-width:1.4;fill:none}
+    .faint{stroke:#05283D;stroke-opacity:.32;stroke-width:1;fill:none;stroke-dasharray:3 3}
+    .accent{fill:#0E2C5B}
+    .light{fill:#05283D;fill-opacity:0.55}
+    .label{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#05283D;letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
+    .body{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:13px;fill:#05283D}
+    .body-sm{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;opacity:0.75}
+    .heading{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:18px;fill:#05283D;font-weight:600}
+    .mono{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;font-weight:600}
+    .axis{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:10px;fill:#05283D;opacity:0.6}
+</style>
+  <rect width="880" height="460" fill="#E5EEF3"/>
+  <text x="40" y="38" class="label">Fig. 3 — Agent-to-agent buying</text>
+  <text x="40" y="68" class="heading">Buyer agent ↔ Seller agent.</text>
+
+  <!-- buyer column -->
+  <rect x="40" y="100" width="220" height="220" fill="none" stroke="#05283D" stroke-width="1.4"/>
+  <text x="60" y="128" class="mono">BUYER SIDE</text>
+  <text x="60" y="156" class="body">Advertiser · Agency</text>
+  <text x="60" y="178" class="body-sm">Brief, budget, guardrails</text>
+  <rect x="60" y="200" width="180" height="46" fill="#05283D"/>
+  <text x="150" y="220" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">BUYER AGENT</text>
+  <text x="150" y="236" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;opacity:0.85">media buy · optimization</text>
+  <text x="60" y="276" class="body-sm">Yahoo DSP · TTD Kokai</text>
+  <text x="60" y="294" class="body-sm">Viant Lattice · Sigma</text>
+  <text x="60" y="312" class="body-sm">YieldAgent (OSS)</text>
+
+  <!-- protocol middle stack -->
+  <rect x="300" y="100" width="280" height="220" fill="none" stroke="#05283D" stroke-width="1.4"/>
+  <text x="320" y="128" class="mono">PROTOCOL STACK</text>
+  <rect x="320" y="148" width="240" height="40" fill="none" stroke="#05283D" stroke-dasharray="3 3"/>
+  <text x="440" y="166" text-anchor="middle" class="body">IAB AAMP · ARTF · UCP</text>
+  <text x="440" y="180" text-anchor="middle" class="body-sm">"agentify OpenRTB/VAST"</text>
+  <rect x="320" y="198" width="240" height="40" fill="none" stroke="#05283D" stroke-dasharray="3 3"/>
+  <text x="440" y="216" text-anchor="middle" class="body">AdCP (Scope3/PubMatic/Yahoo)</text>
+  <text x="440" y="230" text-anchor="middle" class="body-sm">async · human-in-the-loop</text>
+  <rect x="320" y="248" width="240" height="60" fill="#05283D"/>
+  <text x="440" y="270" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">MCP — SUBSTRATE</text>
+  <text x="440" y="288" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;opacity:0.85">tools · context · transport</text>
+
+  <!-- seller column -->
+  <rect x="620" y="100" width="220" height="220" fill="none" stroke="#05283D" stroke-width="1.4"/>
+  <text x="640" y="128" class="mono">SUPPLY SIDE</text>
+  <text x="640" y="156" class="body">Publisher · SSP</text>
+  <text x="640" y="178" class="body-sm">Inventory, floors, deals</text>
+  <rect x="640" y="200" width="180" height="46" fill="#05283D"/>
+  <text x="730" y="220" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">SELLER AGENT</text>
+  <text x="730" y="236" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;opacity:0.85">yield · deal troubleshooting</text>
+  <text x="640" y="276" class="body-sm">PubMatic AgenticOS</text>
+  <text x="640" y="294" class="body-sm">Amazon Campaign Mgr</text>
+  <text x="640" y="312" class="body-sm">FreeWheel · NBCU</text>
+
+  <!-- connectors -->
+  <path d="M 240 222 L 300 222" class="line" marker-end="url(#arr2)"/>
+  <path d="M 580 222 L 620 222" class="line" marker-end="url(#arr2)"/>
+  <defs>
+    <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#05283D"/>
+    </marker>
+  </defs>
+
+  <!-- agent registry -->
+  <rect x="40" y="360" width="800" height="60" fill="none" stroke="#05283D" stroke-width="1.4"/>
+  <text x="60" y="386" class="mono">IAB AGENT REGISTRY · identity, accountability</text>
+  <text x="60" y="406" class="body-sm">who is this agent · what is it allowed to do · what did it do</text>
+</svg>

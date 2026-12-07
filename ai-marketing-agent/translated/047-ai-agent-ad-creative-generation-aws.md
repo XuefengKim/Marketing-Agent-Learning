@@ -18,6 +18,7 @@
 根据广告营销的全新价值链（图 1），我们总结了以下 AI 智能体使用场景，比如：
 
 图 1 智能体驱动的全新价值链
+![图 1 智能体驱动的全新价值链](assets/047-ai-agent-ad-creative-generation-aws/fig-1.png)
 
 **广告活动创意概念和概要开发。**广告代理商的创意部门希望利用 AI 智能体来增强和加速创意开发流程。借助多模态的 LLM（比如 Amazon Nova Pro），创意团队可以快速从公司的品牌手册、产品描述、过往广告营销活动和现有营销材料中检索出洞察，进而在几分钟而非几周内生成营销活动的概要（Brief）。大模型多模态能力支持将文本、图像和视频作为输入，可以用于处理过往创意（文案）、广告素材、关键词、营销活动结果和品牌属性等内容，最后模型可以输出更加个性化、符合品牌安全规范的广告创意文案、素材艺术风格和调性指导等内容，交付给素材制作团队。
 
@@ -40,6 +41,7 @@
 为了回答这个问题，让我们先回顾 AI 生图工具的发展历程。
 
 图 2：创意素材生成的技术迭代
+![图 2：创意素材生成的技术迭代](assets/047-ai-agent-ad-creative-generation-aws/fig-2.png)
 
 ### 3.2 AI 生图工具的发展历程
 
@@ -78,12 +80,14 @@ Strands Agents 是一个开源的轻量级 Agent 开发 SDK，采用模型驱动
 - **并行执行阶段**：对于无依赖关系的任务（如多张图片的生成，多个分镜视频的生成），可以并行调用提升效率。
 
 图 3：Multi-Agent 架构图
+![图 3：Multi-Agent 架构图](assets/047-ai-agent-ad-creative-generation-aws/fig-3.png)
 
 我们采用 Multi-Agent 的架构，首先由主 Agent 也就是图 3 中的 Ads Agent 接受用户的请求，然后会分析用户的需求，再将任务分派到不同的 Sub Agent：Copywriter Agent（文案写作 Agent）、Image Generator Agent（图像生成 Agent）和 Video Generator Agent（视频生成 Agent）。
 
 完整的逻辑架构如图 4：
 
 图 4：广告视频生成逻辑架构
+![图 4：广告视频生成逻辑架构](assets/047-ai-agent-ad-creative-generation-aws/fig-4.png)
 
 ### 4.4 技术实现演示
 
@@ -298,14 +302,17 @@ I've successfully created a one-shot video advertisement for a camping tent. The
 行业解决方案可以支持多种生图和生视频模型，比如 Flux、快手可灵和生数 Vidu 等等。方案还支持项目管理（图 5）、素材管理和多用户登录等功能。
 
 图 5：方案的项目管理功能
+![图 5：方案的项目管理功能](assets/047-ai-agent-ad-creative-generation-aws/fig-5.png)
 
 图 6：方案的智能体对话交互及画布界面
+![图 6：方案的智能体对话交互及画布界面](assets/047-ai-agent-ad-creative-generation-aws/fig-6.png)
 
 ### 5.3 方案技术架构
 
 最后是该方案的架构图：
 
 图 7：解决方案参考架构图
+![图 7：解决方案参考架构图](assets/047-ai-agent-ad-creative-generation-aws/fig-7.png)
 
 方案会部署在 Amazon ECS 容器服务里，然后通过 Application Load Balancer（ALB）对外提供访问，用户使用过程中生成的画布定义和各种图片、视频素材会存放在 Amazon S3 上，项目的定义会存放在 Amazon DynamoDB 数据库中，最后用户登录是通过 Amazon Cognito 来实现的。
 

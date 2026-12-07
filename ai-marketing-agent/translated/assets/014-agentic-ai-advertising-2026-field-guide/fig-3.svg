@@ -1,0 +1,57 @@
+<svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-describedby="loop-desc">
+  <desc id="loop-desc">A circular perceive-reason-act loop showing the four stages of an advertising agent — ingest brief and signals, plan structure and bids, act through platform APIs, observe ROAS and CPA — with a human approval gate intercepting consequential moves before they execute.</desc>
+  <style>
+    .ink{fill:#05283D}
+    .line{stroke:#05283D;stroke-width:1.4;fill:none}
+    .faint{stroke:#05283D;stroke-opacity:.32;stroke-width:1;fill:none;stroke-dasharray:3 3}
+    .accent{fill:#0E2C5B}
+    .light{fill:#05283D;fill-opacity:0.55}
+    .label{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#05283D;letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
+    .body{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:13px;fill:#05283D}
+    .body-sm{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;opacity:0.75}
+    .heading{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:18px;fill:#05283D;font-weight:600}
+    .mono{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#05283D;font-weight:600}
+    .axis{font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:10px;fill:#05283D;opacity:0.6}
+</style>
+  <rect width="880" height="340" fill="#E5EEF3"/>
+
+  <!-- Nodes -->
+  <circle cx="200" cy="170" r="68" fill="#E5EEF3" stroke="#05283D" stroke-width="1.4"/>
+  <text x="200" y="164" text-anchor="middle" class="mono">PERCEIVE</text>
+  <text x="200" y="184" text-anchor="middle" class="body-sm">brief · history · tracking</text>
+
+  <circle cx="400" cy="90" r="68" fill="#E5EEF3" stroke="#05283D" stroke-width="1.4"/>
+  <text x="400" y="84" text-anchor="middle" class="mono">REASON</text>
+  <text x="400" y="104" text-anchor="middle" class="body-sm">plan · forecast · structure</text>
+
+  <circle cx="600" cy="170" r="68" fill="#05283D"/>
+  <text x="600" y="164" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:11px;fill:#E5EEF3;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">ACT</text>
+  <text x="600" y="184" text-anchor="middle" style="font-family:var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;font-size:12px;fill:#E5EEF3;opacity:0.85">platform APIs</text>
+
+  <circle cx="400" cy="250" r="68" fill="#E5EEF3" stroke="#05283D" stroke-width="1.4"/>
+  <text x="400" y="244" text-anchor="middle" class="mono">OBSERVE</text>
+  <text x="400" y="264" text-anchor="middle" class="body-sm">ROAS · CPA · anomalies</text>
+
+  <!-- Arrows: edge-to-edge with gentle outward arc, clockwise -->
+  <!-- P→R -->
+  <path d="M 263.1 144.8 Q 272 119 336.9 115.2" class="line" marker-end="url(#arr)"/>
+  <!-- R→A -->
+  <path d="M 463.1 115.2 Q 528 119 536.9 144.8" class="line" marker-end="url(#arr)"/>
+  <!-- A→O -->
+  <path d="M 536.9 195.2 Q 528 221 463.1 224.8" class="line" marker-end="url(#arr)"/>
+  <!-- O→P -->
+  <path d="M 336.9 224.8 Q 272 221 263.1 195.2" class="line" marker-end="url(#arr)"/>
+
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#05283D"/>
+    </marker>
+  </defs>
+
+  <!-- Human gate sidecar -->
+  <rect x="720" y="130" width="130" height="80" fill="none" stroke="#05283D" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <text x="785" y="162" text-anchor="middle" class="label">HUMAN GATE</text>
+  <text x="785" y="182" text-anchor="middle" class="body-sm">launches,</text>
+  <text x="785" y="198" text-anchor="middle" class="body-sm">large budget shifts</text>
+  <path d="M 668 170 L 720 170" class="line" marker-end="url(#arr)"/>
+</svg>

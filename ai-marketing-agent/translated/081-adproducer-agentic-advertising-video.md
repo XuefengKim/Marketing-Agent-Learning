@@ -17,6 +17,8 @@ Kunyang Li、Chaoyang Wang、Mubarak Shah、Yuzhang Shang
 
 图 1：2026 年发布产品的广告视频对比。与直接提示（红色）相比，AdProducer（蓝色）在使用同一冻结视频生成器的情况下，借助产品调研与分镜设计生成了更忠实、更有说服力的广告。以 DJI Osmo Pocket 4 为例，简短的简报被扩展为分镜头分镜脚本："[镜头 1，0–3 秒] 工作室轮廓光下的极端微距推进：三轴云台开机并自动调平，2.0 英寸 OLED 屏旋转 90° 至横屏。文字：'1 英寸 CMOS 传感器'、'三轴机械云台'。[镜头 2，3–6.5 秒] 黄金时刻滨海步道上的侧面跟拍：创作者的手臂上下晃动，云台始终保持相机水平。文字：'超顺滑电影级增稳'、'4K / 240 fps'。[镜头 3，6.5–10 秒] 暮色城市背景下，石质基座上的设备缓缓环绕。文字：'107 GB 内置存储 | 2.0 英寸 OLED 1000 尼特'"（完整分镜脚本见附录 A）。
 
+![图 1：2026 年发布产品的广告视频对比](assets/081-adproducer-agentic-advertising-video/fig-1.png)
+
 ## 1 引言
 
 视频生成技术的最新进展，使得从文本提示和视觉参考合成高度逼真的视频成为可能，为自动化广告制作带来了新的机会。然而，传统视频生成主要强调视觉质量与提示对齐，而广告则要求理解产品值得推广的原因，并通过引人入胜的视觉叙事传达其价值。
@@ -27,7 +29,11 @@ Kunyang Li、Chaoyang Wang、Mubarak Shah、Yuzhang Shang
 
 图 2：(a) 传统广告工作流与 (b) AdProducer 的对比。AdProducer 自动化了产品调研与创意规划，使短简报能够快速生成广告视频。
 
+![图 2：传统广告工作流与 AdProducer 的对比](assets/081-adproducer-agentic-advertising-video/fig-2.png)
+
 图 3：AdProducer 在一条基准简报上的推理轨迹。Agent 通过文本搜索核实产品事实（T1–T2），通过图片搜索挑选视觉参考（T3–T4），最后写出以卖点驱动的三镜头分镜脚本（T5）。只有分镜脚本和参考图片（P1–P3）会被传给冻结的参考图转视频生成器。提示词与分镜脚本细节见附录 A.2。
+
+![图 3：AdProducer 在一条基准简报上的推理轨迹](assets/081-adproducer-agentic-advertising-video/fig-3.png)
 
 为此，我们介绍 AdProducer，一个端到端 Agent 框架，通过自主产品调研与创意分镜设计，把简短的简报转化为广告视频（图 2b）。为解决训练数据稀缺的问题，我们开发了一条专门的数据构建流水线。我们首先整理出横跨八个领域、60 个产品类别的广告简报，然后用一个教师 Agent 进行多轮网络搜索与图片搜索。在检索到的证据与视觉参考的基础上，教师构建以卖点驱动的分镜脚本，明确镜头内容、时间与运镜。随后，我们通过结构验证与事实核查对生成的轨迹进行筛选，并用 MiniMax H3 把分镜脚本渲染为参考视频。这条流水线产出两个训练数据集 AdProducer-SFT 和 AdProducer-RL，以及一个包含 305 条广告简报的留出基准 AdCreation-Bench。我们进一步引入两套互补的评估指标：PG-Score 评估产品正确性与创意执行，Ad-Score 由独立评委评估整体广告质量与效果。
 
@@ -89,7 +95,11 @@ J(θ) = E[ (1/K) Σi (1/|Ti|) Σt∈Ti min( ri,t(θ)Âi, clip(ri,t(θ), 1−εlo
 
 图 4：面向 Agent 式广告视频生成训练与评估的四阶段数据构建流水线概览。
 
+![图 4：面向 Agent 式广告视频生成训练与评估的四阶段数据构建流水线概览](assets/081-adproducer-agentic-advertising-video/fig-4.svg)
+
 图 5：AdCreation-Bench 概览。(a) 305 条简报，覆盖八个领域，时间跨度从 1836 年到 2026 年。(b) 不同类别与发布时间的示例条目，各附简报摘录、关键产品事实与要展示的卖点。
+
+![图 5：AdCreation-Bench 概览](assets/081-adproducer-agentic-advertising-video/fig-5.png)
 
 训练一个端到端广告生成 Agent，需要能够捕捉产品调研、视觉参考选择与分镜设计完整工作流的数据。然而，现有数据集很少提供这样的多步轨迹。为弥补这一缺口，我们开发了四阶段数据构建流水线（图 4），通过多轮信息检索、证据核查与分镜构建产出高质量训练数据。
 
@@ -228,6 +238,8 @@ Ad-Score 由另一位评委 GPT-6 Sol 计算，它不参与训练，也接触不
 
 图 6：不同视频生成器与产品类别的定性对比。红色：直接提示的基线；蓝色：AdProducer；绿色：官方产品图片。基于产品调研，AdProducer 把每个产品画成它真实的样子，把已核实的事实呈现为清晰可读的屏幕文字，并通过多个构图各异的镜头展开卖点。详细分析见第 6.4 节。
 
+![图 6：不同视频生成器与产品类别的定性对比](assets/081-adproducer-agentic-advertising-video/fig-6.png)
+
 ### 6.3 补充结果
 
 #### 人工评估
@@ -276,11 +288,15 @@ VideoScore2 的结果（表 3）表明，AdProducer 在不修改底层生成器�
 
 图 7：图 1 中 DJI Osmo Pocket 4 示例的直接提示词与完整分镜脚本。上：给直接提示基线的简短简报。下：蓝色视频据以渲染的分镜脚本（原文照录）；<Subject 1> 与 <Picture 1>–<Picture 3> 指产品及其三张参考图片。
 
+![图 7：DJI Osmo Pocket 4 直接提示词与完整分镜脚本](assets/081-adproducer-agentic-advertising-video/fig-7.svg)
+
 ### A.2 Fjällräven Kånken（图 3）
 
 图 8 展示了图 3 中 Fjällräven Kånken 示例的直接提示词与完整分镜脚本。分镜脚本是最后一轮（T5）的输出；连同三张选定的参考图片（<Picture 1>–<Picture 3>，即图 3 中的 P1–P3），它是冻结的参考图转视频生成器的唯一输入。
 
 图 8：图 3 中 Fjällräven Kånken 示例的直接提示词与完整分镜脚本。上：给 Agent 的简报。下：最后一轮（T5）写出的分镜脚本（原文照录）；<Subject 1>、<Subject 2> 与 <Picture 1>–<Picture 3> 指背包、坐垫与参考图片 P1–P3。
+
+![图 8：Fjällräven Kånken 直接提示词与完整分镜脚本](assets/081-adproducer-agentic-advertising-video/fig-8.svg)
 
 （注：附录 A 的分镜脚本全文以图片形式刊载于论文中，本文档仅翻译其说明文字。）
 

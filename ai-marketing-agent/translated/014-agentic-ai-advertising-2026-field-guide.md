@@ -15,9 +15,13 @@ Agentic AI 指的是能够感知情况、推理出多步骤计划、并朝着目
 
 AI 系统与其它自动化不同的另一个要素，是基于记忆随时间学习和改进的能力。在经典控制系统中，我们会实现一条规则：如果每次点击成本（CPC）超过 X，就降低出价。这是一个确定性、被动的过程。定义了 2024 和 2025 年的生成式 AI 按需生产素材和文案，但每次都要等提示词。Agentic 系统是目标导向、自适应的。你告诉它们要达成什么，它们想办法做到，然后从结果中学习。行业定义大致收敛于此：使用自主和半自主 AI Agent，在最少监督下规划、交易和优化媒体。
 
+![图 1：同一轴线上的三种模式——脚本自动化、提示生成与目标驱动 Agent](assets/014-agentic-ai-advertising-2026-field-guide/fig-1.svg)
+
 广告这个领域特别适合 Agent。它建立在为端到端数据驱动实验而设计的接口之上，大多数决策范围有限且可逆，而事实依据（广告支出回报率 ROAS、填充率、点击率 CTR、可见度）可以在几小时或几天内衡量，而不是几个季度。一个 Agent 可以行动、看到行动是否奏效、然后调整，全部在一个下午内完成。很少有企业软件领域能提供这么紧的反馈回路。
 
 贯穿全文的一个提醒是：Agent 的水平只取决于它底下的数据、追踪和结构。把一个复杂的 Agent 指向损坏的转化追踪和广泛匹配关键词，它会自信地朝着错误的结果优化，而且比人类更快、规模更大。那 3,000 美元的烧钱不是 Agent 能自动解决的问题；在错误的设置下，它是 Agent 可能加速的问题。
+
+![图 6：同一个 Agent，两种基础——结果由底下的数据决定](assets/014-agentic-ai-advertising-2026-field-guide/fig-2.svg)
 
 ## AI Agent 与 Meta Advantage+、Google Performance Max 和平台内置自动驾驶有什么不同？
 
@@ -28,6 +32,8 @@ AI 系统与其它自动化不同的另一个要素，是基于记忆随时间�
 Meta Advantage+ 在你提供预算和目标后，自动完成定位、版位、创意测试和出价，而 Google 走了不同的方向。Google Performance Max 把搜索、展示、YouTube、Gmail 和地图库存统一在素材组和转化信号之后。然而，它仍然是其平台的辅助工具。内置的顾问工具离 Agent 又近了一步。Google 的 Ads Advisor 和 Analytics Advisor 直接在 Google Ads 和 Google Analytics 内推出，不只是展示建议；它们能发现问题、修正设置、并用自己的决策逻辑执行优化，由人来批准或指挥。这些是朝着执行方向缓慢靠近的对话式副驾驶，重要的是，它们仍然受 Google 生态系统的约束。
 
 不要把这些工具看作竞争，而应把它们看作你 Agent 在两个维度上的伙伴。你的 Agent 将是跨平台的，通过 API 和新协议跨生态系统读写，而不是生活在某一个平台内。在某些情况下，它们会直接与平台的 Agent 合作。
+
+![图 2：自主权的边界——Agent 拥有循环，关键决策仍交给人](assets/014-agentic-ai-advertising-2026-field-guide/fig-3.svg)
 
 ## 媒体购买与 AdOps 领域 AI Agent 的最新水平如何？
 
@@ -45,6 +51,8 @@ Meta Advantage+ 在你提供预算和目标后，自动完成定位、版位、�
 
 在平台和需求侧，Google 如前所述，在其产品内推出了 Ads Advisor 和 Analytics Advisor，并为其 Ads API 发布了开源 MCP 服务器。Amazon 把 DSP 和广告控制台合并为统一的 Campaign Manager，内置 AI Agent，并开放了一个封闭测试版 MCP 服务器，让外部 Agent 可以接入其广告平台。Yahoo 的 DSP 在 2026 年 1 月的 CES 上嵌入了一个 Agent "智能层"，并把产品组织成三区维恩图：Yours、Mine 和 Ours。Yours 是伙伴侧：带上你自己的 Agent 和你自己的数据，通过 MCP 或直接 API 集成接入 Yahoo。Mine 是 Yahoo 侧：生活在 DSP 内的原生 Agent，处理激活、故障排查和受众发现。Ours 是重叠区，也是真正有趣的区域——跨越双方的定制 Agent 到 Agent 流程，每次执行都有人工审批关口。这个框架在 Yahoo 之外也有用：2026 年大多数企业级发布都会是这个维恩图的某种版本，因为没有严肃的买方愿意把全部推理都放进单一平台的围墙里，也没有严肃的平台愿意在没有握手的情况下把执行交给外部 Agent。Viant 推出了 Outcomes，一个围绕其"Lattice Brain"构建的"完全自主的广告产品"，无需用户干预即可做出优化决策，定位为迈向自主 DSP 的一步。
 
+![图 4：Yahoo DSP 框架三区维恩图——Yours、Mine 和 Ours](assets/014-agentic-ai-advertising-2026-field-guide/fig-4.svg)
+
 在供应侧，PubMatic 于 2026 年 1 月 5 日推出了 AgenticOS，将其定义为一个 Agent 到 Agent 的广告操作系统，广告主在自己偏好的 LLM 界面中定义目标、护栏、品牌安全要求和创意参数，由一组协调的 Agent 在这些边界内规划、执行和优化。AgenticOS 此后已被用于实时交易故障排查集成。
 
 在代理商和广播商中，MiQ 谈到通过其 Sigma 交易 Agent 扩展 Agentic 广告购买，NBCUniversal 公开测试通过 AI Agent 销售媒体，Omnicom 确认使用 Agent 到 Agent 基础设施进行实时 Agentic 媒体购买。
@@ -59,7 +67,11 @@ Meta Advantage+ 在你提供预算和目标后，自动完成定位、版位、�
 
 广告专用的标准才是 2026 年真正有趣且有争议的地方。有一场公开辩论：Agentic 交易是需要新标准，还是应该扩展现有的程序化技术栈。"从零构建"的一方有 Ad Context Protocol（AdCP），于 2025 年底推出。它建立在 MCP 之上，定义了发现、比较和投放激活等核心任务，并且异步运行（响应可能需要几秒或几天），以便在 Agent 谈判期间留出人工批准的空间。"在已有基础上构建"的一方，IAB Tech Lab 发布了自己的路线图：Agentic RTB Framework（ARTF）、User Context Protocol（UCP），以及一个名为 Agentic Advertising Management Protocols（AAMP）的总括倡议。Tech Lab 的立场是，Agentic 执行已经是数字广告的一部分，明智的路径是把 OpenRTB 和 VAST 等既定标准"Agent 化"。
 
+![图 3：两个存在争议的协议层共享 MCP 基座，互操作性是悬而未决的问题](assets/014-agentic-ai-advertising-2026-field-guide/fig-5.svg)
+
 给开发者的结论是：MCP 是基座，AdCP 和 IAB 基础设施是存在争议的广告专用层，它们之间的互操作性是悬而未决的问题。TensorOps 的开源项目 YieldAgent 正试图提供一个基座，让广告技术 Agent 可以在其上开发、评估，并安全地针对真实平台运行，覆盖需求侧和供应侧 Agent。
+
+![图 4：YieldAgent 六大支柱——领域模型、集成、限定角色、记忆、评估与人工关口](assets/014-agentic-ai-advertising-2026-field-guide/fig-6.svg)
 
 ## 自主 Agent 在广告技术中的下一步是什么，团队今天如何开始构建？
 
@@ -71,6 +83,8 @@ Meta Advantage+ 在你提供预算和目标后，自动完成定位、版位、�
 2. **运行一个狭窄、可逆的试点：**从预算分配或否定关键词挖掘开始，采用"仅建议"模式。
 3. **实验开源层：**使用 YieldAgent 等工具作为包含护栏和预评估的路线图。
 4. **在合理的地方整合商业执行：**使用原生平台 Agent 来学习和执行，但不要把策略外包给它们。
+
+![图 5：自主阶梯——从仅建议开始，随着审计记录积累信任逐步放宽](assets/014-agentic-ai-advertising-2026-field-guide/fig-7.svg)
 
 2026 年最有用的心智模型，是把 Agent 看作不知疲倦、快速、可审计的初级媒体购买员和 AdOps 分析师，而不是高级判断力的替代品。
 
