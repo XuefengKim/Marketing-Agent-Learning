@@ -24,3 +24,4 @@
 | 2026-12-04 | 2 篇（见 `2026-12-04.md`）：OneMetrik《Performance Max Image Extraction: Dec 4 Default Change》、Markus Brinsa《Telling an Ad Agent to Stay on Budget Is Not a Control》 |
 | 2026-12-05 | 2 篇（见 `2026-12-05.md`）：ADOTAT《Everyone Is Selling AI Media Buying. AdCP And IAB Tech Lab Say It Isn't Running Yet.》、Grayn《What Is an AI Media Buyer? Tools, Limits and Cost (2026)》 |
 | 2026-12-06 | 2 篇（见 `2026-12-06.md`）：PPC Land《AdCP 3.3 lets AI agents buy TV spots and print alongside programmatic》、OpenAI《How we built ChatGPT's novel ad stack for user trust and relevance》 |
+| 2026-12-07 | 2 篇（见 `2026-12-07.md`）：Deloitte Insights《How digital advertising is putting AI agents to work》、Marketing Triangulation《Incrementality Testing Tools: 12 Options Compared (2026)》 |
