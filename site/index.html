@@ -982,61 +982,61 @@
             <div class="meta">Grayn Blog · 2026-11-26</div></div></div>
             <p class="sum">把「投放 Agent 该放开多少权限」这个问题做成了可执行的分级框架：报表和告警可全自动、预算/定向/建广由 Agent 起草人批准、出价目标和转化追踪保持人工。文章按三种 Agent 形态（平台内置 / 自有助手接 MCP / 独立工具）逐一列出它们今天在 Meta/Google 各能碰到什么、各自盲区在哪，附 2026 年 Meta ads MCP、Google Ads MCP、Ask Advisor 的关键时间线，结尾有 30 天渐进放权计划。</p>
             <p class="why"><b>为什么读：</b>对从 0 到 1 搭 agentic 投放体系，这是权限设计层面最直接可抄的一份清单。</p>
-            <div class="row"><a class="open" href="https://grayn.ai/blog/ai-agents-for-paid-ads" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://grayn.ai/blog/ai-agents-for-paid-ads" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/091-ai-agents-for-paid-ads.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="plat"><div class="top"><div class="num">92</div><div>
             <h3><a href="https://langchain.com/blog/paid-media-agent" target="_blank" rel="noopener">How we built LangChain&#x27;s Paid Media Agent（官方复盘+开源）</a><span class="tag">平台深挖</span></h3>
             <div class="meta">LangChain Blog · 2026-11-27</div></div></div>
             <p class="sum">LangChain 自家投放 Agent 的完整工程复盘并开源了代码：Agent 常驻 Slack，每周一拉广告平台+数仓数据出分析，可提议关键词/定向/文案改动并走人工审批。最有价值的机制结论是「模型只做判断，代码负责一致性」——把计算、口径规则、安全护栏全部下沉到代码后，单个报告工作流成本降 40 倍、耗时从 18 分钟到 85 秒。</p>
             <p class="why"><b>为什么读：</b>这正是从 0 到 1 搭自动化投放体系的权限与成本设计范本，仓库可直接 fork 改造。</p>
-            <div class="row"><a class="open" href="https://langchain.com/blog/paid-media-agent" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://langchain.com/blog/paid-media-agent" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/092-langchain-paid-media-agent.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="arch"><div class="top"><div class="num">93</div><div>
             <h3><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">The components of agent memory（Anthropic）</a><span class="tag">系统架构</span></h3>
             <div class="meta">Anthropic Research · 2026-11-27</div></div></div>
             <p class="sum">Anthropic 官方拆解 Agent 记忆分层：transcripts → memory notes → wiki 表示 → 预注入上下文，核心机制是「dreaming」——用会话间空闲算力回放日志、纠错并整理记忆，类比睡眠期的记忆巩固。文中 CL-Bench 实验很说明问题：带记忆目录后各模型得分普遍从 ~0.3-0.6 提到 0.83+，且差距主要来自模型会不会把观察「收敛成经过验证的规则」。</p>
             <p class="why"><b>为什么读：</b>对想做长期运行的投放 Agent 来说，这是记忆架构设计的权威参考。</p>
-            <div class="row"><a class="open" href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/093-components-of-agent-memory.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="arch"><div class="top"><div class="num">94</div><div>
             <h3><a href="https://arxiv.org/abs/2610.19454" target="_blank" rel="noopener">AdCoEvo：协同进化的多 Agent 广告投放系统（arXiv）</a><span class="tag">系统架构</span></h3>
             <div class="meta">arXiv 2610.19454 · 2026-11-28</div></div></div>
             <p class="sum">平台侧自动化投放的学术一手研究：把投放决策按时间尺度和粒度做角色分工——账户预算规划、广告单元投放策略调整、期末诊断三个 Agent 各管一段，诊断结果回流指导下一周期规划，再用真实投放结算数据轮换更新各角色策略参数，形成「协同进化」。关键对照实验：相比固定参数的多 Agent 系统，协同进化带来额外的 3.96% 广告主价值提升——说明「参数更新回路的组织方式」本身是独立的性能来源，不只是多 Agent 拆分在起作用。</p>
             <p class="why"><b>为什么读：</b>对自建投放体系的启示：把「诊断→规划→执行→结算反馈→参数更新」的闭环结构当成架构第一性问题来设计。</p>
-            <div class="row"><a class="open" href="https://arxiv.org/abs/2610.19454" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://arxiv.org/abs/2610.19454" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/094-adcoevo-multi-agent-advertising.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="gov"><div class="top"><div class="num">95</div><div>
             <h3><a href="https://cmainative.cmcm.com/blog/replit-agent-spending-approval-20261113" target="_blank" rel="noopener">Agent 代企业花钱：Replit 代购与广告上线，企业先定三档花钱权限</a><span class="tag">治理与前沿</span></h3>
             <div class="meta">猎豹AI实战派 · 2026-11-28</div></div></div>
             <p class="sum">Replit Agent 11 月新增代购物资和直接投 Google 广告两个能力，标志通用 Agent 从「干活的」变成「花钱的」。最有价值的是把花钱权限拆成三档放行：查和比不用批、下单扣款每笔先批金额、周期性支出暂不放开——每档写清谁批、超限额双人批。机制上值得注意：Agent 在结账前停下等批准、付款期间关闭壳访问和通用浏览、审批检查写在代码里而非靠模型自觉。</p>
             <p class="why"><b>为什么读：</b>这套「按风险分档 + 代码级 guardrail」的框架可直接迁移到投放 Agent 的预算权限设计。</p>
-            <div class="row"><a class="open" href="https://cmainative.cmcm.com/blog/replit-agent-spending-approval-20261113" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://cmainative.cmcm.com/blog/replit-agent-spending-approval-20261113" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/095-replit-agent-spending-approval.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="arch"><div class="top"><div class="num">96</div><div>
             <h3><a href="http://affectgroup.com/blog/moengage-introduces-merlin-global-agent-agent-harness-and-aampe-ai-decisioning/" target="_blank" rel="noopener">MoEngage: Merlin AI Agents and Aampe AI Decisioning</a><span class="tag">系统架构</span></h3>
             <div class="meta">Affect Group · 2026-11-28</div></div></div>
             <p class="sum">MoEngage 在 11 月的 NEXT Autumn &#x27;26 上连发三件套：Merlin Agent Harness（统一工作台：Context Hub 集中品牌上下文、创意生成、多 agent 协作、与 CRM/数仓的双向连接）、Merlin Global Agent（通用总代理，常驻监测指标变化，发现复购下滑等问题后主动做原因分析并准备拉回 campaign，不用人逐个下指令）、以及 6 月收购的 Aampe 的 AI Decisioning 完整并入平台。</p>
             <p class="why"><b>为什么读：</b>决策层的一次范式样本——前面推过的多是“agent 帮人做事”，这篇讲的是“agent 替每个人做决定”：Thompson Sampling 的探索/利用平衡、属性级学习迁移、holdout 测增量，都是自己搭决策层时可直接借鉴的设计。属于决策层 + 执行层，约 L1–L3。</p>
-            <div class="row"><a class="open" href="http://affectgroup.com/blog/moengage-introduces-merlin-global-agent-agent-harness-and-aampe-ai-decisioning/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="http://affectgroup.com/blog/moengage-introduces-merlin-global-agent-agent-harness-and-aampe-ai-decisioning/" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/096-moengage-merlin-aampe.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="arch"><div class="top"><div class="num">97</div><div>
             <h3><a href="https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work" target="_blank" rel="noopener">AI Marketing Automation: Workflows, Agents &amp; 8 Templates（CXL）</a><span class="tag">系统架构</span></h3>
             <div class="meta">CXL / Peep Laja · 2026-11-29</div></div></div>
             <p class="sum">CXL 创始人写的「先 workflow 还是先 agent」决策框架，观点反直觉但扎实：多数营销任务用「固定流程 + 一两个 AI 步骤」的 workflow 就够，agent 只该留给「步骤取决于发现什么」的开放任务（如深度账户调研）。给出的三层判定表（谁来决定下一步、能否处理脏输入、失败模式）可以直接当架构评审 checklist，八个 B2B workflow 模板（报告、监控、研究简报、内容复用）改改渠道就能落地。</p>
             <p class="why"><b>为什么读：</b>还引了 Gartner 的 agent washing 数据（数千家 agentic 厂商中只有约 130 家是真的，40%+ 项目 2027 年前会取消）——对正在从 0 到 1 搭体系的团队，这是很好的「别过度工程化」提醒。</p>
-            <div class="row"><a class="open" href="https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://cxl.com/blog/ai-marketing-automation-how-to-build-ai-workflows-and-agents-that-do-real-marketing-work" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/097-ai-marketing-automation.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="arch"><div class="top"><div class="num">98</div><div>
             <h3><a href="https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy" target="_blank" rel="noopener">Welcome to the B2A Economy: How Agents Buy（a16z 11,307 次 Agent 购物实测）</a><span class="tag">系统架构</span></h3>
             <div class="meta">a16z × The Prompting Company · 2026-11-29</div></div></div>
             <p class="sum">迄今最大规模的消费 Agent 购物行为实测（1,270 prompts / 11,307 runs，Grok Bot、Muse、Instinct、Dots），把「Agent 作为买家」的机制量化了：候选集极窄（Muse 从自家 Meta 目录拉 50 条、浏览平均只看 3 个产品页）、价格是第一决策因素（43%，品牌几乎不计入）、同价时 86% 选退货政策更好的零售商、275 组对比中 72% 选更贵但更可信的卖家。</p>
             <p class="why"><b>为什么读：</b>这意味着 GEO 之后，商品页结构化、全成本透明、免登录购买链路会成为新的投放基建，值得放进 AI 渠道探索清单。</p>
-            <div class="row"><a class="open" href="https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/098-b2a-economy-how-agents-buy.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="plat"><div class="top"><div class="num">99</div><div>
             <h3><a href="https://github.com/adsorgcn/AdsPilot" target="_blank" rel="noopener">AdsPilot：把 SEM/联盟投放做成「基座+插件」交给你自己的 Agent 跑（开源）</a><span class="tag">平台深挖</span></h3>
             <div class="meta">GitHub / adsorgcn · 2026-11-30</div></div></div>
             <p class="sum">目前少见的一条完整开源无人值守 SEM 投放链路：39 个 MCP 工具 + Python 标准库脚本，覆盖 Google Ads 建系列/调价/暂停词、CJ/Impact 联盟归因、Data Manager 转化回灌、Cloudflare 落地页部署，日循环 daily.py 自动跑并产出 report.json。</p>
             <p class="why"><b>为什么读：</b>几乎就是「低人介入 agentic 投放」的一个可抄的工程模板。</p>
-            <div class="row"><a class="open" href="https://github.com/adsorgcn/AdsPilot" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://github.com/adsorgcn/AdsPilot" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/099-adspilot.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="arch"><div class="top"><div class="num">100</div><div>
             <h3><a href="https://cacm.acm.org/blogcacm/the-most-used-ai-agent-in-the-world-won-on-memory-not-intelligence/" target="_blank" rel="noopener">The Most-Used AI Agent in the World Won on Memory, Not Intelligence（CACM）</a><span class="tag">系统架构</span></h3>
             <div class="meta">Communications of the ACM · 2026-11-30</div></div></div>
             <p class="sum">用 Hermes（一天处理 224B tokens、90 天登顶）的案例论证：生产环境里 Agent 的边际优势不在推理能力，而在「制度化记忆」。核心机制是完成任务后自动把解法沉淀成可检索的 skill 文件，下次调用先查库、推理只做兜底——类比 BGP/OSPF 靠累积状态而非每次重新算路。文章把记忆当成需要生命周期策略（保留/衰减/审计）、治理（skill 库归属权）和安全面（被污染输入会固化成错误行为）的正式基础设施来讨论，这三点在大多数企业 Agent 框架里完全缺席。</p>
             <p class="why"><b>为什么读：</b>对投放 Agent 的直接启发：跑通的建广/止损套路应该沉淀为可复用 skill 库，而不是每次冷启动。</p>
-            <div class="row"><a class="open" href="https://cacm.acm.org/blogcacm/the-most-used-ai-agent-in-the-world-won-on-memory-not-intelligence/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+            <div class="row"><a class="open" href="https://cacm.acm.org/blogcacm/the-most-used-ai-agent-in-the-world-won-on-memory-not-intelligence/" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/100-most-used-ai-agent-memory.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 <article class="art" data-cat="gov"><div class="top"><div class="num">101</div><div>
             <h3><a href="https://shellypalmer.com/2025/10/adcp-ad-context-protocol-a-real-attempt-to-make-agents-buy-media/" target="_blank" rel="noopener">AdCP (Ad Context Protocol): A Real Attempt To Make Agents Buy Media</a><span class="tag">治理与前沿</span></h3>
             <div class="meta">Shelly Palmer · 2026-11-30</div></div></div>
