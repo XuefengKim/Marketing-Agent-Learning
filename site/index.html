@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源（非中文）</span><span>资料核验于 2026-11-17</span><span>全库 109 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源（非中文）</span><span>资料核验于 2026-11-17</span><span>全库 111 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 109 篇</a>
+      <a href="#reading">08 全部文章 · 111 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 109 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 111 篇</h2>
         <p class="lede">全部为英文（及非中文）来源，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 109</button>
+          <button data-f="all" aria-pressed="true">全部 111</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 109</p>
+        <p class="readcount" id="readcount">已读 0 / 111</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1091,6 +1091,18 @@
             <p class="sum">OpenAI 工程团队首次公开 ChatGPT 广告系统的完整架构：一个后训练的前沿 LLM 担任“编排器”，在 agent 循环里调用广告系统工具——对话摘要、语义向量检索、资格过滤、相关性打分，最后提名候选者交给独立拍卖工具定名次与价格，LLM 不直接决定谁中标、也不定价。</p>
             <p class="why"><b>为什么读：</b>决策层的一份“生产级参考架构”——第一份公开的、在大规模真实流量上跑着的 LLM 决策广告系统设计：agent 负责理解、检索与提名，钱与名次留在确定性的拍卖工具里，两者用服务边界隔开；自己系统里“LLM 可以动什么、什么必须由确定性规则说了算”这条线，可以直接照它的分工画。属于决策层（广告选择 agent）与护栏层，约 L2–L4。</p>
             <div class="row"><a class="open" href="https://openai.com/index/building-chatgpt-ad-stack/" target="_blank" rel="noopener">打开原文 ↗</a> <a class="open zh" href="https://github.com/XuefengKim/Marketing-Agent-Learning/blob/main/ai-marketing-agent/translated/109-chatgpt-ad-stack-user-trust-relevance.md" target="_blank" rel="noopener">中文全文</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">110</div><div>
+            <h3><a href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/digital-advertising.html" target="_blank" rel="noopener">How digital advertising is putting AI agents to work</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Deloitte Insights · 2026-12-02</div></div></div>
+            <p class="sum">德勤 TMT Predictions 2027 的一章，按广告工作流四阶段盘点 agent 已做到哪：规划阶段 Amazon Ads Agent 跨格式定受众、WPP Media Buyer Agent for Video 在开放网络给库存建议；制作阶段 agent 从 brief 与历史最佳广告生成素材并核对品牌规范；监测阶段 AdRoll 的 agent 用 MCP 问 PubMatic 的 agent 查投放异常，几分钟解决过去几小时的问题，一家零售商把预测模型放进 SSP 做竞价，单次到站成本降 75%。</p>
+            <p class="why"><b>为什么读：</b>全栈的一份“现状地图”——不讲概念，只按规划、制作、监测、风险四阶段列出已落地的 agent 形态与数字；给自己系统分阶段时可以直接照着它排：先做哪一层的 agent、每一层留什么给人、每一层的真实收益长什么样。属于决策层、执行层、衡量回路与护栏层，约 L1–L3。</p>
+            <div class="row"><a class="open" href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/digital-advertising.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="measure"><div class="top"><div class="num">111</div><div>
+            <h3><a href="https://marketingtriangulation.com/blog/incrementality-testing-tools" target="_blank" rel="noopener">Incrementality Testing Tools: 12 Options Compared (2026)</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">Marketing Triangulation · 2026-12-02</div></div></div>
+            <p class="sum">12 款增量测试工具分三组对照：平台自带的提升度研究（Google、Meta Conversion Lift）、免费开源（Meridian GeoX、Google CausalImpact，Meta GeoLift 仓库已于 2026 年 11 月底下线）、付费托管平台（Haus、Measured、Recast、Lifesight、Cassandra、Sellforte、INCRMNTAL）；价格逐家官网核对，只有 Cassandra 与 Sellforte 公开标价。</p>
+            <p class="why"><b>为什么读：</b>衡量回路的一份“采购对照表”——库里已有 Meridian、GeoX 与增量方法论文章，缺的就是“用什么工具落地”：这篇把 12 个选项的价格、方法、适用量级一次摆齐，还给了“先算盈亏平衡 iROAS 再决定买不买”的判断法；搭建衡量回路时，先读它再决定从免费路线起步还是直接上托管平台。属于衡量回路（增量测试选型），约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://marketingtriangulation.com/blog/incrementality-testing-tools" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 
         </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
@@ -1099,7 +1111,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 109 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 111 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1124,7 +1136,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 109 篇（截至 2026-12-06，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 111 篇（截至 2026-12-07，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1175,7 +1187,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 109';
+    count.textContent = '已读 ' + n + ' / 111';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
