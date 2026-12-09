@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源（非中文）</span><span>资料核验于 2026-11-17</span><span>全库 113 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 115 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 113 篇</a>
+      <a href="#reading">08 全部文章 · 115 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 113 篇</h2>
-        <p class="lede">全部为英文（及非中文）来源，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
+        <h2><span class="no">08</span>全部文章 · 115 篇</h2>
+        <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 113</button>
+          <button data-f="all" aria-pressed="true">全部 115</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 113</p>
+        <p class="readcount" id="readcount">已读 0 / 115</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1115,6 +1115,18 @@
             <p class="sum">AWS Greenlight（re:Invent 2026 发布，预览中）把 agent 的限制从提示词和人工审批升级为确定性逻辑：从流程文档与历史调用中起草规则（Dogwood 语言，Cedar 的扩展），自动推理穷举一个会话内所有可能的调用序列找违规路径，人批准带版本号的规则集后，由 AgentCore Gateway 或 Strands Box 在每次工具调用前强制检查，违规直接拒绝，检查通常只加几十毫秒。它与 Guardrails、Evaluations 分工不同：它管“agent 永远不能做什么动作”。作者实测也写了边界：25 条需求里 18 条不可执行、7 项检查仅 2 项验证通过；规则写错会被高置信度地错误执行，提示注入本身不被检测。</p>
             <p class="why"><b>为什么读：</b>护栏层从“写提示词、加审批”升级到“可证明的外部强制执行”——12 月 4 日 Brinsa 那篇讲审批必须真能拦住上线，这篇给出了让“拦得住”可证明的机制与实测边界；系统走到 L2–L3（agent 开始自己花钱、调工具）时，护栏就该按这个思路分层设计。属于护栏层，约 L2–L3。</p>
             <div class="row"><a class="open" href="https://builder.aws.com/content/3MwChkCHWxQEsXWpYitXOC1uTp8/cut-human-approvals-on-ai-agent-actions-with-aws-greenlight" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">114</div><div>
+            <h3><a href="https://marketing.91app.com/ai-ads-meta-google-platform-changes/" target="_blank" rel="noopener">現在的 AI 廣告投放和以前比，差在哪？Meta、Google 這半年改了什麼</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">91APP · 2026-12-07</div></div></div>
+            <p class="sum">2026 年下半年 Google 与 Meta 的官方更新盘点：Google 把动态搜索广告、自动产生素材、活动层级广泛比对排定自动转入 AI Max（后两者 9 月起，动态搜索广告延至 2027 年 2 月），转后要补完全比对副本维持关键字优先顺序；广告进入 AI 摘要与 AI 模式回答（10 月扩到 10 国），完全与词组比对接不到脉络比对的探索型提问。Meta 检索改用大型语言模型（Generative Recommender）、各版位排序合成一个中央模型 GEM、Long Memory Search 读更长互动历史（12 月 4 日公开）；Andromeda 每秒处理超 10 亿支广告。两家对话式助理（Meta 商家助理、Google AI Brief）执行前都保留预览与核准。文末附年底账户核对清单。</p>
+            <p class="why"><b>为什么读：</b>执行层的“平台半年变化总盘点”——平台改动已直接写进账户，不再等品牌按开关；先知道哪些设定会被自动转、哪些流量接不到了，再谈自己的 agent 怎么接；Meta 检索与排序的模型级改动没有广告主开关，能调的只有送进去的素材文案与评估期。属于执行层（平台机制），约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://marketing.91app.com/ai-ads-meta-google-platform-changes/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">115</div><div>
+            <h3><a href="https://digital.marketing/blog/ai-agents-google-ads-human-approval" target="_blank" rel="noopener">AI Agents for Google Ads With Human Approval Controls</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">digital.marketing · 2026-11-23（2026-12-03 更新）</div></div></div>
+            <p class="sum">42 个在管 Google Ads 账户 28 天内产生 63,252 次修改——把这种量级的实盘操作交给 agent 是工程问题。Google 官方 Ads MCP 服务器在关键编辑路径上只读，真正改预算、停关键词要走 Google Ads API，审批、diff 预览与回滚都得自己建：开发者令牌按 Test → Basic → Standard 分级推广；MCC 划定 blast radius，OAuth 只授权指定账户；写层只放行白名单 mutation 路径；每次修改先跑 validate_only 做 dry run 生成 diff 供人审批，失败时不得悄悄重试；每条修改写反向操作的回滚记录，每月做混沌演练验证；另提醒 EU AI Act 下营销 agent 可能被列为高风险，审批与回滚日志须可追溯。</p>
+            <p class="why"><b>为什么读：</b>护栏层落到 Google Ads API 的具体施工图——12 月 4 日 Brinsa 讲审批必须真能拦住上线、12 月 8 日 Greenlight 讲可证明的强制执行，这篇讲在 Google Ads 上把“拦得住”做出来的每一步；系统走到 L2–L3（agent 开始自己改预算、停关键词）时，照着它就能搭出一个能动真钱的最小安全 agent。属于护栏层与执行层，约 L2–L3。</p>
+            <div class="row"><a class="open" href="https://digital.marketing/blog/ai-agents-google-ads-human-approval" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 
         </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
@@ -1123,7 +1135,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 113 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 115 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1148,7 +1160,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 113 篇（截至 2026-12-08，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 115 篇（截至 2026-12-09，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1199,7 +1211,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 113';
+    count.textContent = '已读 ' + n + ' / 115';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
