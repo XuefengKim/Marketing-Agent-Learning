@@ -27,3 +27,4 @@
 | 2026-12-07 | 2 篇（见 `2026-12-07.md`）：Deloitte Insights《How digital advertising is putting AI agents to work》、Marketing Triangulation《Incrementality Testing Tools: 12 Options Compared (2026)》 |
 | 2026-12-08 | 2 篇（见 `2026-12-08.md`）：hraza.online《Incrementality Testing: Geo-Lift vs Holdout vs Conversion Lift, and When Each One Works》、AWS Builder Center《Cut human approvals on AI agent actions with AWS Greenlight》 |
 | 2026-12-09 | 2 篇（见 `2026-12-09.md`）：91APP《現在的 AI 廣告投放和以前比，差在哪？Meta、Google 這半年改了什麼》、digital.marketing《AI Agents for Google Ads With Human Approval Controls》 |
+| 2026-12-10 | 2 篇（见 `2026-12-10.md`）：Rohit Prabhakar《AI Weekly Memo No. 15: Their Agent Browsed. Yours Sold.》、Bannertag《Railu: Neutral Rails for Agentic Ad Buying, Explained (2026)》 |
