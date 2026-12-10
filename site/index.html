@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 115 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 117 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 115 篇</a>
+      <a href="#reading">08 全部文章 · 117 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 115 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 117 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 115</button>
+          <button data-f="all" aria-pressed="true">全部 117</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 115</p>
+        <p class="readcount" id="readcount">已读 0 / 117</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1127,6 +1127,18 @@
             <p class="sum">42 个在管 Google Ads 账户 28 天内产生 63,252 次修改——把这种量级的实盘操作交给 agent 是工程问题。Google 官方 Ads MCP 服务器在关键编辑路径上只读，真正改预算、停关键词要走 Google Ads API，审批、diff 预览与回滚都得自己建：开发者令牌按 Test → Basic → Standard 分级推广；MCC 划定 blast radius，OAuth 只授权指定账户；写层只放行白名单 mutation 路径；每次修改先跑 validate_only 做 dry run 生成 diff 供人审批，失败时不得悄悄重试；每条修改写反向操作的回滚记录，每月做混沌演练验证；另提醒 EU AI Act 下营销 agent 可能被列为高风险，审批与回滚日志须可追溯。</p>
             <p class="why"><b>为什么读：</b>护栏层落到 Google Ads API 的具体施工图——12 月 4 日 Brinsa 讲审批必须真能拦住上线、12 月 8 日 Greenlight 讲可证明的强制执行，这篇讲在 Google Ads 上把“拦得住”做出来的每一步；系统走到 L2–L3（agent 开始自己改预算、停关键词）时，照着它就能搭出一个能动真钱的最小安全 agent。属于护栏层与执行层，约 L2–L3。</p>
             <div class="row"><a class="open" href="https://digital.marketing/blog/ai-agents-google-ads-human-approval" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">116</div><div>
+            <h3><a href="https://www.rohitprabhakar.com/blog/ai-weekly-memo-own-the-close/" target="_blank" rel="noopener">AI Weekly Memo No. 15: Their Agent Browsed. Yours Sold.</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Rohit Prabhakar · 2026-12-07</div></div></div>
+            <p class="sum">首个 agent 购物季的实盘复盘：Accertify 黑五数据，agent 订单出现在 55% 的商家，但不到全部订单的 1%；Akamai 称 agent 流量同比涨 54%、人类涨 31%，路透实测 Muse 买五件礼物撞上 11 个结账死胡同；被 AI 回答“提到”不等于“被选中”，沃尔玛占 55% 的“去哪买”回答、仅 15% 是明确推荐。另一边 Salesforce（12 月 3 日）：三分之一零售商已跑自家 AI 购物 agent，销售额增速快 69%，用过 agent 的顾客单均多花 54%；Adobe 网一 156 亿美元创纪录，AI 引流同比涨 91%。12 月 2 日 Salesforce 与 OpenAI 推出 ChatGPTforce，销售在 ChatGPT 内查 pipeline、建报价、走审批，转化信号回传 OpenAI 用于广告定向；EY 调查：60% 的组织已把 agent 用于面向客户的任务，99% 过去一年出过事故或险情。</p>
+            <p class="why"><b>为什么读：</b>需求侧的“实盘校准”——12 月 5 日 ADOTAT 讲买量 agent 跑量还很小，这篇从购物端给出同一结论的另一面：个人 agent 只负责把人带来，成交发生在品牌自己的 agent 手里；流量入口会越来越多落在别人的助手里，转化与关系要收在自己的 agent 与合规数据上。属于执行层（需求侧 / agent 商业），约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://www.rohitprabhakar.com/blog/ai-weekly-memo-own-the-close/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">117</div><div>
+            <h3><a href="https://www.bannertag.com/railu-agentic-advertising/" target="_blank" rel="noopener">Railu: Neutral Rails for Agentic Ad Buying, Explained (2026)</a><span class="tag">系统架构</span></h3>
+            <div class="meta">Bannertag · 2026-12-09（更新）</div></div></div>
+            <p class="sum">前 PubMatic 高管 12 月 2 日上线 Railu，做买量 agent 与卖量 agent 之间的中立管道：六条轨道分管发现（每小时刷新的广告 MCP 服务器库）、筛查（验证卖方身份、过滤无效流量）、成交、投放、证明（双方可见的曝光账本、同一张收据）、结算（买方直接付卖方，Railu 不经手钱，只结算已确认曝光）；另有沙盒可排练交易、按月租 agent。公开价目表（据 ADOTAT 12 月 3 日）：买方付媒体费 3%，卖方每千次确认曝光 0.45 美元或月最低消费（取高者，上限 3%），单条轨道成交 0.40 CPM、证明 0.05 CPM，租 agent 每月 99 或 299 美元。称同时兼容 AdCP 与 IAB Tech Lab 的 ARTF / AAMP：AdCP 管拍卖前计划与下单，ARTF 管拍卖内实时出价调整。2026 年底刻度：Butler/Till 预计 2027 年 1 月约 10% 购买经 agent、年底约五分之一，全程人工复核；Apostra 披露的 agent 购买量约 100 万美元；DataBeat 测得 agent CPM 6.13 美元、传统程序化 6.95 美元；Google、亚马逊、The Trade Desk 与微软仍未加入。</p>
+            <p class="why"><b>为什么读：</b>系统架构层（协议与基础设施）的“中立管道价目表”——12 月 3 日 Shelly Palmer 讲 AdCP 协议、12 月 6 日讲 AdCP 3.3 扩到电视纸媒，这篇补上协议之上的那层：谁验证身份、谁出收据、谁收钱、收多少；公开价目表给了基础设施层的第一个成本锚，年底刻度则帮 0→1 搭建者校准预期——agent 买量真实存在，但量还很小、且大平台还没入场。属于系统架构（协议与基础设施层），约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://www.bannertag.com/railu-agentic-advertising/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
 
         </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
@@ -1135,7 +1147,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 115 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 117 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1160,7 +1172,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 115 篇（截至 2026-12-09，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 117 篇（截至 2026-12-10，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1211,7 +1223,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 115';
+    count.textContent = '已读 ' + n + ' / 117';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
