@@ -30,3 +30,4 @@
 | 2026-12-10 | 2 篇（见 `2026-12-10.md`）：Rohit Prabhakar《AI Weekly Memo No. 15: Their Agent Browsed. Yours Sold.》、Bannertag《Railu: Neutral Rails for Agentic Ad Buying, Explained (2026)》 |
 | 2026-12-11 | 2 篇（见 `2026-12-11.md`）：Epirco AI Lab《Ads in ChatGPT and AI answers: what changes》、Google Cloud Blog《Catch AI brand safety risks》 |
 | 2026-12-12 | 2 篇（见 `2026-12-12.md`）：CDP Institute《Agencies Move Campaign Buying Into AI Agents》、The Agile Brand Guide《Marketing measurement in 2027: the terms that matter and what changed in 2026》 |
+| 2026-12-13 | 2 篇（见 `2026-12-13.md`）：PPC Land《Triton Digital runs the AI sales agent so audio publishers don't have to》、SentiSight.ai《AI Marketing Agent: What It Can Run for You Today (2026)》 |
