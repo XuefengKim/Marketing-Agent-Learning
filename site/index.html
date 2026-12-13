@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 121 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 123 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 121 篇</a>
+      <a href="#reading">08 全部文章 · 123 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 121 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 123 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 121</button>
+          <button data-f="all" aria-pressed="true">全部 123</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 121</p>
+        <p class="readcount" id="readcount">已读 0 / 123</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1164,6 +1164,18 @@
             <p class="sum">2026 年衡量方法的五件位移：Google 把开源 MMM Meridian 装进 Google Analytics 360（5 月，含 Meridian Studio 与 GeoX），9 月 10 日加 agentic 数据质量检查与品牌信号，GeoX 对任意广告平台正式可用；增量测试成为资深买方最信任的方法（Haus 调查 60%，MMM 40%、平台内报表 37%）；IAB 10 月 20 日发布 Cross-Channel Measurement Decision Guide 草案，讲 MMM、测试、归因打架怎么办，IAB Australia 11 月 25 日出实验校准指引；GA4 给 AI 助手流量单设 AI Assistant 渠道（不含 Google 自家 AI Overviews，仍漏 Perplexity）；AI 购物 agent 下的单出现在销售里，却没有归因能跟的点击路径。IAB 调查：76% 用增量测试、73% 用归因、67% 用 MMM、39% 三者全用，高达 75% 说不够用。裁决顺序：平台 ROAS 4.0、MMM 2.1、geo 实验 iROAS 1.3 时，先用实验校准 MMM 定预算，再用归因在预算内做每周创意与出价决策。</p>
             <p class="why"><b>为什么读：</b>衡量回路的“裁决顺序”——三套数字打架时谁说了算：实验校准 MMM 定预算、归因只管预算内优化；Meridian 进 GA360 与 GeoX 全平台可用，意味着不必先招数据科学家就能把 MMM + geo 校准接进回路。属于衡量回路，约 L2–L3。注：术语指南型长文，事实引 IAB、Haus、Google 一手来源。</p>
             <div class="row"><a class="open" href="https://agilebrandguide.com/marketing-measurement-in-2027-the-terms-that-matter-and-what-changed-in-2026/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">122</div><div>
+            <h3><a href="https://ppc.land/triton-digital-runs-the-ai-sales-agent-so-audio-publishers-dont-have-to/" target="_blank" rel="noopener">Triton Digital runs the AI sales agent so audio publishers don't have to</a><span class="tag">系统架构</span></h3>
+            <div class="meta">PPC Land · 2026-12-12</div></div></div>
+            <p class="sum">Triton Digital 12 月 10 日推出 TAP Agentic：由 Triton 代运营的 Seller Agent 直接长在自家广告服务器 TAP 里、说 AdCP，替广播、播客与流媒体出版商向买方 agent 暴露库存，承接产品发现、建 media buy、收创意与交付汇报，出版商零开发。控制权写得很死：出版商决定哪些买家可交易、卖什么、什么价，任何 media buy 与创意未经批准不得上线；协议层对应 get_products / create_media_buy / sync_creatives / get_media_buy_delivery，预订与创意可返回 pending 状态等人工批准。冷水也给了：价格、市场、已接入出版商与买家、支持的 AdCP 版本、审批预期时长全未公布；10 月 Otrium 交易至今无预算与效果；Magnite 乐观估计 2027 年 agentic 广告花费只有 6–7 亿美元。</p>
+            <p class="why"><b>为什么读：</b>执行层卖方侧的“托管式接入”样本——agent 长进既有投放系统、成交直接落进 serving 系统而不是二次录入，是 0→1 设计执行层时“与存量系统同体还是旁挂”的关键取舍；pending 状态提醒搭建者，审批等待期买方 agent 看到什么、超时怎么办，必须在协议层先定义。属于执行层与护栏，约 L1–L2。注：基于 Triton 新闻稿的批判性拆解。</p>
+            <div class="row"><a class="open" href="https://ppc.land/triton-digital-runs-the-ai-sales-agent-so-audio-publishers-dont-have-to/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">123</div><div>
+            <h3><a href="https://www.sentisight.ai/ai-marketing-agent-what-it-can-run-for-you-today-2026/" target="_blank" rel="noopener">AI Marketing Agent: What It Can Run for You Today (2026)</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">SentiSight.ai · 2026-12-11</div></div></div>
+            <p class="sum">2026 年底卖的“AI 营销 agent”绝大多数是定时例程加审批卡：Creatify Max 每次上线、调预算、暂停都以审批卡到达，Klaviyo Composer 明说未经批准不上线，G2 看的五家厂商全部有审批流、无一家自称全自主。G2 对美加 100 位在生产环境跑 agent 的营销人访谈显示，agent 真正独立跑的是内容与创意初稿（26%）、分群与评分（17%）、QA 与报表（12%）；55% 说最明确收益是周转变快，只有 10% 说转化变好，20% 反而花更多时间审 AI 产出。放权按出错成本分三档：只读可定时自跑，草稿备好等人批，触客或动钱必须代码校验加人签；价格、预算恰是最容易用代码校验的。作者自建 n8n 广告 agent 每周发约 200 条广告，模型只看代码已校验过的事实。</p>
+            <p class="why"><b>为什么读：</b>护栏与自主权阶梯的“放权顺序表”——不按 agent 多聪明、按错一次多贵排任务，动钱的先写代码校验再谈免批，错误日志变无聊了才逐个松绳；收益先看周转速度、转化提升要专门做实验验。属于护栏与 L0–L4 阶梯，约 L1–L2。注：G2、Nylas 为厂商相关调查，数字宜宽松看。</p>
+            <div class="row"><a class="open" href="https://www.sentisight.ai/ai-marketing-agent-what-it-can-run-for-you-today-2026/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
         </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
@@ -1171,7 +1183,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 121 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 123 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1196,7 +1208,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 121 篇（截至 2026-12-12，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 123 篇（截至 2026-12-13，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1247,7 +1259,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 121';
+    count.textContent = '已读 ' + n + ' / 123';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
