@@ -32,3 +32,4 @@
 | 2026-12-12 | 2 篇（见 `2026-12-12.md`）：CDP Institute《Agencies Move Campaign Buying Into AI Agents》、The Agile Brand Guide《Marketing measurement in 2027: the terms that matter and what changed in 2026》 |
 | 2026-12-13 | 2 篇（见 `2026-12-13.md`）：PPC Land《Triton Digital runs the AI sales agent so audio publishers don't have to》、SentiSight.ai《AI Marketing Agent: What It Can Run for You Today (2026)》 |
 | 2026-12-14 | 2 篇（见 `2026-12-14.md`）：Search Engine Land《Google Ads AI Max: What to watch as the rollout expands》、Advertising Protocols《The Agentic Advertising Stack: How AdCP, AAMP, MCP and OpenRTB Work Together》 |
+| 2026-12-15 | 2 篇（见 `2026-12-15.md`）：Vestra《AI Agent for Google Ads and Meta Ads: What to Let It Run》、Amazing Agents《When an Agent Distributes Your Ad Budget: Why “Cheaper” Does Not Mean “More Direct”》 |
