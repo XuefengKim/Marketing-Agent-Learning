@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 131 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 133 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 131 篇</a>
+      <a href="#reading">08 全部文章 · 133 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 131 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 133 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 131</button>
+          <button data-f="all" aria-pressed="true">全部 133</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 131</p>
+        <p class="readcount" id="readcount">已读 0 / 133</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1224,6 +1224,18 @@
             <p class="sum">Meta ads MCP server 已让 ChatGPT/Claude 等读、建、改广告，2026-07-16 起开放给有自有 Meta app 的开发者，Databricks（25+ 工具）与 AWS Quick 已接入。核心缺口：新建 campaign/ad set/ad 默认暂停或进 draft，但改已在跑的预算、定向、启停直接生效。三道闸：AI 应用确认弹窗（易顺手点掉）、Meta 服务端规则（Settings → Integrations → Ads MCP server，可设预算百分比/绝对增幅/上限、定向、创意、状态等，但仍 limited availability）、自己的审批流程（多数小团队没写）。引 OWASP excessive agency 三分法，授权须在下游系统强制、不能靠 prompt。七步：盘点连接、收窄登录权限（连接继承该用户全部账户访问）、先只读、设服务端规则、具名审批清单、核对账户历史与变更日志、2–4 周后一次放宽一步。</p>
             <p class="why"><b>为什么读：</b>护栏与执行层的“审批缺口定位”——新建走草稿不等于安全，风险面是已在投实体的原地修改；预算上限与状态阻断要长在服务端，prompt 约束不算控制。属于治理与前沿、护栏与 L0–L4 阶梯，约 L1–L2。注：文末推广作者自家只读工具，机制引 Meta 官方文档。</p>
             <div class="row"><a class="open" href="https://medium.com/@tdicommons/your-ai-assistant-can-now-change-your-meta-ad-budget-who-approves-it-d6c5a2f7a857" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+        <article class="art" data-cat="plat"><div class="top"><div class="num">132</div><div>
+            <h3><a href="https://vargasdigital.us/blog/meta-google-ads-default-settings" target="_blank" rel="noopener">Meta and Google Ads Default Settings to Check Now</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Vargas Digital · 2026-12-15</div></div></div>
+            <p class="sum">过去三个月 Meta 与 Google 默认打开一串新设置，作者列至少 9 项加 ChatGPT Ads 2 项及关闭路径。Meta：Detected offers 自动把网站上找到的优惠码（含达人码、召回码）展示进广告，只能账户级关；10 月 28 日起 product browsing 加到未退出的在投广告（Meta 称平均 +3% 转化，但 GA 与 Ads Manager 对不上）；Sales/Leads/Engagement/App 的广告组级手动版位被逐步取消，控制移到账户级 Placement controls 与 value rules，Advantage+ 版位默认含 Threads；11 月中 Pixel on-device measurement 欧盟/英国外默认开。Google：12 月 4 日起新建 PMax 默认抽落地页图片，账户级关 dynamic images 不再覆盖；featured actions 落地页顶部默认展示 Call/WhatsApp 按钮；exact/phrase 搜索广告可进 AI Overviews 与 AI Mode、不能单独退出。ChatGPT Ads 10 月 29 日起可改写文案换落地页，12 月 9 日起 partner apps 可默认连接账户。月度 15 分钟清单最后一条：每次改动记日志。</p>
+            <p class="why"><b>为什么读：</b>执行层与护栏的“默认开关月度审计清单”——平台放权是默认开好等你发现；把默认项当会漂移的外部状态定期核对并记日志，数字异常才知道从哪查。属于平台深挖、执行层与护栏，约 L1。注：12 月 15 日口径，部分功能分批推出；+3% 为 Meta 官方口径。</p>
+            <div class="row"><a class="open" href="https://vargasdigital.us/blog/meta-google-ads-default-settings" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">133</div><div>
+            <h3><a href="https://agilebrandguide.com/yesterdays-marketing-technology-ai-news-december-17-2026/" target="_blank" rel="noopener">Yesterday's Marketing Technology &amp; AI News: December 17, 2026</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">The Agile Brand Guide · 2026-12-17</div></div></div>
+            <p class="sum">汇总 12 月 16 日几份报告。Supermetrics《2027 Marketing Data Report》（11 国 650 人）：52% 已按 AI 建议重新分配预算，14% 让 AI 在限额内自己调出价或预算；但已放权者中 56% 没有 AI 变更日志，58% 没有回滚流程，41% 两样都没有。作者结论：扩自主权前先拿出上月每次改动的日志与撤销步骤，拿不出就降回只给建议。Phia 测 11 月 15 日至 12 月 7 日 AI 辅助购物旅程：ChatGPT 占 77.2%、Claude 14.5%、Gemini 7.1%，但 Claude 99.99%、Gemini 99.9% 访问不带来源标记、算作 direct，约五分之一 AI 辅助访问在标准分析里看不见。Adobe 称 Cyber Monday LLM 工具零售流量同比 +91%、转化率高 72%，但 agent 访问的零售页每十页一页报错。</p>
+            <p class="why"><b>为什么读：</b>护栏与衡量回路的“放权前置条件实测”——行业已跑到 AI 自调预算，日志与回滚四成团队没跟上；变更日志与一键回滚是放权前置门槛，AI 流量五分之一不带标记、归因口径先修正再谈优化。属于治理与前沿、护栏与衡量回路，约 L2。注：厂商调研自报样本；Phia journey 定义使数字偏高。</p>
+            <div class="row"><a class="open" href="https://agilebrandguide.com/yesterdays-marketing-technology-ai-news-december-17-2026/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
         </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
@@ -1231,7 +1243,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 131 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 133 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1256,7 +1268,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 131 篇（截至 2026-12-17，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 133 篇（截至 2026-12-18，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1307,7 +1319,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 131';
+    count.textContent = '已读 ' + n + ' / 133';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
