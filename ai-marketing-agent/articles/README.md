@@ -36,3 +36,4 @@
 | 2026-12-16 | 2 篇（见 `2026-12-16.md`）：BidCliq《What is agentic advertising? A publisher's guide》、KKKK《用 AI 做海外营销，为什么越自动化越翻车？拆解一套真实能跑通的 Agent 出海增长引擎》 |
 | 2026-12-17 | 2 篇（见 `2026-12-17.md`）：Nadeer Nelliyullathil《Meta Advantage+ Creative Enhancements: Keep, Test or Off (2026)》、Tdicommons《Your AI Assistant Can Now Change Your Meta Ad Budget. Who Approves It?》 |
 | 2026-12-18 | 2 篇（见 `2026-12-18.md`）：Vargas Digital《Meta and Google Ads Default Settings to Check Now》、The Agile Brand Guide《Yesterday's Marketing Technology & AI News: December 17, 2026》 |
+| 2026-12-19 | 2 篇（见 `2026-12-19.md`）：AdSovereign《What a Human Should Still Sign Before an AI Agent Spends》、The Citing Company《Ads for AI Agents: How Brands Reach Agents and MCP Users》 |
