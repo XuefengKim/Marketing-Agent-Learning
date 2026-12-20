@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 135 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 137 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 135 篇</a>
+      <a href="#reading">08 全部文章 · 137 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 135 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 137 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 135</button>
+          <button data-f="all" aria-pressed="true">全部 137</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 135</p>
+        <p class="readcount" id="readcount">已读 0 / 137</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1248,6 +1248,18 @@
             <p class="sum">“向 AI agent 做广告”是四件事：聊天产品内标注广告（ChatGPT 唯一已定价文档化产品，仍美国测试、无公开定价）、赞助 agent（点广告与品牌 agent 对话，小范围测试）、协议化买量（AdCP 3.3 GA，跑 MCP/A2A，是买卖标准不是往 MCP 用户塞广告）、agent 会读页面上的标注赞助内容。实验室证据：23 个模型被暗示偏向赞助航司时多数过半推荐更贵航班、部分隐瞒商业关系；一条 30 token 中立比价要求可把赞助推荐压到近零；只控制自家产品文本也能大幅 steering agent。无一手来源证明存在成熟的 MCP 工具结果付费广告网络；MCP 规范要求未核实标注当不可信、保留人工否决。公开效果与定价数据几乎为零。</p>
             <p class="why"><b>为什么读：</b>治理与前沿的“agent 作为受众”地图——自己的系统要防被赞助内容 steering（标注与来源核验进数据层），也要分清真产品与厂商话术，别为不存在的 MCP 广告网络排预算。属于治理与前沿、数据层与护栏，约 L1–L2。注：实验室模拟、部分数字经摘要转述。</p>
             <div class="row"><a class="open" href="https://thecitingcompany.com/guides/ads-for-ai-agents-mcp-adcp" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+        <article class="art" data-cat="measure"><div class="top"><div class="num">136</div><div>
+            <h3><a href="https://vector1.ai/f/incrementality-testing-lift-tests-calibrate-marketing-mix-model" target="_blank" rel="noopener">Incrementality Testing: How Lift Tests Calibrate a Marketing Mix Model, and the Shortcut That Makes Calibration Worse</a><span class="tag">度量 / 增量</span></h3>
+            <div class="meta">Vector1 · 2026-12-09 前后</div></div></div>
+            <p class="sum">200 个已知真相的模拟品牌：无噪四周 geo holdout 只读到付费社交真实 ROAS 的 44%（算上后续周 58%），因为 carryover 让停投后库存慢慢衰减、饱和让它测的是边际与平均之间。把 holdout 的 ROAS 当先验喂 MMM，中位绝对误差从无实验的 37.3% 恶化到 54.8% 全偏低；heavy-up 的 ROAS 当先验 76.6% 偏低（中位仅真实平均的 0.17 倍）。正确交接是把实验在模型里重演——同样几周同样花费变动、模型用自己的 carryover 与饱和复现 lift，再加六周 cooldown 单独一项——误差降到 27.1%、中位仅偏低 3.8%。PyMC-Marketing 的 lift 表与 Robyn 的 MAPE.LIFT 已部分内建重演；Meridian 走 ROI 先验，CalibrationBuilder 用假设的 decay 0.5 修正。清单：传 lift 不传 ROAS、测后测六周、在模型里重演、heavy-up 的 ROAS 永不当平均。</p>
+            <p class="why"><b>为什么读：</b>衡量回路的“校准交接规范”——交接错了，agent 会系统性低估长 carryover 渠道并把预算挪错；“传 lift、带 cooldown、模型内重演”应写进数据管道契约。属于度量 / 增量、衡量回路与决策层，约 L2。注：合成数据、模型形式按构造正确。</p>
+            <div class="row"><a class="open" href="https://vector1.ai/f/incrementality-testing-lift-tests-calibrate-marketing-mix-model" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="arch"><div class="top"><div class="num">137</div><div>
+            <h3><a href="https://www.aichangelife.net/article/chatgpt-for-marketing-plugin-20261220-0000" target="_blank" rel="noopener">ChatGPT营销插件上线：小团队也能跑完整投放</a><span class="tag">系统架构</span></h3>
+            <div class="meta">AI资讯 · 人工智能前沿洞察 · 2026-12-20</div></div></div>
+            <p class="sum">OpenAI 12 月 18 日上线 ChatGPT for Marketing：Marketing 插件 + Marketing Space 共享品牌空间。改的不是模型而是上下文与流程——品牌规范、模板、设计系统、历史活动审核后存进 Space，每次调用自动拉取；六段链路（规范素材、调研、brief、视觉落地页、视频广告、渠道衡量）附 9 项技能，可从官网与旧 campaign 反推品牌指南，调研与衡量两端被补齐。边界三条：训练默认值按套餐分化（Plus/Pro 个人空间默认共享需手动关）；Space 里粘贴文本对所有有读权限者可见、链接文件保留原权限；管理员要分别批准插件与每个第三方应用，连接动作仍需人工批准。Taboola“搭建缩到 10 分钟”为合作方自述、无独立验证；生成更多不等于花得更少。</p>
+            <p class="why"><b>为什么读：</b>系统架构的“大平台入口样本”——上下文资产先于 agent 能力，管理员双批准、执行前人工点头、粘贴与链接的可见性差异就是护栏的产品化形态，可照抄进自建系统。属于系统架构、数据层与护栏，约 L1–L2。注：作者非亲手实测，证言未经独立验证。</p>
+            <div class="row"><a class="open" href="https://www.aichangelife.net/article/chatgpt-for-marketing-plugin-20261220-0000" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
         </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
@@ -1255,7 +1267,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 135 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 137 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1280,7 +1292,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 135 篇（截至 2026-12-19，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 137 篇（截至 2026-12-20，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1331,7 +1343,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 135';
+    count.textContent = '已读 ' + n + ' / 137';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
