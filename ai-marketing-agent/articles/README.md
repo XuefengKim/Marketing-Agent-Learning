@@ -37,3 +37,4 @@
 | 2026-12-17 | 2 篇（见 `2026-12-17.md`）：Nadeer Nelliyullathil《Meta Advantage+ Creative Enhancements: Keep, Test or Off (2026)》、Tdicommons《Your AI Assistant Can Now Change Your Meta Ad Budget. Who Approves It?》 |
 | 2026-12-18 | 2 篇（见 `2026-12-18.md`）：Vargas Digital《Meta and Google Ads Default Settings to Check Now》、The Agile Brand Guide《Yesterday's Marketing Technology & AI News: December 17, 2026》 |
 | 2026-12-19 | 2 篇（见 `2026-12-19.md`）：AdSovereign《What a Human Should Still Sign Before an AI Agent Spends》、The Citing Company《Ads for AI Agents: How Brands Reach Agents and MCP Users》 |
+| 2026-12-20 | 2 篇（见 `2026-12-20.md`）：Vector1《Incrementality Testing: How Lift Tests Calibrate a Marketing Mix Model, and the Shortcut That Makes Calibration Worse》、AI资讯 · 人工智能前沿洞察《ChatGPT营销插件上线：小团队也能跑完整投放》 |
