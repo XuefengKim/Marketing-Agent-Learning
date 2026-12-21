@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 137 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 139 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 137 篇</a>
+      <a href="#reading">08 全部文章 · 139 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 137 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 139 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 137</button>
+          <button data-f="all" aria-pressed="true">全部 139</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 137</p>
+        <p class="readcount" id="readcount">已读 0 / 139</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1260,14 +1260,26 @@
             <p class="sum">OpenAI 12 月 18 日上线 ChatGPT for Marketing：Marketing 插件 + Marketing Space 共享品牌空间。改的不是模型而是上下文与流程——品牌规范、模板、设计系统、历史活动审核后存进 Space，每次调用自动拉取；六段链路（规范素材、调研、brief、视觉落地页、视频广告、渠道衡量）附 9 项技能，可从官网与旧 campaign 反推品牌指南，调研与衡量两端被补齐。边界三条：训练默认值按套餐分化（Plus/Pro 个人空间默认共享需手动关）；Space 里粘贴文本对所有有读权限者可见、链接文件保留原权限；管理员要分别批准插件与每个第三方应用，连接动作仍需人工批准。Taboola“搭建缩到 10 分钟”为合作方自述、无独立验证；生成更多不等于花得更少。</p>
             <p class="why"><b>为什么读：</b>系统架构的“大平台入口样本”——上下文资产先于 agent 能力，管理员双批准、执行前人工点头、粘贴与链接的可见性差异就是护栏的产品化形态，可照抄进自建系统。属于系统架构、数据层与护栏，约 L1–L2。注：作者非亲手实测，证言未经独立验证。</p>
             <div class="row"><a class="open" href="https://www.aichangelife.net/article/chatgpt-for-marketing-plugin-20261220-0000" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
-        </div>
+<article class="art" data-cat="arch"><div class="top"><div class="num">138</div><div>
+            <h3><a href="https://ppc.land/iab-tech-labs-openproposal-1-0-gives-ai-ad-agents-43-fields-to-agree-on/" target="_blank" rel="noopener">IAB Tech Lab's OpenProposal 1.0 gives AI ad agents 43 fields to agree on</a><span class="tag">系统架构</span></h3>
+            <div class="meta">PPC Land · 2026-12-20</div></div></div>
+            <p class="sum">IAB Tech Lab 12 月 17 日发布 OpenProposal 1.0 定版（AAMP 3.0 核心对象模型）：9 月草案 71 字段收敛为 43 个核心字段，规范从 525 行涨到 1,629 行，收了 38 个 PR、117 个 issue。每个字段带可变性标记（8 种）：selectable / settable / supplied 必须无需往返解析，买方 agent 在卖方声明的 bounds 内自选；信封外只有 guarantee、创意截止、花费限额、费率四项需卖方签核——组合是约束满足，谈判是例外。达成后双方对 binding record 按 RFC 8785 算 SHA-256 record_digest，匹配才算同意，签名留给 Trust Layer。第 9 节：自由文本不得让 agent 行动、改类型化字段或放松检查，违者可拒，防提示注入写进规范。数字与传统媒体可同一提案混排，但只有户外 profile 是 normative，其余七个渠道 provisional，social 与 search 不在范围；达成后交给 OpenDirect / Deals API。冷水：机器可读 schema 未发布、公告未点名任何实现者、跨渠道 guarantee 可比性未解。</p>
+            <p class="why"><b>为什么读：</b>系统架构的“交易对象样本”——把一笔投放写成类型化对象：哪些字段 agent 可自选、哪些在 bounds 内可设、哪四项必须人签、自由文本永不下命令、达成记录算指纹，可当内部 deal schema 参照；但 schema 未出、无实现者，别押生产。属于系统架构、执行层与护栏，约 L2。注：二手拆解，计数为作者自算。</p>
+            <div class="row"><a class="open" href="https://ppc.land/iab-tech-labs-openproposal-1-0-gives-ai-ad-agents-43-fields-to-agree-on/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">139</div><div>
+            <h3><a href="https://www.citemine.ai/blog/ai-agent-guardrails-ad-spend" target="_blank" rel="noopener">AI Agent Guardrails for Ad Spend: What Anthropic's Rattle Changes</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">CiteMine · 2026-12-20</div></div></div>
+            <p class="sum">护栏是 agent 之外代码执行的限额：agent 无写权限只提提案，护栏层对账户规则校验、不看推理，通过的上线、被拒的连原因记日志并回给 agent 改小再提。核心洞见在规则写法：单次动作上限挡不住小步序列——拦单次超 200 美元，agent 给五个 ad set 各加 100 美元，每次合法、账户却承诺 500 对 200 的计划。解法是把规则写成账户状态不变量：不是“单次改动不超 20%”，而是“任何序列之后日花费不超批准上限”；始终至少一个活跃 campaign；渠道份额加总等于总量。代价是护栏需要实时状态视图。后半讲 Anthropic 的 Rattle（requires / ensures 契约、编译期证明）：人只审几行契约，但证明不替你选规则，选错照样漏；数据延迟、Google 单日两倍超投、并发提案、API 契约无证明都在证明之外，Rattle 本身是研究预览、官方说不要上生产。落地：撤写权限、规则写状态、property-based testing 验序列、拒绝日志作报告、护栏保持小而独立。</p>
+            <p class="why"><b>为什么读：</b>护栏的“不变量写法”——预算 agent 上线前先把日/月上限、受保护 campaign、至少一个活跃、份额加总写成状态校验，再谈模型多聪明；拒绝日志就是自主权扩大的证据。属于治理与前沿、护栏与执行层，约 L2–L3。注：作者卖护栏工程服务；Rattle 不可上生产。</p>
+            <div class="row"><a class="open" href="https://www.citemine.ai/blog/ai-agent-guardrails-ad-spend" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+                </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
 
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 137 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 139 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1292,7 +1304,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 137 篇（截至 2026-12-20，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 139 篇（截至 2026-12-21，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1343,7 +1355,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 137';
+    count.textContent = '已读 ' + n + ' / 139';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
