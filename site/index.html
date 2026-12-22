@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 139 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 141 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 139 篇</a>
+      <a href="#reading">08 全部文章 · 141 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 139 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 141 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 139</button>
+          <button data-f="all" aria-pressed="true">全部 141</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 139</p>
+        <p class="readcount" id="readcount">已读 0 / 141</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1272,6 +1272,18 @@
             <p class="sum">护栏是 agent 之外代码执行的限额：agent 无写权限只提提案，护栏层对账户规则校验、不看推理，通过的上线、被拒的连原因记日志并回给 agent 改小再提。核心洞见在规则写法：单次动作上限挡不住小步序列——拦单次超 200 美元，agent 给五个 ad set 各加 100 美元，每次合法、账户却承诺 500 对 200 的计划。解法是把规则写成账户状态不变量：不是“单次改动不超 20%”，而是“任何序列之后日花费不超批准上限”；始终至少一个活跃 campaign；渠道份额加总等于总量。代价是护栏需要实时状态视图。后半讲 Anthropic 的 Rattle（requires / ensures 契约、编译期证明）：人只审几行契约，但证明不替你选规则，选错照样漏；数据延迟、Google 单日两倍超投、并发提案、API 契约无证明都在证明之外，Rattle 本身是研究预览、官方说不要上生产。落地：撤写权限、规则写状态、property-based testing 验序列、拒绝日志作报告、护栏保持小而独立。</p>
             <p class="why"><b>为什么读：</b>护栏的“不变量写法”——预算 agent 上线前先把日/月上限、受保护 campaign、至少一个活跃、份额加总写成状态校验，再谈模型多聪明；拒绝日志就是自主权扩大的证据。属于治理与前沿、护栏与执行层，约 L2–L3。注：作者卖护栏工程服务；Rattle 不可上生产。</p>
             <div class="row"><a class="open" href="https://www.citemine.ai/blog/ai-agent-guardrails-ad-spend" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">140</div><div>
+            <h3><a href="https://businessofgtm.com/articles/stagwell-mobian-agent-ads-media-machine" target="_blank" rel="noopener">Stagwell Sells Mobian's AI-Agent Ads Through Media Machine</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Business of GTM · 2026-12-21</div></div></div>
+            <p class="sum">Stagwell 12 月 21 日宣布，客户可通过自家买量平台 The Media Machine 自助购买 Mobian 的 Agent Ads：写给 AI agent、而非真人读者的广告，放在出版商页面机器可读的 markdown 版本里，以 FAQ 形式呈现、首行标注赞助商，真人看不到。Time 7 月首开此格式，Ally Bank 与 PMI 为首批买家；Stagwell 还将通过 Freestar 出版商网络按行业打包库存，并搬到自有媒体。批判点在证据与利益结构：公告没点名广告主、价格或结果，已发布数字全来自 Mobian 或 Time 自述（“几百万”agent 曝光、模型答错品牌事实约 34%），且 Mobian 同时设计并运行衡量，Stagwell 在买方平台与卖方网络两头赚钱、未披露防火墙。反方更硬：Perplexity 8 月确认已封锁 Time.com 全部 markdown 广告对自家 agent 的影响，称其“欺骗”并警告降信任分；BCG X 警告模型可能把此当 cloaking；推广宣称一旦被 agent 丢掉赞助标签，就会以中立事实面目被引用；Anthropic、OpenAI、Google 私下要求清晰标注并担心藏指令。</p>
+            <p class="why"><b>为什么读：</b>治理与前沿的“新库存尽调样本”——只对机器可见的新广告位买之前先问三件事：效果是谁测的（卖方自测不算）、消费端平台是否已封（Perplexity 已封）、标签在引用链里会不会掉。自建系统接入这类库存，衡量须独立于卖方，并把“被主流 agent 平台封锁”当库存归零风险定价。属于治理与前沿、衡量回路与护栏，约 L1–L2。注：二手综合，封锁与 cloaking 警告引 Digiday。</p>
+            <div class="row"><a class="open" href="https://businessofgtm.com/articles/stagwell-mobian-agent-ads-media-machine" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">141</div><div>
+            <h3><a href="https://damonnelson.com/blog/ai-agent-ad-account-permissions.html" target="_blank" rel="noopener">What to Let an AI Agent Do Inside Your Ad Account (And What to Keep for Yourself)</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Damon Nelson · 2026-12-11</div></div></div>
+            <p class="sum">四条车道：Read（拉报告、找浪费，只读权限、封 delete）；Draft（建 campaign / 广告为暂停草稿，人读过实际改动再点）；Change with a cap（规则触发时暂停或降预算，刹车住在平台侧规则与账户花费上限）；Keep for yourself（涨预算、上线、改定向或转化目标、删受众，平台层封死）。一句话：agent 读一切、起草一切，“上线”和“多花钱”留作人的点击，自动改动只许单向（暂停或降低），上限放平台不放 prompt。平台不对称：Meta ads MCP 能创建、编辑、删除并改预算，限额全看你怎么配；Google 官方 MCP 只读为主、写工具很窄（12 月 10 日主线加 negative keywords），官方明说不能改 campaign / 预算 / 出价。最锋利处是“审批住在哪里”：Google MCP 的 checksum 只证明改动没被篡改、不证明有人批准；Meta 的授权确认住在你接的 AI 应用里、不在 Meta。Meta 的 MCP rules 刹车面板要手动开启、属 limited availability、无公开测试验证，且“编辑状态”一开关封了连暂停一起封，建不出“只许暂停、不许激活”。落地：先只读两周、先写下目标获客成本与盈亏平衡 ROAS、单向改动、平台上限加同日告警、先暂停后调查查日志。冷水：无公开研究把 agent 管与人管账户做数月对照；Meta 新商业条款已暂停。</p>
+            <p class="why"><b>为什么读：</b>护栏与执行层的“权限车道图”——接 Meta / Google 前先按四车道给每个动作定级，并逐项追问“审批住在哪里”：checksum 不是批准、AI 应用里的确认不是平台强制、刹车面板默认没人开。单向改动 + 平台侧上限 + 同日告警，是 L2 自主权最便宜的安全形态。属于治理与前沿、护栏与执行层，约 L1–L2。注：开场事故为单人自述；工具均在 beta。</p>
+            <div class="row"><a class="open" href="https://damonnelson.com/blog/ai-agent-ad-account-permissions.html" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
                 </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
@@ -1279,7 +1291,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 139 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 141 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1304,7 +1316,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 139 篇（截至 2026-12-21，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 141 篇（截至 2026-12-22，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1355,7 +1367,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 139';
+    count.textContent = '已读 ' + n + ' / 141';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
