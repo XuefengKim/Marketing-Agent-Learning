@@ -40,3 +40,4 @@
 | 2026-12-20 | 2 篇（见 `2026-12-20.md`）：Vector1《Incrementality Testing: How Lift Tests Calibrate a Marketing Mix Model, and the Shortcut That Makes Calibration Worse》、AI资讯 · 人工智能前沿洞察《ChatGPT营销插件上线：小团队也能跑完整投放》 |
 | 2026-12-21 | 2 篇（见 `2026-12-21.md`）：PPC Land《IAB Tech Lab's OpenProposal 1.0 gives AI ad agents 43 fields to agree on》、CiteMine《AI Agent Guardrails for Ad Spend: What Anthropic's Rattle Changes》 |
 | 2026-12-22 | 2 篇（见 `2026-12-22.md`）：Business of GTM《Stagwell Sells Mobian's AI-Agent Ads Through Media Machine》、Damon Nelson《What to Let an AI Agent Do Inside Your Ad Account (And What to Keep for Yourself)》 |
+| 2026-12-23 | 2 篇（见 `2026-12-23.md`）：ProOps Consulting《AAMP and AdCP: What to Keep an Eye On》、Empact Partners《5 AI Media Buying Agents for B2B Teams》 |
