@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 143 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 145 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 143 篇</a>
+      <a href="#reading">08 全部文章 · 145 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 143 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 145 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 143</button>
+          <button data-f="all" aria-pressed="true">全部 145</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 143</p>
+        <p class="readcount" id="readcount">已读 0 / 145</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1296,6 +1296,18 @@
             <p class="sum">逐家读 Synter、AdAmigo.ai、Madgicx、Birch、Soku 五款买量 agent 的文档与评论（未接账户实测），12 月 22 日核价。核心结论：五家都能先问再动，差别在默认不问时会做什么——先看这个再看价格。Synter 是唯一有文档证明能在 LinkedIn 建 campaign、暂停、改预算的，新 campaign 以暂停态到达、涨花费要人点头，但暂停与降预算默认立即执行（除非开 strict hold mode），且 About 页“每次预算改动都要批准”与默认行为矛盾；从聊天批准是 agent 转达“I approve”，硬锁是只能降不能升的 API key。AdAmigo.ai 默认什么都不动、点 Apply 才生效，但 349 美元档 auto-apply 打开后提案午夜自动上线、除非有人先删；它能读 HubSpot 已成交线索、用成交而非表单评判。Madgicx 只动 Meta，Stop Loss 按单日暂停、午夜重置，试用自动续费不退款。月花 8,000 美元时 Madgicx 129 美元、AdAmigo.ai 349 美元、Birch 99 美元。建议先逐条批准，直到一次测试跑到结束日期。</p>
             <p class="why"><b>为什么读：</b>执行层的“默认值尽调表”——接入任何 agent 工具先问三件事：默认不问时会做什么（立即暂停/降预算、沉默算同意、午夜重置）、批准硬锁住在哪里（API key 权限 &gt; 聊天转达）、评判用表单还是成交。属于治理与前沿、执行层与护栏，约 L1–L2。注：文档与评论阅读，未实测。</p>
             <div class="row"><a class="open" href="https://www.empact.partners/empact-zone/ai-media-buying-agents" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">144</div><div>
+            <h3><a href="https://yammlabs.com/google-ban-ai-agents-ad-manager-dv360-january-2027/" target="_blank" rel="noopener">Is Google Banning AI Agents From Google Ads? What Changes</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Yamm Labs · 2026-12-23</div></div></div>
+            <p class="sum">“Google 封 AI agent”是误传的一半：据 PPC Land（12 月 22 日）与 The Decoder（12 月 18 日）报道的客户通知，自 2027 年 1 月起，未经 Google 明确许可，AI agent、agent 浏览器与脚本不得在 DV360、Campaign Manager 360、Search Ads 360、Ad Manager、Ad Manager 360、Authorized Buyers 里点界面工作，读数抓报表也算；Google Ads 不在名单（Search Engine Roundtable 12 月 23 日确认），出路是官方 API 与已授权集成，Google Ads 侧官方门是其 MCP server（只读加有限写、改动前批准）。三处未定：作者 12 月 23 日读到的政策页最后更新仍是 2025 年 8 月 5 日、无 agent 字样；只说 1 月无具体日期；如何申请许可、如何识别自动化会话、浏览器宏算不算都未说明，作者亦未亲见通知。风险在账户——政策可暂停或终止账户，代理商的浏览器 agent 操作你的 DV360 席位，担风险的是跑 campaign 的账户；SA360 管搜索却不是 Google Ads，最易漏；Google Ads 条款本身已限制未许可的自动化抓取。行动：盘点所有登录工具走 API 还是浏览器、先换改预算/出价的点界面工具、供应商书面确认迁移日期、盯政策页定稿。</p>
+            <p class="why"><b>为什么读：</b>执行层的“接入方式即合规边界”——自建系统只走官方 API / MCP，把点界面当随时会被封的临时通道；每个登录账户的工具都要有名有姓、走哪条道、谁批准，供应商的捷径记在你的账户上。属于治理与前沿、执行层与护栏，约 L1–L2。注：通知为二手报道，定稿未出，1 月复核。</p>
+            <div class="row"><a class="open" href="https://yammlabs.com/google-ban-ai-agents-ad-manager-dv360-january-2027/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">145</div><div>
+            <h3><a href="https://growthwiring.com/ai-ad-creative-workflow/" target="_blank" rel="noopener">Ad Creative AI: Generate, Test and Retire Ads With Claude</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">GrowthWiring · 2026-12-17</div></div></div>
+            <p class="sum">“复印机问题”：AI 让变体近乎免费，但 Meta 按人看到的样子判同——相似广告可能不被认作不同广告、投给同一批人（“这种重叠限制了你的触达”）；疲劳数的是同一图片/视频的全部近期曝光，包括其他 campaign，换标题不换图曝光史跟着走。Meta 建议 Advantage+ 购物 campaign 每周上新、至少 20 支差异化广告、测试预算 20–30%；小预算 B2B 现实上限 3 个概念 × 2 执行，TikTok 每广告组 3–5 支；相似度阈值 Meta 不公布，坊间 40%/60% 是猜。五步：用近 90 天赢家写 brief（角度带数字、客户原话、不能说的宣称）；先铺 5 个购买理由与格式都不同的概念再做变体；每件资产记 made-with 一列（Claude 不能生成/编辑图片、也不能判图是否 AI 做的，日志知道模型不知道）；按日志逐平台定标签——Meta 自行标 AI 图、Google 2026 年 7 月起有 AI label 设置（不保证合规）、TikTok 11 月政策要求广告主打 AIGC 标签否则拒登；按信号退役——单素材广告组单次结果成本高于过去广告标 Creative limited、达 2 倍标 Creative fatigue。落地是每周只读 brief：Meta MCP 只读 + Claude Code 六条 deny 规则（覆盖 94 个工具中 39 个写工具）+ 每月复核，人批准并亲自上传，agent 永不上传；两到三轮循环 brief 才准。平台自报提升数字无公开方法，作者不用。</p>
+            <p class="why"><b>为什么读：</b>创意 agent 的正确分工——AI 花在上游 brief 与概念铺开（差异化才是 Andromeda 类检索系统奖励的输入），不是下游批量复印赢家；made-with 日志、逐平台标签、按成本倍数退役写进流水线，创意层才有可审计的护栏与衡量回路。属于平台深挖、执行层与衡量回路，约 L1–L2。</p>
+            <div class="row"><a class="open" href="https://growthwiring.com/ai-ad-creative-workflow/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
                 </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
@@ -1303,7 +1315,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 143 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 145 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1328,7 +1340,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 143 篇（截至 2026-12-23，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 145 篇（截至 2026-12-24，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1379,7 +1391,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 143';
+    count.textContent = '已读 ' + n + ' / 145';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
