@@ -41,3 +41,4 @@
 | 2026-12-21 | 2 篇（见 `2026-12-21.md`）：PPC Land《IAB Tech Lab's OpenProposal 1.0 gives AI ad agents 43 fields to agree on》、CiteMine《AI Agent Guardrails for Ad Spend: What Anthropic's Rattle Changes》 |
 | 2026-12-22 | 2 篇（见 `2026-12-22.md`）：Business of GTM《Stagwell Sells Mobian's AI-Agent Ads Through Media Machine》、Damon Nelson《What to Let an AI Agent Do Inside Your Ad Account (And What to Keep for Yourself)》 |
 | 2026-12-23 | 2 篇（见 `2026-12-23.md`）：ProOps Consulting《AAMP and AdCP: What to Keep an Eye On》、Empact Partners《5 AI Media Buying Agents for B2B Teams》 |
+| 2026-12-24 | 2 篇（见 `2026-12-24.md`）：Yamm Labs《Is Google Banning AI Agents From Google Ads? What Changes》、GrowthWiring《Ad Creative AI: Generate, Test and Retire Ads With Claude》 |
