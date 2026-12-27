@@ -44,3 +44,4 @@
 | 2026-12-24 | 2 篇（见 `2026-12-24.md`）：Yamm Labs《Is Google Banning AI Agents From Google Ads? What Changes》、GrowthWiring《Ad Creative AI: Generate, Test and Retire Ads With Claude》 |
 | 2026-12-25 | 2 篇（见 `2026-12-25.md`）：Marketing Upgrade《Agentic Marketing Outruns Its Own Evidence（The Agentic Shift）》、Nida Ayesha《AgentAd: AI Ad Buying Through Chat Apps, and the Guardrails to Demand》 |
 | 2026-12-26 | 2 篇（见 `2026-12-26.md`）：Claravine《Agent-to-Agent Buying: What Changes in Campaign Setup》、deepidea《Which Parts of Ad Buying the Platforms Took Over》 |
+| 2026-12-27 | 2 篇（见 `2026-12-27.md`）：Hessian《Measuring real ad impact: incrementality》、Taras Migulko《Ad Spend Guardrails for AI Agents: Budgets and Approvals》 |
