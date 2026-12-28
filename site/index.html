@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 151 篇</span></div>
+    <div class="dateline"><span>框架先行 · 全球来源</span><span>资料核验于 2026-11-17</span><span>全库 153 篇</span></div>
     <h1>AI 营销 Agent：先建框架，再读文章</h1>
     <p class="sub">这个领域其实有两套不同的自动化，混在一起谈是大多数 0→1 计划走偏的起点。先把它们分开，再看平台、架构与度量，最后按顺序读完 12 篇精读。</p>
     <div class="thesis">
@@ -203,7 +203,7 @@
       <a href="#concepts">05 核心概念</a>
       <a href="#data">06 数据锚点：增量基准</a>
       <a href="#eco">07 工具与生态</a>
-      <a href="#reading">08 全部文章 · 151 篇</a>
+      <a href="#reading">08 全部文章 · 153 篇</a>
       <a href="#plan">09 六天阅读计划</a>
       <a href="#caveats">10 未决问题</a>
     </nav>
@@ -413,17 +413,17 @@
 
       <!-- 08 READING -->
       <section id="reading">
-        <h2><span class="no">08</span>全部文章 · 151 篇</h2>
+        <h2><span class="no">08</span>全部文章 · 153 篇</h2>
         <p class="lede">以英文来源为主，含中文精品，2024–2026 年为主，含一篇奠基之作；每篇链接均于 2026-11-17 实际打开核验，新增文章链接于推送当日核验。平台自家的效果数字已在文中标注口径。点分类可筛选，读完一篇可标记——标记只在本次打开期间有效。</p>
         <div class="filters" role="group" aria-label="按类别筛选">
-          <button data-f="all" aria-pressed="true">全部 151</button>
+          <button data-f="all" aria-pressed="true">全部 153</button>
           <button data-f="base" aria-pressed="false">基础</button>
           <button data-f="plat" aria-pressed="false">平台深挖</button>
           <button data-f="arch" aria-pressed="false">系统架构</button>
           <button data-f="measure" aria-pressed="false">度量 / 增量</button>
           <button data-f="gov" aria-pressed="false">治理与前沿</button>
         </div>
-        <p class="readcount" id="readcount">已读 0 / 151</p>
+        <p class="readcount" id="readcount">已读 0 / 153</p>
         <div class="articles" id="articles">
 
           <article class="art" data-cat="base"><div class="top"><div class="num">01</div><div>
@@ -1344,6 +1344,18 @@
             <p class="sum">作者自家 app 投放平台的护栏施工：通往钱的路只有一条——agent 永不直调平台花钱 API，建 campaign、提预算、改出价、启动广告全先过 spend guard 模块，按规则与已存审批校验才放行，规则只住一处、日志因此完整。动作三档：免审批（读报告、暂停、计划内降预算——停花钱永远可以快）；须审批（提预算/出价、新建、改定向国家受众、上线新创意）；永不许（改支付与账户设置、提账户上限、无总预算与截止日花钱）。审批格式是关键：“总额上限 X、这两个国家、到某日截止”，到期自动暂停除非新审批；审批界面大白话写清跑什么、每天多少、封顶、截止、创意与理由，一次点击只批这一件。kill switch 在 guard 不在 agent，一个按钮跨平台全停且定期演练。异常看日花费超节奏、单安装成本出常态、意外国家、无审批在跑、短时大量动作，拿不准就暂停再问。每条动作记请求、放行规则、所据审批、时间、平台回执与 agent 推理。漏项两件：agent 自身模型账单（按平台刷新节奏排检查、预聚合只给紧凑摘要、月上限告警）；衡量 agent 看免改批准率、弱组暂停时长、guard 拒绝次数。失败模式：优化错指标喂下游质量、数据延迟设最小窗、数据里的指令当数据不当命令、密钥只住 guard。上线：只读建议→放行暂停降预算→提预算新建永远审批。作者自述、无第三方审计，机制可照抄。</p>
             <p class="why"><b>为什么读：</b>执行层护栏的最小蓝图——单点 spend guard、审批带总额截止日到期自动停、刹车免批加油须批、kill switch 演练、agent 成本与拒绝率纳入监控；第一版就做成代码而非 prompt。属于治理与前沿、执行层与护栏，L2 起步、L3 前置。</p>
             <div class="row"><a class="open" href="https://migulko.co/blog/ai-agent-ad-spend-guardrails/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="plat"><div class="top"><div class="num">152</div><div>
+            <h3><a href="https://www.digitalapplied.com/blog/google-ads-inside-ai-answers-advertiser-control" target="_blank" rel="noopener">Google Plans New Ads in AI Answers: What You Can Control</a><span class="tag">平台深挖</span></h3>
+            <div class="meta">Digital Applied · 2026-12-27</div></div></div>
+            <p class="sum">先分三档（截至 2026-12-28）：已在跑——AI Overviews/AI Mode 里的文字与购物广告（至少 12 国英文）、AI Mode 追问广告（美国 10-28 起）、部分版位旁 Gemini 的 AI explainer 短说明；在测——Conversational Discovery 与 Highlighted Answers、面向探索型用户的 Discovery ads；仅计划——WSJ 从内部幻灯片看到的 Intentional Discovery（Gemini 在赞助区给推荐理由，保密测试无日期）与浏览归因测试。参与不报名：Search/Shopping/PMax 自动参加，差别在能进哪类问题——精确/词组只进显露购买意图的问题，广泛/AI Max/Shopping/PMax 还能进开放问题，新格式正是为开放问题设计，匹配方式是最强杠杆。广告拆六件：问题（你用匹配与否定词引导）、答案（Google）、位置（Google，不能选也不能退出 AI 答案而留在 Search）、Gemini 解释（不能写改批准关闭，文本指南禁用词也管不到它）、标题描述（你的或允许时 Google 改写）、图价运费（feed）。仍有效：否定词、品牌排除、关文本定制、文本指南（beta，每 campaign 25 词条 40 规则，2027 上半年迁 AI Brief）、URL 排除、feed 质量；易踩点：Final URL expansion 换页时置顶标题失效、禁用词只禁一门语言、禁 $ 挡不住价格。AI Max 可能已被自动打开（9 月起自动创建素材的 campaign 被迁入）。看不见：AI 答案点击成本混入普通报表无单独列；Gemini 说错事实无官方申诉路径，留截图找支持。能改进的是它读的页面：适合谁、不做什么、可核查数字、与 feed 一致。浏览归因算例：$6,000/100 单=$60，计入 50 个浏览单变 $40 而销量一单没多；view-through 现在单独列，一旦并入主列自动出价也会学它。1 月动作：先存八周基线（事后补不了）、读最长搜索词补否定词、广泛/AI Max 独立预算对照、补 feed、修页面。加预算先不：买不到单独版位看不到单独回报；要测给一条 AI Max 固定预算并行八周用自家订单判。Digital Applied 卖付费媒体服务；Intentional Discovery 为 WSJ 付费墙二手转述，设置项引 Google Ads Help（12-27 读）。</p>
+            <p class="why"><b>为什么读：</b>Google 侧能编程的杠杆只剩匹配分仓、否定与品牌排除、文本指南、URL 排除与 feed/页面质量，Gemini 解释与版位不在 API 射程内；AI 答案无单独报表列、浏览归因并入主列会污染出价学习，基线存档与订单对账须做成系统功能。属于平台深挖、执行层与衡量回路，L1–L2。</p>
+            <div class="row"><a class="open" href="https://www.digitalapplied.com/blog/google-ads-inside-ai-answers-advertiser-control" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
+<article class="art" data-cat="gov"><div class="top"><div class="num">153</div><div>
+            <h3><a href="https://lomitpatel.com/articles/ai-marketing-agent-guardrails/" target="_blank" rel="noopener">What Guardrails Should AI Marketing Agents Have? Limits That Live in Code</a><span class="tag">治理与前沿</span></h3>
+            <div class="meta">Lomit Patel · 2026-12-27</div></div></div>
+            <p class="sum">作者在 IMVU 搭过治理层：系统自做大部分改动，风险分把高风险转人工，才敢交更多业务；当时 AI 获客年花费逾 $5,000 万，预算上限是单位经济——守住 CAC 与 ROAS 就敞开，非固定金额。护栏上线前定，事故后定钱已花了；agent 互相交接时坏决定跨渠道传播。无护栏五种坏法：错误同速放大、追错指标（奖励点击换低意图流量）、agent 彼此印证（分配 agent 信任归因 agent，而归因量的正是分配选的流量；IMVU lookalike 曾悄偏 18–24 岁女性，模型喂自己同一画像）、责任模糊、指令不是护栏（prompt 规则只是大多数时候被遵守）。真限制在代码里三类：硬预算上限、权限范围（工具/渠道/数据，兼隐私护栏）、审批步骤。熔断给每个动作打分：IMVU 每决定 0–10 分，≥7 触发熔断转人工；权重含金额、可逆性、触及客户数、品牌/法律暴露、历史表现，另加敏感人群、个人数据新用途、紧迫/稀缺话术——测几千变体的 agent 必找到赢对照的假截止日；有些决定不打分永远给人。护栏指标与业务同屏：转化回本外盯投诉、退款、退订、opt-out，转化升而这些升是降级信号；熔断频率与处置速度也监控，触发太频自动降一级，自动降级拿掉“没人愿主动调低工具”的组织问题；每 agent 一名具名负责人。步骤：写明每 agent 最暴露于哪种坏法、把最贵的 prompt 限制搬进代码、风险分加两伦理因子回测历史、每业务指标配护栏指标与复核线。文章为其书续作推广兼顾问招揽，IMVU 数字自述无审计，机制可施工。</p>
+            <p class="why"><b>为什么读：</b>补上审批的触发器与回收：不是全审批，而是每动作先过风险分（金额×可逆性×触及面×品牌暴露），超阈值才转人工；自主权不一次授予，熔断频率与投诉退款决定自动升降级；预算上限可写成单位经济条件而非固定金额。属于治理与前沿、护栏与决策层，L2–L3。</p>
+            <div class="row"><a class="open" href="https://lomitpatel.com/articles/ai-marketing-agent-guardrails/" target="_blank" rel="noopener">打开原文 ↗</a><button class="mark" aria-pressed="false">标记已读</button></div></article>
                 </div>
           <button class="loadmore" id="loadmore" type="button" aria-expanded="false">加载更多</button>
       </section>
@@ -1351,7 +1363,7 @@
       <!-- 09 PLAN -->
       <section id="plan">
         <h2><span class="no">09</span>六天阅读计划 · 每天两篇</h2>
-        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 151 篇按上方分类筛选、按需读。</p>
+        <p class="lede">顺序按框架依赖排：先词汇与平台机制，再架构，然后度量，最后治理与现实校验。每天读完，对照本页对应小节各写一句「这对我的系统意味着什么」。本计划只覆盖首批 12 篇精读；全库 153 篇按上方分类筛选、按需读。</p>
         <div class="plan">
           <div class="day"><div class="d">DAY 1 · 词汇与引擎</div><h3>Agent 是什么、Meta 怎么跑</h3><ul><li>#1 Anthropic《Building effective AI agents》</li><li>#2 Engineering at Meta《Andromeda》</li></ul></div>
           <div class="day"><div class="d">DAY 2 · 平台全景</div><h3>Google 与 TikTok 的交易条件</h3><ul><li>#3 Google《Introducing AI Max》</li><li>#4 TikTok《Smart+》</li></ul></div>
@@ -1376,7 +1388,7 @@
       </section>
 
       <footer>
-        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 151 篇（截至 2026-12-27，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
+        <p>来源：本页框架与首批 12 篇精读来自 2026-11-17 的一手调研，文章链接逐条打开核验；文章索引已扩到全库 153 篇（截至 2026-12-28，含每日精读与另一批文章），新增文章的摘要按原文摘要综合，未逐篇重读全文；平台效果数字为各平台官方口径，独立基准为 Stella（225 个地理实验）与 Haus（640 个 Meta 测试）的公开分析，均已在文中标注样本与 caveat。</p>
         <p>范围：仅全球（非中文）来源，与中文来源的另一路调研互补。</p>
       </footer>
     </main>
@@ -1427,7 +1439,7 @@
   var count = document.getElementById('readcount');
   function updateCount(){
     var n = document.querySelectorAll('#articles .art.read').length;
-    count.textContent = '已读 ' + n + ' / 151';
+    count.textContent = '已读 ' + n + ' / 153';
   }
   document.querySelectorAll('#articles .mark').forEach(function(btn){
     btn.addEventListener('click', function(){
