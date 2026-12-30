@@ -47,3 +47,4 @@
 | 2026-12-27 | 2 篇（见 `2026-12-27.md`）：Hessian《Measuring real ad impact: incrementality》、Taras Migulko《Ad Spend Guardrails for AI Agents: Budgets and Approvals》 |
 | 2026-12-28 | 2 篇（见 `2026-12-28.md`）：Digital Applied《Google Plans New Ads in AI Answers: What You Can Control》、Lomit Patel《What Guardrails Should AI Marketing Agents Have? Limits That Live in Code》 |
 | 2026-12-29 | 2 篇（见 `2026-12-29.md`）：Papaya Gaming《Not Everything Needs an LLM: Cutting Token Costs by 94%》、Nomad:e《ChatGPT ads updates: December 2026》 |
+| 2026-12-30 | 2 篇（见 `2026-12-30.md`）：Insiders.Marketing《Google Ads 2026 Updates: Which Defaults Can You Turn Off?》、智云精准《国内企业营销环境下的 AI 智能广告投放现状与趋势白皮书（v1.0）》 |
