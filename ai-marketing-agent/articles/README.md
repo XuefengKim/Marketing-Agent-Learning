@@ -50,3 +50,4 @@
 | 2026-12-30 | 2 篇（见 `2026-12-30.md`）：Insiders.Marketing《Google Ads 2026 Updates: Which Defaults Can You Turn Off?》、智云精准《国内企业营销环境下的 AI 智能广告投放现状与趋势白皮书（v1.0）》 |
 | 2026-12-31 | 2 篇（见 `2026-12-31.md`）：Addness《Ads MCP servers - which ones let AI change your budget》、Ads Agents《AI Agent Advertising: An Impression Nobody Can Count》 |
 | 2027-01-01 | 2 篇（见 `2027-01-01.md`）：Diretsa《A fifth of buying by AI agents: lessons for South African media from the US pilots》、AppGrowthMarketer《User acquisition trends 2027: Meta, TikTok, Google, Apple》 |
+| 2027-01-02 | 2 篇（见 `2027-01-02.md`）：dongyifeng.github.io《AI + 投流：从智能投放助手到自动化广告优化系统（完整版）》、Adgent《January 2027 changes: Google, Meta and TikTok Ads》 |
